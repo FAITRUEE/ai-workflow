@@ -80,12 +80,17 @@ h1{font-size:clamp(40px,5vw,66px);line-height:1.14;letter-spacing:-.045em;font-w
 .wtab.on{color:var(--text);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--tc)}
 .prog{height:2px;background:var(--line)}
 .prog i{display:block;height:100%;width:0;background:var(--c)}
-.screen{padding:18px 20px 14px;min-height:300px;font:15px/1.9 var(--mono)}
+.screen{padding:18px 20px 14px;min-height:420px;font:15px/1.9 var(--mono)}
 .screen .row{white-space:pre-wrap;animation:lnin .3s ease both}
 @keyframes lnin{from{opacity:0;transform:translateY(4px)}}
 .screen .u{color:var(--text);font-weight:500}
 .screen .u .pr{color:var(--green)}
 .screen .skill{color:var(--c);font-weight:600;margin-top:6px}
+.screen .nol{color:var(--dim);font-size:.86em;margin-top:4px}
+.screen .no{color:#FCA5A5;opacity:.85}
+.screen .nowhy{color:var(--red);font-size:.86em}
+.screen .sep{color:var(--dim);font-size:.86em;margin-top:8px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.25)}
+.screen .sep + .skill{margin-top:0}
 .screen .mut{color:var(--dim)}
 .screen .ok{color:var(--green)}
 .screen .bad{color:var(--red)}
@@ -550,7 +555,7 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
 @media (max-width:640px){
   .wrap{width:calc(100% - 32px)}
   body{font-size:16px}
-  .screen{font-size:14px;padding:16px 16px 12px;min-height:280px} .wfoot span{display:none}
+  .screen{font-size:14px;padding:16px 16px 12px;min-height:400px} .wfoot span{display:none}
   .steps,.feat,.rest,.tpl{grid-template-columns:1fr}
   .steps li{padding:20px 18px 18px 20px}
   .dbody dl{grid-template-columns:1fr}
@@ -600,7 +605,7 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
         <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><div class="wtabs" id="wtabs" role="tablist" aria-label="시연할 스킬"></div></div>
         <div class="prog"><i id="prog"></i></div>
         <div class="screen" id="screen"></div>
-        <div class="wfoot"><span>claude · 평소 말투로 부탁하면 스킬이 켜집니다</span><a href="#assumption-check" id="wopen">이 스킬 자세히</a></div>
+        <div class="wfoot"><span>길게 시키지 않아도, 한마디면 정해 둔 절차대로</span><a href="#assumption-check" id="wopen">이 스킬 자세히</a></div>
       </div>
     </div>
   </div>
@@ -843,18 +848,22 @@ const GNAME = {"verify": "확인·검증", "team": "팀 협업", "record": "기�
 // 스킬 시연 터미널 — 장면마다 실제 기록에 있는 내용만
 const SCENES = [
   {id:'assumption-check', u:'배포 시간 줄었다고 써도 돼?', out:[
+    ['nol','스킬 없으면'], ['no','“네, 캐시 덕분에 42초 줄었습니다.”'], ['nowhy','✕ 재 보지 않고 예상을 결론으로'], ['sep','스킬이 켜지면'],
     ['skill','● assumption-check 켜짐'], ['mut','측정 구간을 고정하고 직접 재 봅니다…'],
     ['del','- AI 예상: 캐시로 42초 절약'], ['add','+ 직접 잰 값: 20초 손해'],
     ['ok','✓ 무엇이 · 왜 · 얼마나 · 내가 왜 틀렸나를 문서에 남겼습니다']]},
   {id:'api-verify', u:'서버 띄워서 확인해 봐', out:[
+    ['nol','스킬 없으면'], ['no','“테스트가 통과했으니 완료입니다.”'], ['nowhy','✕ 실제 서버는 띄우지 않음'], ['sep','스킬이 켜지면'],
     ['skill','● api-verify 켜짐'], ['mut','서버를 백그라운드로 띄우는 중…'],
     ['ok','✓ 가입  ✓ 로그인  ✓ 데이터 만들기  ✓ 설정 바꾸기'],
     ['ok','✓ 다른 사용자로 남의 데이터 조회 → 403'], ['mut','서버를 내리고 결과만 남깁니다']]},
   {id:'doc-drift-check', u:'이 배포 문서 코드랑 맞는지 봐 줘', out:[
+    ['nol','스킬 없으면'], ['no','“대체로 맞습니다.”'], ['nowhy','✕ 근거 없이 훑어보고 끝'], ['sep','스킬이 켜지면'],
     ['skill','● doc-drift-check 켜짐'],
     ['bad','❌ 리전 서울 → 실제는 시드니 (PR #19)'], ['bad','❌ 인증 GitHub OIDC → 배포 전용 IAM 키 (PR #19)'],
     ['ok','✅ 배포 실패 시 이전 이미지로 자동 롤백'], ['mut','❓ 시크릿 등록 위치 — 저장소 밖이라 확인 못 함']]},
   {id:'workspace-cleanup', u:'폴더 정리해 줘, 용량 너무 커', out:[
+    ['nol','스킬 없으면'], ['no','“큰 폴더를 지웠습니다.”'], ['nowhy','✕ 무엇을 지울지 묻지 않음'], ['sep','스킬이 켜지면'],
     ['skill','● workspace-cleanup 켜짐'], ['mut','정리 후보 6개 · 7.9 MB (아직 아무것도 지우지 않았습니다)'],
     ['row','[1]  6.0 MB  .playwright-mcp'], ['row','[2]  1.2 MB  images/cover_old.png'],
     ['ok','지울 번호를 고르면 휴지통으로 보냅니다']]},
