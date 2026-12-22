@@ -435,7 +435,7 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
 <main id="top">
   <div class="wrap hero">
     <div>
-            <h1 data-reveal><span class="ln">혼자 잘 쓰던 AI를,</span><span class="ln nw">모두가 쓰는 방식으로.</span></h1>
+            <h1><span class="ln">혼자 잘 쓰던 AI를,</span><span class="ln nw">모두가 쓰는 방식으로.</span></h1>
       <p class="lede hl">AI에게 맡기고, 직접 재 보고, 확인한 것만 남깁니다. 그렇게 쌓인 규칙을 누구나 설치해 쓸 수 있게 <b>AI 스킬 14종</b>으로 나눴습니다. Claude&nbsp;Code와 GitHub&nbsp;Copilot에서 함께 씁니다.</p>
       <div class="cta hl">
         <a class="btn main" href="#install">설치하고 쓰는 법</a>
@@ -709,7 +709,6 @@ function scramble(el, dur) {
 }
 function start() {
   hero.classList.add('ready');
-  if (!reduce) scramble(document.querySelector('h1'), 900);
 }
 if (reduce || sessionStorage.getItem('booted')) { start(); }
 else {
