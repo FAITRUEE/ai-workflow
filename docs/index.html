@@ -14,6 +14,7 @@
   --rule:#1C2740; --rule2:#2A3956;
   --cyan:#19B9EC; --sky:#38BDF8; --violet:#A78BFA;
   --ok:#34D399; --no:#F87171;
+  --line:var(--rule); --line2:var(--rule2); --text:var(--ink); --dim:var(--faint); --panel2:var(--card2); --green:var(--ok); --red:var(--no);
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --sans:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
 }
@@ -44,7 +45,8 @@ code{font-family:var(--mono);font-size:.84em;background:#16213A;border:1px solid
 .top nav a.gh{color:var(--ink);border:1px solid var(--rule2);margin-left:8px}
 
 /* 첫 화면 */
-.hero{padding:clamp(56px,10vh,112px) 0 clamp(56px,9vh,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,5vw,80px);align-items:start}
+.hero{padding:clamp(56px,10vh,112px) 0 clamp(56px,9vh,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(36px,5vw,80px);align-items:center}
+.hero>*{min-width:0}
 h1 .c{background:linear-gradient(90deg,var(--cyan),#7DD3FC 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .pill{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--muted);background:rgba(14,21,38,.8);border:1px solid var(--rule2);border-radius:999px;padding:5px 14px 5px 6px;margin:0 0 24px;text-decoration:none;max-width:100%;flex-wrap:wrap}
 .pill b{font-weight:700;color:#04121C;background:var(--cyan);border-radius:999px;padding:1px 9px}
@@ -58,21 +60,39 @@ h1{font-size:clamp(40px,5vw,68px);line-height:1.12;letter-spacing:-.045em;font-w
 .btn.main{background:var(--cyan);color:#04121C;border-color:var(--cyan);box-shadow:0 14px 34px -14px var(--cyan)}
 .btn.main:hover{box-shadow:0 20px 46px -12px var(--cyan)}
 
-/* 정정 기록: 이 페이지의 단 하나의 강조 */
-.ledger{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:26px 28px 10px;box-shadow:0 40px 100px -40px rgba(0,0,0,.9);border-color:var(--rule2)}
-.ledger h2{font-size:17px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
-.ledger .note{font-size:14px;color:var(--faint);margin:0 0 8px}
-.fix{padding:18px 0;border-top:1px solid var(--rule)}
-.fix:first-of-type{border-top:0}
-.was{font-size:18px;color:var(--faint);display:inline;background:linear-gradient(var(--no),var(--no)) no-repeat 0 58%/0% 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:strike .7s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(.5s + var(--d) * .9s)}
-.tagw{display:inline-block;font-size:13px;font-weight:600;color:var(--no);border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.08);border-radius:4px;padding:0 6px;margin-right:10px;vertical-align:2px}
-.now{display:block;font-size:clamp(19px,1.7vw,23px);font-weight:700;letter-spacing:-.02em;line-height:1.4;margin-top:6px;opacity:0;transform:translateY(6px);animation:land .5s ease forwards;animation-delay:calc(1s + var(--d) * .9s)}
-.now::before{content:"";display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-2px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%2304121C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
-.src{display:block;font-size:14px;color:var(--muted);margin:6px 0 0 28px}
-.src a{color:var(--sky);text-decoration:none;font-family:var(--mono);font-size:13px}
-.src a:hover{text-decoration:underline}
-@keyframes strike{to{background-size:100% 2px}}
-@keyframes land{to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+.dots{display:flex;flex-shrink:0}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#F87171;margin-right:6px}
+.dots i:nth-child(2){background:#FBBF24}.dots i:nth-child(3){background:#34D399}
+.caret{display:inline-block;width:8px;height:16px;background:var(--text);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+/* 스킬 시연 터미널 */
+.demo{position:relative;animation:rise 1s cubic-bezier(.2,.8,.2,1) .3s both}
+.demo::before{content:"";position:absolute;inset:6% -4% -8% 6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c,var(--cyan)) 40%,transparent),transparent);filter:blur(50px);z-index:-1;transition:background .8s}
+.win{--c:var(--cyan);background:#0A1020;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(0,0,0,.9)}
+.wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#0E1730;border-bottom:1px solid var(--line)}
+.wtabs{display:flex;gap:2px;margin-left:6px;overflow-x:auto;scrollbar-width:none}
+.wtabs::-webkit-scrollbar{display:none}
+.wtab{font:500 12px var(--mono);color:var(--dim);padding:5px 10px;border-radius:7px;white-space:nowrap;cursor:pointer;border:0;background:none;transition:color .2s,background .2s}
+.wtab:hover{color:var(--muted)}
+.wtab.on{color:var(--text);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--tc)}
+.prog{height:2px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--c)}
+.screen{padding:18px 20px 14px;min-height:300px;font:13.5px/1.9 var(--mono)}
+.screen .row{white-space:pre-wrap;animation:lnin .3s ease both}
+@keyframes lnin{from{opacity:0;transform:translateY(4px)}}
+.screen .u{color:var(--text);font-weight:500}
+.screen .u .pr{color:var(--green)}
+.screen .skill{color:var(--c);font-weight:600;margin-top:6px}
+.screen .mut{color:var(--dim)}
+.screen .ok{color:var(--green)}
+.screen .bad{color:var(--red)}
+.screen .del,.screen .add{margin:0 -20px;padding:0 20px}
+.screen .del{background:rgba(248,113,113,.1);color:#FCA5A5;text-decoration:line-through;text-decoration-color:var(--red)}
+.screen .add{background:rgba(52,211,153,.1);color:#6EE7B7}
+.wfoot{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--dim)}
+.wfoot a{color:var(--c);text-decoration:none;white-space:nowrap}
+.wfoot a:hover{text-decoration:underline}
 
 /* 섹션 공통 */
 section{padding:clamp(72px,11vh,120px) 0 0}
@@ -81,15 +101,15 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 .say-big{font-size:clamp(26px,2.8vw,36px);line-height:1.35;letter-spacing:-.03em;font-weight:700;margin:0 0 36px;max-width:24em}
 
 /* 네 단계 */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
-.steps li{padding:22px 24px 0 0;margin-right:24px;border-right:1px solid var(--rule)}
-.steps li:last-child{border-right:0;margin-right:0}
-.steps .n{font:600 14px var(--mono);color:var(--sky)}
-.steps h3{font-size:19px;margin:6px 0 8px;letter-spacing:-.02em}
-.steps p{margin:0 0 14px;font-size:15.5px;color:var(--muted)}
-.steps .ex{font-size:14.5px;color:var(--ink);background:var(--card);border-radius:8px;padding:10px 12px;border:1px solid var(--rule);border-left:2px solid var(--violet)}
-
-
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:st}
+.steps li{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px 26px 22px;display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px}
+.steps li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:14px 0 0 14px;background:linear-gradient(var(--sky),var(--violet))}
+.steps .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 16px var(--mono);color:#04121C;background:var(--sky)}
+.steps h3{font-size:22px;line-height:34px;margin:0 0 14px;letter-spacing:-.02em}
+.steps p,.steps .ex{grid-column:1/-1}
+.steps p{margin:0 0 16px;font-size:17px;line-height:1.65;color:var(--ink)}
+.steps .ex{align-self:end;font-size:15px;line-height:1.6;color:var(--muted);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.steps .ex::before{content:"실제로 한 일";display:block;font-size:12.5px;font-weight:700;color:var(--violet);margin-bottom:4px}
 /* 왜 만들었나 */
 .whys{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .whys>li{display:grid;grid-template-columns:190px repeat(3,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
@@ -221,24 +241,20 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
   .hero{grid-template-columns:1fr}
   .sec{grid-template-columns:1fr;gap:16px}
   .sec>.label{border-top-width:2px;padding-top:8px}
-  .steps{grid-template-columns:1fr 1fr;row-gap:24px}
-  .steps li:nth-child(2){border-right:0;margin-right:0}
   .rest{grid-template-columns:1fr 1fr}
   .top nav a:not(.gh){display:none}
 }
 @media (max-width:640px){
   .wrap{width:calc(100% - 32px)}
   body{font-size:16px}
-  .ledger{padding:20px 18px 6px}
+  .screen{font-size:12.5px;padding:16px 16px 12px;min-height:280px} .wfoot span{display:none}
   .steps,.feat,.rest,.tpl{grid-template-columns:1fr}
-  .steps li{border-right:0;margin-right:0;padding-right:0}
+  .steps li{padding:20px 18px 18px 20px}
   .dbody dl{grid-template-columns:1fr}
   .dhead,.dbody{padding-left:20px;padding-right:20px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .was{animation:none;background-size:100% 2px}
-  .now{animation:none;opacity:1;transform:none}
   dialog[open]{animation:none}
 }
 </style>
@@ -268,23 +284,12 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
       </div>
     </div>
 
-    <div class="ledger" aria-label="AI가 됐다고 한 것을 직접 확인한 기록">
-      <h2>AI가 “됐다”고 한 것, 직접 확인해 보니</h2>
-      <p class="note">모두 실제 프로젝트 기록에서 가져왔습니다.</p>
-      <div class="fix" style="--d:0">
-        <span class="tagw">AI 예상</span><span class="was">캐시를 쓰면 배포가 42초 빨라진다</span>
-        <span class="now">직접 재 보니 20초 느려졌습니다</span>
-        <span class="src">One Action · <a href="#assumption-check">assumption-check</a></span>
-      </div>
-      <div class="fix" style="--d:1">
-        <span class="tagw">믿고 있던 것</span><span class="was">노션 명세는 지금 코드와 맞는다</span>
-        <span class="now">제 담당 문서 4개가 모두 그날 머지한 PR #13~#18을 놓치고 있었습니다</span>
-        <span class="src">타운시그널 · <a href="#doc-drift-check">doc-drift-check</a></span>
-      </div>
-      <div class="fix" style="--d:2">
-        <span class="tagw">첫 판단</span><span class="was">권한 설정이 막혀 403이 난다</span>
-        <span class="now">Windows curl에 넣은 한글이 깨져 403처럼 보인 것이었습니다</span>
-        <span class="src">NowWhat · <a href="#api-verify">api-verify</a></span>
+    <div class="demo" id="demo">
+      <div class="win" id="win">
+        <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><div class="wtabs" id="wtabs" role="tablist" aria-label="시연할 스킬"></div></div>
+        <div class="prog"><i id="prog"></i></div>
+        <div class="screen" id="screen"></div>
+        <div class="wfoot"><span>claude · 평소 말투로 부탁하면 스킬이 켜집니다</span><a href="#assumption-check" id="wopen">이 스킬 자세히 ↗</a></div>
       </div>
     </div>
   </div>
@@ -456,7 +461,61 @@ cp -r ai-workflow/skills/assumption-check ~/.claude/skills/</div></div>
 <script>
 const DATA = JSON.parse(document.getElementById('skill-data').textContent);
 const IDS = Object.keys(DATA);
+const GCOL = {"verify": "#38BDF8", "team": "#A78BFA", "record": "#34D399", "clean": "#FBBF24"};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GNAME = {"verify": "확인·검증", "team": "팀 협업", "record": "기록·전달", "clean": "정리"};
+
+// 스킬 시연 터미널 — 장면마다 실제 기록에 있는 내용만
+const SCENES = [
+  {id:'assumption-check', u:'배포 시간 줄었다고 써도 돼?', out:[
+    ['skill','● assumption-check 켜짐'], ['mut','측정 구간을 고정하고 직접 재 봅니다…'],
+    ['del','- AI 예상: 캐시로 42초 절약'], ['add','+ 직접 잰 값: 20초 손해'],
+    ['ok','✓ 무엇이 · 왜 · 얼마나 · 내가 왜 틀렸나를 문서에 남겼습니다']]},
+  {id:'api-verify', u:'서버 띄워서 확인해 봐', out:[
+    ['skill','● api-verify 켜짐'], ['mut','서버를 백그라운드로 띄우는 중…'],
+    ['ok','✓ 가입  ✓ 로그인  ✓ 데이터 만들기  ✓ 설정 바꾸기'],
+    ['ok','✓ 다른 사용자로 남의 데이터 조회 → 403'], ['mut','서버를 내리고 결과만 남깁니다']]},
+  {id:'doc-drift-check', u:'이 배포 문서 코드랑 맞는지 봐 줘', out:[
+    ['skill','● doc-drift-check 켜짐'],
+    ['bad','❌ 리전 서울 → 실제는 시드니 (PR #19)'], ['bad','❌ 인증 GitHub OIDC → 배포 전용 IAM 키 (PR #19)'],
+    ['ok','✅ 배포 실패 시 이전 이미지로 자동 롤백'], ['mut','❓ 시크릿 등록 위치 — 저장소 밖이라 확인 못 함']]},
+  {id:'workspace-cleanup', u:'폴더 정리해 줘, 용량 너무 커', out:[
+    ['skill','● workspace-cleanup 켜짐'], ['mut','정리 후보 6개 · 7.9 MB (아직 아무것도 지우지 않았습니다)'],
+    ['row','[1]  6.0 MB  .playwright-mcp'], ['row','[2]  1.2 MB  images/cover_old.png'],
+    ['ok','지울 번호를 고르면 휴지통으로 보냅니다']]},
+];
+const screen = document.getElementById('screen'), tabsEl = document.getElementById('wtabs');
+const win = document.getElementById('win'), demo = document.getElementById('demo');
+const prog = document.getElementById('prog'), wopen = document.getElementById('wopen');
+tabsEl.innerHTML = SCENES.map((s, i) => `<button class="wtab" role="tab" type="button" data-i="${i}" style="--tc:${GCOL[DATA[s.id].group]}">${s.id}</button>`).join('');
+let token = 0;
+const wait = (ms, my) => new Promise(r => setTimeout(() => r(my === token), ms));
+function addRow(cls, txt) { const d = document.createElement('div'); d.className = 'row ' + cls; d.textContent = txt; screen.append(d); return d; }
+async function play(i) {
+  const my = ++token, sc = SCENES[i], col = GCOL[DATA[sc.id].group];
+  tabsEl.querySelectorAll('.wtab').forEach((t, k) => t.classList.toggle('on', k === i));
+  const tb = tabsEl.children[i];
+  if (tb.offsetLeft < tabsEl.scrollLeft || tb.offsetLeft + tb.offsetWidth > tabsEl.scrollLeft + tabsEl.clientWidth) tabsEl.scrollTo({left: tb.offsetLeft - 8, behavior: reduce ? 'auto' : 'smooth'});
+  win.style.setProperty('--c', col); demo.style.setProperty('--c', col);
+  wopen.href = '#' + sc.id;
+  screen.innerHTML = '';
+  prog.style.transition = 'none'; prog.style.width = '0';
+  const u = addRow('u', ''); u.innerHTML = '<span class="pr">❯ </span>';
+  const t = document.createElement('span'); u.append(t);
+  const c = document.createElement('span'); c.className = 'caret'; u.append(c);
+  if (reduce) { t.textContent = sc.u; c.remove(); sc.out.forEach(([k, x]) => addRow(k, x)); return; }
+  for (const ch of sc.u) { t.textContent += ch; if (!await wait(45 + Math.random() * 45, my)) return; }
+  if (!await wait(350, my)) return; c.remove();
+  for (const [k, x] of sc.out) { addRow(k, x); if (!await wait(k === 'mut' ? 700 : 420, my)) return; }
+  void prog.offsetWidth; prog.style.transition = 'width 3.4s linear'; prog.style.width = '100%';
+  if (!await wait(3400, my)) return;
+  if (!visible) { pending = (i + 1) % SCENES.length; return; }
+  play((i + 1) % SCENES.length);
+}
+let visible = true, pending = null;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && pending !== null) { const n = pending; pending = null; play(n); } }).observe(demo);
+tabsEl.addEventListener('click', e => { const b = e.target.closest('.wtab'); if (b) play(+b.dataset.i); });
+play(0);
 
 document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사됨'; } catch (e) { b.textContent = '직접 복사하세요'; }
