@@ -68,6 +68,17 @@ gh skill install FAITRUEE/ai-workflow                    # 목록에서 골라 �
 gh skill install FAITRUEE/ai-workflow assumption-check   # 하나만 바로 설치
 ```
 
+### 유희왕 팀원용 (Claude Code · Codex)
+
+팀 프로젝트의 노션 · 슬랙 · GitHub 규칙을 담은 **팀 전용 스킬**입니다. 위의 14종에는 들어가지 않습니다.<br>
+[Node.js](https://nodejs.org) 18 이상과 [git](https://git-scm.com)이 필요합니다. 터미널에 한 줄을 붙여 넣습니다. 같은 명령을 다시 실행하면 최신 내용으로 바뀝니다.
+
+```bash
+npx -y github:FAITRUEE/ai-workflow yugioh-team
+```
+
+새 세션을 열고 *"유희왕 세팅해줘"* 라고 말하면 연결부터 확인까지 이어서 안내합니다. → [`teams/yugioh-team`](teams/yugioh-team/SKILL.md)
+
 설치가 끝나면 **평소 말투로 부탁하기만 하면** 맞는 스킬이 알아서 켜집니다.<br>
 (예: *"이거 진짜 되는 거 맞아? 확인해 봐"*)
 
@@ -562,6 +573,9 @@ ai-workflow/
 │   ├── repo-showcase/        # 저장소를 보여 줄 수 있는 상태로
 │   ├── presentation-review/  # 청중 눈으로 발표 자료 점검
 │   └── workspace-cleanup/    # + scripts/scan.py
+├── teams/
+│   └── yugioh-team/          # 유희왕 팀 전용 협업 스킬 (Claude Code · Codex)
+├── bin.mjs · package.json    # 팀 전용 스킬을 npx 한 줄로 설치
 ├── templates/                # CLAUDE.md · COLLAB.md 양식
 └── docs/                     # 소개 페이지(index.html) · README 그림 · 실제 화면
 ```

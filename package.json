@@ -1,0 +1,11 @@
+{
+  "name": "ai-workflow",
+  "version": "1.5.0",
+  "private": true,
+  "description": "팀 전용 스킬을 한 줄로 설치하는 명령. 공용 스킬 14종은 README의 설치 방법을 쓴다",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "ai-workflow": "bin.mjs" },
+  "files": ["bin.mjs", "teams"],
+  "engines": { "node": ">=18" }
+}
