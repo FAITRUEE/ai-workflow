@@ -7,6 +7,8 @@
 
 **슬랙에서 지키는 두 가지:** 팀원 글을 확인했으면 ✅를 답니다. 참고할 링크나 파일이 있으면 글에 같이 올립니다.
 
+> **팀장이고 슬랙 · 노션 · GitHub가 아직 없다면** 먼저 [`team-slack-setup`](../team-slack-setup/SKILL.md) · [`notion-team-hub`](../notion-team-hub/SKILL.md) · [`github-team-setup`](../github-team-setup/SKILL.md)으로 만듭니다. 아래 명령에서 맨 끝 이름만 바꿔 설치합니다.
+
 ## 1. 설치 (처음 한 번)
 
 [Node.js](https://nodejs.org) 18 이상과 [git](https://git-scm.com)을 설치하고, 터미널(윈도우는 PowerShell)에 붙여 넣습니다. 스킬이 바뀌면 같은 명령을 다시 실행합니다.
