@@ -3,6 +3,8 @@
 이미 있는 팀 프로젝트의 노션 · 슬랙 · GitHub에 **내 AI(Claude Code · Codex)를 연결하고, 팀 규칙대로 일하게** 하는 스킬입니다.<br>
 채널이나 문서를 새로 만들지는 않습니다. 아래 문장은 외울 필요 없이 비슷하게 말하면 됩니다.
 
+<img src="../../docs/images/team-day.png" alt="팀 프로젝트 하루 노선도. 읽기, 알리기, 만들기, 기록하기, 정리하기 순서로 슬랙 · 노션 · GitHub를 오가는 흐름과 단계마다 AI에게 할 말" width="100%">
+
 ## 1. 설치 (처음 한 번)
 
 [Node.js](https://nodejs.org) 18 이상과 [git](https://git-scm.com)을 설치하고, 터미널(윈도우는 PowerShell)에 붙여 넣습니다. 스킬이 바뀌면 같은 명령을 다시 실행합니다.
