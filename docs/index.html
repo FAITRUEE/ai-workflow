@@ -424,6 +424,23 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
 .cv-hint{font:500 14.5px var(--sans);color:var(--faint);margin-left:10px}
 @media (max-width:640px){.cv{margin:0 -16px}.cv-stage{height:590px}.cv-card{width:300px;margin-left:-150px;height:560px}.cv-hint{display:none}.cv-card .fig{height:auto;min-height:180px}}
 
+/* ===== 왜 만들었나: 장면 그림 ===== */
+.whys2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.whys2>li{border:1px solid var(--rule2);border-radius:16px;background:var(--card);padding:22px 24px 22px;display:flex;flex-direction:column;gap:16px}
+.whys2 h3{margin:0;font-size:21px;letter-spacing:-.02em;line-height:1.3}
+.whys2 h3 a{color:var(--ink);text-decoration:none}.whys2 h3 a:hover{color:var(--sky)}
+.whys2 svg{width:100%;height:auto;display:block;overflow:visible}
+.whys2 svg text{font-family:var(--sans);font-size:15px;fill:var(--ink)}
+.whys2 svg .wm{fill:var(--muted)}.whys2 svg .wr{fill:#F87171}.whys2 svg .wg{fill:#34D399}.whys2 svg .wb{font-weight:800}
+.whys2 svg .ws{font-size:13px}.whys2 svg .wmono{font-family:var(--mono);font-size:13px}.whys2 svg .wbig{font-size:46px;font-weight:800}
+.whys2 .so{margin:auto 0 0;font-size:16.5px;line-height:1.6;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+.whys2 .so b{color:var(--ink)}.whys2 .so .arr{color:var(--ok);font-weight:800}
+@media (max-width:900px){.whys2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){
+  .js .whys2>li{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .js .whys2>li.in{opacity:1;transform:none}
+  .js .whys2>li:nth-child(even){transition-delay:.12s}
+}
 /* ===== 왜 만들었나: 그림 ===== */
 .whys{grid-template-columns:1fr!important;gap:22px!important}
 .whys>li.wcard .wname{font:700 19px var(--sans);color:var(--ink);letter-spacing:-.02em}
@@ -568,19 +585,47 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
       <h2 class="label" data-reveal><span class="no">// 01</span><span class="tx">왜 만들었나</span></h2>
       <div>
         <p class="say-big" data-reveal><span class="ln">같은&nbsp;문제가&nbsp;반복되면,</span><span class="ln">그&nbsp;해결법을&nbsp;스킬로&nbsp;만들었습니다.</span></p>
-        <ul class="whys">
-          <li class="wcard" data-reveal><a class="wname" href="#assumption-check"><b>AI 예상만 믿었다가</b><span>어떻게 바꿨나 자세히</span></a>
-            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="bub">캐시 넣으면<br><b>42초</b> 빨라져요</div><span class="who-ai">AI 예상</span></div><p>AI 예상을 그대로 믿음</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big">+20초</b><div class="vs"><span class="ex">예상 −42초</span><span class="re">실측 +20초</span></div></div><p>재 보니 오히려 느려짐</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><ol class="mstep"><li>구간 고정</li><li>직접 측정</li><li>틀린 이유 기록</li></ol></div><p>“됐다” 적기 전에 잰다</p></div></div></li>
-          <li class="wcard" data-reveal><a class="wname" href="#api-verify"><b>테스트는 통과했는데</b><span>어떻게 바꿨나 자세히</span></a>
-            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="pass">단위 테스트<b>✓ 통과</b></div></div><p>통과했으니 완료</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big">403</b><div class="garb">curl “한글” → <span>��</span></div></div><p>실서버에선 달랐고, 원인은 한글 깨짐</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><div class="mflow"><span>가입</span><span>로그인</span><span>만들기</span><span>남의 것</span><span class="g">403 ✓</span></div></div><p>사용자 순서대로 실제 호출</p></div></div></li>
-          <li class="wcard" data-reveal><a class="wname" href="#doc-drift-check"><b>문서가 코드를 못 따라가서</b><span>어떻게 바꿨나 자세히</span></a>
-            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="docs"><i></i><i></i><i></i><i></i></div><span class="hand">손으로 대조 ×5</span></div><p>노션 명세를 붙여 넣고 비교</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big sm">PR #13~#18</b><div class="miss">내 문서 4개가 <span>놓침</span></div></div><p>그날 머지한 내용이 빠짐</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><div class="claims"><span><i class="g">✓</i>배포 자동</span><span><i class="r">✕</i>리전 <em>PR #19</em></span><span><i class="r">✕</i>인증 <em>PR #19</em></span></div></div><p>주장마다 근거와 대조</p></div></div></li>
-          <li class="wcard" data-reveal><a class="wname" href="#slack-worklog"><b>같은 기능을 두 번 만들어서</b><span>어떻게 바꿨나 자세히</span></a>
-            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="ppl"><span class="pa">A</span><span class="pb">B</span></div><span class="hand">각자 일을 잡음</span></div><p>시작 전에 공유 안 함</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big">×2</b><div class="dup"><span>같은 기능 <em>A</em></span><span>같은 기능 <em>B</em></span></div></div><p>두 사람이 따로 만듦</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><div class="slk"><b>[작업 시작]</b><span>남의 글부터 읽고</span><span>내 계획을 초안으로</span></div></div><p>겹치기 전에 보인다</p></div></div></li>
-          <li class="wcard" data-reveal><a class="wname" href="#notion-team-hub"><b>팀원이 AI로 노션을 못 읽어서</b><span>어떻게 바꿨나 자세히</span></a>
-            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="plan"><span>무료 플랜</span><b>블록 제한</b></div><span class="hand">→ 팀원은 게스트로</span></div><p>블록을 넉넉히 쓰려고</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><div class="lock"><i></i></div><div class="miss">게스트는 <span>AI 연결 불가</span></div></div><p>노션 AI 연결은 멤버만</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><div class="key"><span class="k1">내부 통합 토큰</span><span class="k2">→ 봇 권한으로 연결</span></div></div><p>게스트도 AI로 노션 읽기</p></div></div></li>
-          <li class="wcard" data-reveal><a class="wname" href="#presentation-review"><b>같은 지적을 수십 번 해서</b><span>어떻게 바꿨나 자세히</span></a>
-            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="deck"><i></i><i></i><i></i><b>69장</b></div></div><p>장마다 직접 짚으며 수정</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big sm">수십 번</b><div class="rep"><span>“109/255가 뭐지?”</span><span>“109/255가 뭐지?”</span><span>“109/255가 뭐지?”</span></div></div><p>같은 지적을 반복</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><ol class="mstep"><li>청중 눈으로 전체 점검</li><li>번호 목록으로</li><li>고른 번호만 수정</li></ol></div><p>한 번에 모아서</p></div></div></li>
+        <ul class="whys2">
+          <li data-reveal><h3><a href="#assumption-check">AI 예상만 믿었다가</a></h3>
+            <svg viewBox="0 0 400 190" role="img" aria-label="배포 시간이 AI 예상과 반대로 늘어난 그림"><text x="0" y="16" class="wm ws">배포에 걸리는 시간</text>
+<line x1="300" y1="32" x2="300" y2="176" stroke="#7E8BA0" stroke-dasharray="3 4"/>
+<text x="0" y="62" class="wm">원래</text><rect x="80" y="46" width="220" height="22" rx="5" fill="#344259"/>
+<text x="0" y="112" class="wm">AI 예상</text><rect x="80" y="96" width="160" height="22" rx="5" fill="#344259"/><rect x="240" y="96" width="60" height="22" rx="5" fill="none" stroke="#34D399" stroke-dasharray="4 3"/><text x="310" y="113" class="wg wb">−42초</text>
+<text x="0" y="162" class="wm">재 보니</text><rect x="80" y="146" width="220" height="22" rx="5" fill="#344259"/><rect x="300" y="146" width="32" height="22" rx="5" fill="#F87171"/><text x="340" y="163" class="wr wb">+20초</text></svg>
+            <p class="so"><span class="arr">→</span> 재 보기 전에는 <b>‘됐다’고 적지 않습니다.</b> 틀리면 왜 틀렸는지도 남깁니다.</p></li>
+          <li data-reveal><h3><a href="#api-verify">테스트는 통과했는데</a></h3>
+            <svg viewBox="0 0 400 190" role="img" aria-label="테스트는 통과했지만 실서버에서 403이 난 그림"><rect x="0" y="34" width="124" height="128" rx="12" fill="#1E2A3D" stroke="#344259"/><text x="62" y="68" text-anchor="middle" class="wm">단위 테스트</text><circle cx="62" cy="102" r="20" fill="#34D399"/><path d="M52 102l7 7 13-13" stroke="#0B1020" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="146" text-anchor="middle" class="wg wb">통과</text>
+<path d="M134 98h30" stroke="#7E8BA0" stroke-width="2"/><path d="M164 93l8 5-8 5z" fill="#7E8BA0"/><text x="153" y="84" text-anchor="middle" class="wm ws">실서버</text>
+<rect x="180" y="24" width="220" height="148" rx="12" fill="#0F1622" stroke="#344259"/><circle cx="198" cy="42" r="4" fill="#F87171"/><circle cx="212" cy="42" r="4" fill="#FBBF24"/><circle cx="226" cy="42" r="4" fill="#34D399"/>
+<text x="196" y="80" class="wmono wm">$ curl -d '이름=홍길동'</text><text x="196" y="116" class="wmono wr wb" style="font-size:19px">403 Forbidden</text><text x="196" y="150" class="wmono wm">이름=<tspan class="wr">���</tspan> 한글 깨짐</text></svg>
+            <p class="so"><span class="arr">→</span> 이제는 <b>실제 서버를 띄워</b> 가입부터 권한까지 사용자 순서대로 호출해 봅니다.</p></li>
+          <li data-reveal><h3><a href="#doc-drift-check">문서가 코드를 못 따라가서</a></h3>
+            <svg viewBox="0 0 400 190" role="img" aria-label="노션 문서 이후 머지된 PR 여섯 개가 문서에 빠진 그림"><rect x="0" y="34" width="96" height="124" rx="8" fill="#1E2A3D" stroke="#344259"/><text x="14" y="50" class="ws wb">명세</text><rect x="14" y="56" width="68" height="5" rx="2" fill="#344259"/><rect x="14" y="72" width="50" height="5" rx="2" fill="#344259"/><rect x="14" y="88" width="68" height="5" rx="2" fill="#344259"/><rect x="14" y="104" width="50" height="5" rx="2" fill="#344259"/><rect x="14" y="120" width="68" height="5" rx="2" fill="#344259"/><text x="48" y="180" text-anchor="middle" class="wm ws">노션 문서</text>
+<line x1="96" y1="96" x2="400" y2="96" stroke="#344259" stroke-width="2"/><circle cx="122" cy="96" r="7" fill="#38BDF8"/><text x="122" y="126" text-anchor="middle" class="wm ws">작성</text>
+<circle cx="170" cy="96" r="7" fill="#F87171"/><text x="170" y="126" text-anchor="middle" class="wr ws">#13</text><circle cx="212" cy="96" r="7" fill="#F87171"/><text x="212" y="126" text-anchor="middle" class="wr ws">#14</text><circle cx="254" cy="96" r="7" fill="#F87171"/><text x="254" y="126" text-anchor="middle" class="wr ws">#15</text><circle cx="296" cy="96" r="7" fill="#F87171"/><text x="296" y="126" text-anchor="middle" class="wr ws">#16</text><circle cx="338" cy="96" r="7" fill="#F87171"/><text x="338" y="126" text-anchor="middle" class="wr ws">#17</text><circle cx="380" cy="96" r="7" fill="#F87171"/><text x="380" y="126" text-anchor="middle" class="wr ws">#18</text><text x="275" y="58" text-anchor="middle" class="wr wb">그날 머지한 PR 6개</text><text x="275" y="160" text-anchor="middle" class="wm">문서에는 <tspan class="wr wb">하나도 없음</tspan></text></svg>
+            <p class="so"><span class="arr">→</span> 문서의 주장 하나하나를 <b>코드·PR과 대조</b>하고, 근거로 파일이나 PR 번호를 붙입니다.</p></li>
+          <li data-reveal><h3><a href="#slack-worklog">같은 기능을 두 번 만들어서</a></h3>
+            <svg viewBox="0 0 400 190" role="img" aria-label="두 팀원이 같은 기능을 따로 만든 그림"><circle cx="28" cy="58" r="22" fill="#38BDF8"/><text x="28" y="64" text-anchor="middle" class="wb" style="fill:#0B1020;font-size:17px">A</text>
+<circle cx="28" cy="138" r="22" fill="#A78BFA"/><text x="28" y="144" text-anchor="middle" class="wb" style="fill:#0B1020;font-size:17px">B</text>
+<path d="M60 58h40" stroke="#7E8BA0" stroke-width="2"/><path d="M100 53l8 5-8 5z" fill="#7E8BA0"/><path d="M60 138h40" stroke="#7E8BA0" stroke-width="2"/><path d="M100 133l8 5-8 5z" fill="#7E8BA0"/>
+<rect x="116" y="36" width="150" height="44" rx="8" fill="rgba(248,113,113,.1)" stroke="#F87171" stroke-dasharray="5 4"/><text x="191" y="64" text-anchor="middle">로그인 기능</text>
+<rect x="116" y="116" width="150" height="44" rx="8" fill="rgba(248,113,113,.1)" stroke="#F87171" stroke-dasharray="5 4"/><text x="191" y="144" text-anchor="middle">로그인 기능</text>
+<text x="338" y="112" text-anchor="middle" class="wr wbig">×2</text><text x="338" y="140" text-anchor="middle" class="wm ws">서로 모른 채</text></svg>
+            <p class="so"><span class="arr">→</span> 작업을 잡기 전에 <b>팀원이 올린 [작업 시작] 글부터</b> 읽고 내 계획을 씁니다.</p></li>
+          <li data-reveal><h3><a href="#notion-team-hub">팀원이 AI로 노션을 못 읽어서</a></h3>
+            <svg viewBox="0 0 400 190" role="img" aria-label="노션에서 멤버만 AI와 연결되고 게스트는 막힌 그림"><rect x="0" y="16" width="250" height="168" rx="12" fill="#1E2A3D" stroke="#344259"/><text x="16" y="40" class="wm ws">노션 팀 공간 · 무료 플랜</text>
+<circle cx="36" cy="80" r="16" fill="#38BDF8"/><text x="62" y="86">멤버(나)</text>
+<circle cx="36" cy="138" r="14" fill="#7E8BA0"/><circle cx="66" cy="138" r="14" fill="#7E8BA0"/><circle cx="96" cy="138" r="14" fill="#7E8BA0"/><text x="120" y="144" class="wm">게스트 팀원</text>
+<text x="16" y="174" class="wm ws">블록 제한 때문에 게스트로 초대</text>
+<path d="M140 80 C230 80 260 96 318 98" stroke="#34D399" stroke-width="2.5" fill="none"/><text x="276" y="78" class="wg wb" style="font-size:20px">✓</text>
+<path d="M210 140 C260 140 280 112 318 104" stroke="#F87171" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+<rect x="263" y="122" width="22" height="18" rx="3" fill="#F87171"/><path d="M267 122v-6a7 7 0 0 1 14 0v6" stroke="#F87171" stroke-width="3" fill="none"/>
+<circle cx="354" cy="100" r="34" fill="#0F1622" stroke="#38BDF8" stroke-width="2"/><text x="354" y="107" text-anchor="middle" class="wb" style="fill:#38BDF8;font-size:20px">AI</text></svg>
+            <p class="so"><span class="arr">→</span> <b>내부 통합 토큰</b>을 나눠, 게스트 팀원도 봇 권한으로 AI가 노션을 읽게 했습니다.</p></li>
+          <li data-reveal><h3><a href="#presentation-review">같은 지적을 수십 번 해서</a></h3>
+            <svg viewBox="0 0 400 190" role="img" aria-label="슬라이드마다 같은 물음표 메모가 붙은 그림"><text x="0" y="24" style="fill:#FBBF24" class="wb">“109/255가 뭐지?”</text><rect x="0" y="48" width="76" height="54" rx="5" fill="#1E2A3D" stroke="#344259"/><rect x="8" y="78" width="40" height="4" rx="2" fill="#344259"/><rect x="8" y="88" width="28" height="4" rx="2" fill="#344259"/><rect x="44" y="54" width="26" height="20" rx="3" fill="#FBBF24"/><text x="57" y="69" text-anchor="middle" class="wb" style="fill:#3A2A00">?</text><rect x="86" y="48" width="76" height="54" rx="5" fill="#1E2A3D" stroke="#344259"/><rect x="94" y="78" width="40" height="4" rx="2" fill="#344259"/><rect x="94" y="88" width="28" height="4" rx="2" fill="#344259"/><rect x="130" y="54" width="26" height="20" rx="3" fill="#FBBF24"/><text x="143" y="69" text-anchor="middle" class="wb" style="fill:#3A2A00">?</text><rect x="172" y="48" width="76" height="54" rx="5" fill="#1E2A3D" stroke="#344259"/><rect x="180" y="78" width="40" height="4" rx="2" fill="#344259"/><rect x="180" y="88" width="28" height="4" rx="2" fill="#344259"/><rect x="216" y="54" width="26" height="20" rx="3" fill="#FBBF24"/><text x="229" y="69" text-anchor="middle" class="wb" style="fill:#3A2A00">?</text><rect x="0" y="114" width="76" height="54" rx="5" fill="#1E2A3D" stroke="#344259"/><rect x="8" y="144" width="40" height="4" rx="2" fill="#344259"/><rect x="8" y="154" width="28" height="4" rx="2" fill="#344259"/><rect x="44" y="120" width="26" height="20" rx="3" fill="#FBBF24"/><text x="57" y="135" text-anchor="middle" class="wb" style="fill:#3A2A00">?</text><rect x="86" y="114" width="76" height="54" rx="5" fill="#1E2A3D" stroke="#344259"/><rect x="94" y="144" width="40" height="4" rx="2" fill="#344259"/><rect x="94" y="154" width="28" height="4" rx="2" fill="#344259"/><rect x="130" y="120" width="26" height="20" rx="3" fill="#FBBF24"/><text x="143" y="135" text-anchor="middle" class="wb" style="fill:#3A2A00">?</text><rect x="172" y="114" width="76" height="54" rx="5" fill="#1E2A3D" stroke="#344259"/><rect x="180" y="144" width="40" height="4" rx="2" fill="#344259"/><rect x="180" y="154" width="28" height="4" rx="2" fill="#344259"/><rect x="216" y="120" width="26" height="20" rx="3" fill="#FBBF24"/><text x="229" y="135" text-anchor="middle" class="wb" style="fill:#3A2A00">?</text>
+<text x="340" y="104" text-anchor="middle" class="wr wbig" style="font-size:36px">수십 번</text><text x="340" y="134" text-anchor="middle" class="wm ws">같은 지적 반복</text></svg>
+            <p class="so"><span class="arr">→</span> 전체를 <b>한 번에 점검해 번호 목록</b>으로 받고, 고른 번호만 고칩니다.</p></li>
         </ul>
       </div>
     </div>
