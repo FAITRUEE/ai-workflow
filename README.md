@@ -344,7 +344,7 @@ AI가 코드를 빨리 쓰는 만큼, **"합쳐도 되는가"는 매번 같은 �
 
 <br>
 
-### 기록 · 전달
+### 기록 · 정리
 
 <details>
 <summary>🧾 <b><code>contribution-audit</code></b> — 내가 한 것만 가려 문서로</summary>
@@ -404,10 +404,6 @@ AI가 코드를 빨리 쓰는 만큼, **"합쳐도 되는가"는 매번 같은 �
 - **시작된 곳** — 눈치 최종 발표(69장). "이 숫자 뭔지 모를 것 같아"를 수십 번 반복한 뒤
 
 </details>
-
-<br>
-
-### 정리
 
 <details>
 <summary>🧹 <b><code>workspace-cleanup</code></b> — 쌓인 파일 치우고, 복잡한 문서 정리</summary>
