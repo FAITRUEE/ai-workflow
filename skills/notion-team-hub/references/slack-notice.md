@@ -32,24 +32,29 @@ nodejs.org 접속 → LTS 버튼 눌러서 설치
 
 ■ 2단계 — 명령어 한 줄 실행
 
-아래에서 본인 OS 것만 복사해서 터미널에 붙여넣으세요.
+아래에서 본인이 쓰는 AI · OS 것만 복사해서 터미널에 붙여넣으세요.
 '받은토큰' 자리에 DM으로 받은 토큰을 그대로 붙여넣으면 됩니다.
 
-윈도우:
+Claude Code — 윈도우:
    claude mcp add notion --scope user --env NOTION_TOKEN=받은토큰 -- cmd /c npx -y @notionhq/notion-mcp-server
 
-맥:
+Claude Code — 맥 · 리눅스:
    claude mcp add notion --scope user --env NOTION_TOKEN=받은토큰 -- npx -y @notionhq/notion-mcp-server
+
+GitHub Copilot CLI (OS 공통):
+   copilot mcp add notion --env NOTION_TOKEN=받은토큰 -- npx -y @notionhq/notion-mcp-server
+
+VS Code의 Copilot:
+   저장소에 들어 있는 .vscode/mcp.json을 열고 위쪽 「Start」를 누르면 토큰을 묻습니다.
+   (저장소에 이 파일이 없으면 저에게 말해 주세요)
 
 
 ■ 3단계 — 확인
 
-   claude mcp list
+Claude Code는  claude mcp list  에서  notion: ... - ✅ Connected  가 보이면 끝입니다.
+Copilot은 채팅 창의 도구 목록에 notion이 보이면 됩니다.
 
-목록에 이렇게 나오면 끝입니다:
-   notion: ... - ✅ Connected
-
-Claude를 새 창(새 세션)으로 열고 "노션에서 <문서이름> 찾아줘" 해보세요.
+AI를 새 창(새 세션)으로 열고 "노션에서 <문서이름> 찾아줘" 해보세요.
 ※ 이미 열려있던 세션에는 안 붙습니다. 꼭 새로 여세요.
 
 

@@ -1,4 +1,4 @@
-# 팀원이 Claude로 이 노션을 읽게 하기
+# 팀원이 AI(Claude · Copilot)로 이 노션을 읽게 하기
 
 2026-10-27 머신러닝 프로젝트에서 실제로 깔아 본 절차. 결론부터: **게스트는 OAuth 방식으로 못 붙는다.
 내부 통합 토큰을 써야 한다.**
@@ -31,13 +31,29 @@ Plus는 멤버당 월 ₩14,000이다. 교육 무료 Plus는 1인 워크스페�
      토큰 가진 사람이 `/v1/users`로 팀원 이메일을 조회할 수 있다. 트레이드오프를 사용자에게 말하고 고르게 한다.
 3. **「프로젝트 홈」 한 곳만 연결한다.** 하위 문서·DB는 상속된다.
    - 페이지 ··· → 연결(Connections) → 통합 선택, 또는 통합 설정의 액세스(Access) 탭.
-   - **이 단계를 빼먹으면 토큰은 멀쩡한데 아무것도 안 읽힌다.** `claude mcp list`에는 ✓ Connected로
+   - **이 단계를 빼먹으면 토큰은 멀쩡한데 아무것도 안 읽힌다.** AI 쪽 연결 목록(`claude mcp list` 등)에는 Connected로
      떠서 제일 헷갈린다. 반드시 아래 검증을 돌린다.
 4. `scripts/verify_notion_integration.py`로 확인한다.
 5. 토큰은 DM으로 배포한다. 공개 채널에 평문으로 올리면 나중에 채널을 나간 사람도 계속 쓴다.
-6. 팀원은 각자:
-   - 윈도우 `claude mcp add notion --scope user --env NOTION_TOKEN=받은토큰 -- cmd /c npx -y @notionhq/notion-mcp-server`
-   - 맥 `claude mcp add notion --scope user --env NOTION_TOKEN=받은토큰 -- npx -y @notionhq/notion-mcp-server`
+6. 팀원은 각자 쓰는 AI에 붙인다 (Node.js가 있어야 `npx`가 돈다).
+   - **Claude Code** — 윈도우 `claude mcp add notion --scope user --env NOTION_TOKEN=받은토큰 -- cmd /c npx -y @notionhq/notion-mcp-server`
+     · 맥 · 리눅스 `claude mcp add notion --scope user --env NOTION_TOKEN=받은토큰 -- npx -y @notionhq/notion-mcp-server`
+   - **GitHub Copilot CLI** — `copilot mcp add notion --env NOTION_TOKEN=받은토큰 -- npx -y @notionhq/notion-mcp-server`
+     (설정은 `~/.copilot/mcp-config.json`에 저장된다)
+   - **VS Code의 Copilot** — 저장소에 `.vscode/mcp.json`을 두면 팀원 모두 같은 설정을 쓴다. 토큰은 파일에 적지 않고 열 때 묻게 한다.
+     ```json
+     {
+       "inputs": [{ "type": "promptString", "id": "notion_token", "description": "노션 토큰", "password": true }],
+       "servers": {
+         "notion": {
+           "command": "npx",
+           "args": ["-y", "@notionhq/notion-mcp-server"],
+           "env": { "NOTION_TOKEN": "${input:notion_token}" }
+         }
+       }
+     }
+     ```
+   - 어느 AI로 붙였든 연결 확인은 아래 검증 스크립트로 한다. 연결 목록에 Connected로 떠도 문서가 0건일 수 있다.
 7. **프로젝트가 끝나면 통합을 삭제한다.** 토큰 회수가 따로 없어서 그게 유일한 차단 수단이다.
 
 ## 검증

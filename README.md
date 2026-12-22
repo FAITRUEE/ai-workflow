@@ -6,7 +6,8 @@
 
 <p align="center">
   <img src="docs/images/badge-plugin.svg" alt="Claude Code plugin">
-  <img src="docs/images/badge-skills.svg" alt="skills 12">
+  <img src="docs/images/badge-copilot.svg" alt="GitHub Copilot skills">
+  <img src="docs/images/badge-skills.svg" alt="skills 13">
   <img src="docs/images/badge-templates.svg" alt="templates 2">
   <img src="docs/images/badge-license.svg" alt="MIT license">
 </p>
@@ -15,7 +16,7 @@
   <a href="https://faitruee.github.io/ai-workflow/"><b>소개 페이지</b></a> ·
   <a href="#-설치">설치</a> ·
   <a href="#-처음이라면">처음이라면</a> ·
-  <a href="#-스킬-12종">스킬 12종</a> ·
+  <a href="#-스킬-13종">스킬 13종</a> ·
   <a href="#-일하는-방식">일하는 방식</a> ·
   <a href="#-프로젝트에서-실제로-한-것">프로젝트 사례</a> ·
   <a href="#-양식">양식</a>
@@ -28,56 +29,75 @@ AI 코딩 도구는 코드를 빨리 써 줍니다.
 그만큼 **확인하지 않은 예상이 사실처럼 문서에 적히기도 쉽습니다.**
 
 이 저장소는 프로젝트마다 그 문제를 겪으며 굳힌 규칙과,<br>
-그 규칙을 Claude Code가 매번 따르도록 옮긴 **스킬 12종 · 양식 2종**을 모은 것입니다.
+그 규칙을 AI가 매번 따르도록 옮긴 **스킬 13종 · 양식 2종**을 모은 것입니다.<br>
+스킬은 공개 표준인 [Agent Skills](https://github.com/agentskills/agentskills) 형식이라 **Claude Code와 GitHub Copilot에서 함께 읽힙니다.**
 
 > **AI에게는 초안과 구현을 맡기고,**<br>
 > **방향 · 기준 · 확인 · 병합은 제가 합니다.**
 
-🌐 **한눈에 보기** — 스킬 12종을 눌러 펼쳐 보는 소개 페이지: **[faitruee.github.io/ai-workflow](https://faitruee.github.io/ai-workflow/)**
+🌐 **한눈에 보기** — 스킬 13종을 눌러 펼쳐 보는 소개 페이지: **[faitruee.github.io/ai-workflow](https://faitruee.github.io/ai-workflow/)**
 
 <br>
 
 ## ⚡ 설치
 
-Claude Code에서 두 줄이면 됩니다.
+### Claude Code
+
+두 줄이면 됩니다.
 
 ```text
 /plugin marketplace add FAITRUEE/ai-workflow
 /plugin install ai-workflow@ai-workflow
 ```
 
+### GitHub Copilot
+
+GitHub CLI(2.90 이상)의 `gh skill`로 설치합니다. 저장소를 고르면 스킬 목록이 나옵니다.
+
+```bash
+gh skill preview FAITRUEE/ai-workflow assumption-check   # 설치 전에 내용 보기
+gh skill install FAITRUEE/ai-workflow                    # 목록에서 골라 설치
+gh skill install FAITRUEE/ai-workflow assumption-check   # 하나만 바로 설치
+```
+
 설치가 끝나면 **평소 말투로 부탁하기만 하면** 맞는 스킬이 알아서 켜집니다.<br>
 (예: *"이거 진짜 되는 거 맞아? 확인해 봐"*)
 
 <details>
-<summary><b>업데이트 · 삭제 · 플러그인 없이 쓰기</b></summary>
+<summary><b>업데이트 · 삭제 · 폴더에 직접 넣어 쓰기</b></summary>
 
 <br>
 
 **업데이트**
 
 ```text
-/plugin marketplace update ai-workflow
+/plugin marketplace update ai-workflow      # Claude Code
+gh skill update --all                       # GitHub Copilot
 ```
 
 **삭제**
 
 ```text
-/plugin uninstall ai-workflow@ai-workflow
+/plugin uninstall ai-workflow@ai-workflow   # Claude Code
+/skills remove assumption-check             # GitHub Copilot CLI
 ```
 
-**플러그인 없이 쓰기** — 필요한 스킬 폴더만 `~/.claude/skills/`에 복사합니다.
+**폴더에 직접 넣어 쓰기** — 필요한 스킬 폴더만 복사합니다. 넣는 곳은 쓰는 도구에 따라 다릅니다.
 
 ```bash
 git clone https://github.com/FAITRUEE/ai-workflow.git
-cp -r ai-workflow/skills/assumption-check ~/.claude/skills/
+cp -r ai-workflow/skills/assumption-check ~/.claude/skills/    # Claude Code, 모든 프로젝트
+cp -r ai-workflow/skills/assumption-check ~/.copilot/skills/   # GitHub Copilot, 모든 프로젝트
+cp -r ai-workflow/skills/assumption-check .github/skills/      # Copilot, 이 저장소에서만 (팀원 모두에게 적용)
 ```
+
+`.claude/skills/`에 넣어 두면 Claude Code와 Copilot이 둘 다 읽습니다.
 
 </details>
 
 **필요한 것**
 
-- Claude Code
+- Claude Code, 또는 GitHub Copilot(CLI · 클라우드 에이전트 · VS Code)
 - 스크립트가 든 스킬만 Python 3
   - `oof-error-analysis` → `numpy` · `pandas`
   - `notion-team-hub` → 표준 라이브러리만 (추가 설치 없음)
@@ -86,13 +106,14 @@ cp -r ai-workflow/skills/assumption-check ~/.claude/skills/
 
 ## 🚀 처음이라면
 
-12개를 다 볼 필요는 없습니다. 지금 하는 일에 맞는 것부터 고르세요.
+13개를 다 볼 필요는 없습니다. 지금 하는 일에 맞는 것부터 고르세요.
 
 | 지금 상황 | 먼저 써 볼 스킬 |
 |---|---|
 | 혼자 개발 중이고, AI가 "됐다"고 하는 게 불안하다 | [`assumption-check`](skills/assumption-check/SKILL.md) · [`api-verify`](skills/api-verify/SKILL.md) |
 | 팀 프로젝트를 막 시작한다 | [`github-team-setup`](skills/github-team-setup/SKILL.md) · [`notion-team-hub`](skills/notion-team-hub/SKILL.md) · [`slack-worklog`](skills/slack-worklog/SKILL.md) |
 | 분류 대회 · 실험에서 점수가 안 오른다 | [`oof-error-analysis`](skills/oof-error-analysis/SKILL.md) |
+| 팀원 PR을 합쳐도 되는지 모르겠다 | [`pr-merge-check`](skills/pr-merge-check/SKILL.md) |
 | 노션 명세 · README가 지금 코드와 맞는지 모르겠다 | [`doc-drift-check`](skills/doc-drift-check/SKILL.md) |
 | 끝난 팀 프로젝트를 이력서 · 포트폴리오에 정리한다 | [`contribution-audit`](skills/contribution-audit/SKILL.md) · [`repo-showcase`](skills/repo-showcase/SKILL.md) |
 | 발표가 코앞인데 청중이 이해할지 모르겠다 | [`presentation-review`](skills/presentation-review/SKILL.md) |
@@ -100,7 +121,7 @@ cp -r ai-workflow/skills/assumption-check ~/.claude/skills/
 
 <br>
 
-## 🧰 스킬 12종
+## 🧰 스킬 13종
 
 > 스킬 이름을 누르면 자세한 설명이 펼쳐집니다.
 
@@ -135,7 +156,8 @@ cp -r ai-workflow/skills/assumption-check ~/.claude/skills/
 
 단위 테스트가 통과해도, 실제 서버에서는 인증 필터 · 직렬화 · 설정 때문에 다르게 동작합니다.
 
-그래서 서버를 백그라운드로 띄우고, **사용자가 밟는 순서 그대로** 돌린 뒤 치웁니다.
+그래서 서버를 백그라운드로 띄우고, **사용자가 밟는 순서 그대로** 돌린 뒤 치웁니다.<br>
+먼저 **Windows · macOS · Linux와 프로젝트 종류(Gradle · Maven · npm · Python)를 알아내** 그 환경에 맞는 명령을 고르고, 필요한 도구가 없으면 설치 방법을 보여 줍니다.
 
 ```text
 가입 → 로그인 → 데이터 만들기 → 설정 바꾸기 → 다른 사용자로 남의 데이터 조회 (403이어야 정상)
@@ -196,15 +218,16 @@ AI와 일하면 코드는 하루에도 여러 번 바뀌는데, 노션 명세 ·
 
 <br>
 
-오늘 머지된 PR · 실험 기록 · 다음 할 일을 모아 슬랙 초안을 만듭니다.
+오늘 머지된 PR · 실험 기록 · 다음 할 일을 모아 슬랙 초안을 만들고, 진행 표도 같은 상태로 맞춥니다.
 
 - **보내는 건 사람이** 합니다
 - 키 · 토큰은 **절대 넣지 않습니다**
 - 착수 전에 **다른 사람의 [작업 시작]부터 읽어**, 같은 일을 두 사람이 잡지 않게 합니다
+- 질문 받은 스레드의 답글 초안, 새 글 확인, 초안을 보냈는지 확인까지 합니다
 
 <!-- -->
 
-- **이렇게 말해 보세요** — *"작업 시작 메시지 써 줘"* · *"오늘 한 거 정리해서 슬랙에"*
+- **이렇게 말해 보세요** — *"작업 시작 메시지 써 줘"* · *"오늘 한 거 정리해서 슬랙에"* · *"슬랙 뭐 올라왔어?"*
 - **시작된 곳** — One Action에서 같은 기능을 두 사람이 만드는 일이 두 번 생긴 뒤, 타운시그널에서 스킬로
 
 </details>
@@ -217,10 +240,10 @@ AI와 일하면 코드는 하루에도 여러 번 바뀌는데, 노션 명세 ·
 새 팀 프로젝트의 노션을 정해진 틀로 깔고, 다 만든 뒤 문서끼리 맞는지 점검합니다.
 
 ```text
-홈 · 문서 6장 · 칸반 · 실험 기록 · 일일진행일지
+홈 · 문서(ML 6장 · 웹 서비스 6장 · 해커톤 3장 중 고름) · 칸반 · 실험 기록 · 일일진행일지
 ```
 
-**게스트 팀원도 각자 AI로 같은 노션을 읽게** 만드는 것까지 다룹니다.<br>
+**게스트 팀원도 각자 AI(Claude · Copilot)로 같은 노션을 읽게** 만드는 것까지 다룹니다.<br>
 내부 통합 토큰 연결 → 검증 스크립트 → 설정법 공지문 순서입니다.
 
 - **이럴 때 켜집니다**
@@ -260,12 +283,34 @@ AI와 일하면 코드는 하루에도 여러 번 바뀌는데, 노션 명세 ·
 - 조직 하나 + `AI` · `BE` · `FE` 저장소
 - 조직 공통 PR · 이슈 템플릿
 - **브랜치 이름(`feat/` · `fix/` · `docs/`…)으로 PR 라벨이 자동으로 붙는** 워크플로
-- [필수] · [권장] · [의견]으로 나눈 리뷰, squash 병합
+- [필수] · [권장] · [의견]으로 나눈 리뷰, squash 병합 (병합 확인 절차는 `pr-merge-check`)
 
 실제로 쓰던 파일을 [`templates/`](skills/github-team-setup/templates)에 그대로 넣었습니다.
 
 - **이렇게 말해 보세요** — *"깃허브 세팅해 줘"* · *"PR 템플릿 만들고 라벨 자동으로 붙게"*
 - **시작된 곳** — 낙상 감지 · 온점 · 눈치 · 스터디 매칭 서비스에서 매번 같은 것을 깔던 일
+
+</details>
+
+<details>
+<summary>🔀 <b><code>pr-merge-check</code></b> — PR을 합쳐도 되는지 확인하고, 허락받은 것만 병합</summary>
+
+<br>
+
+AI가 코드를 빨리 쓰는 만큼, **"합쳐도 되는가"는 매번 같은 기준으로** 확인합니다.
+
+```text
+충돌 · CI · 리뷰 상태 → 수정 요청이 코드에 실제로 들어갔는지 대조 → 최신 main과 합쳐 테스트 → 판단 표
+```
+
+- **병합은 사람이 정합니다.** 한 PR에 받은 허락을 다른 PR에 쓰지 않고, 리뷰를 넘기는 병합은 한 번 더 묻습니다
+- 작성자의 "반영했어요"만 믿지 않고 **head 커밋의 코드로** 확인합니다
+- 리뷰 댓글은 [필수] · [권장] · [의견]으로 나누고, 병합 뒤 진행 기록(AGENTS.md · 노션 PR 표)까지 맞춥니다
+
+<!-- -->
+
+- **이렇게 말해 보세요** — *"이 PR 머지해도 돼?"* · *"리뷰 반영됐는지 봐 줘"* · *"열린 PR 정리해 줘"*
+- **시작된 곳** — WhiteEye (2026-12) — 하루에 PR 세 개를 같은 순서로 확인하던 일
 
 </details>
 
@@ -474,10 +519,10 @@ AI 두 개를 동시에 쓰면 빠르지만, 서로의 코드를 고치기 시�
 ```text
 ai-workflow/
 ├── .claude-plugin/
-│   ├── marketplace.json      # /plugin marketplace add 로 읽히는 목록
+│   ├── marketplace.json      # Claude Code: /plugin marketplace add 로 읽히는 목록
 │   ├── plugin.json           # 플러그인 정보
 │   └── icon.png
-├── skills/
+├── skills/                   # Claude Code · Copilot 공용 (SKILL.md)
 │   ├── assumption-check/     # 확인하고 적기
 │   ├── api-verify/           # 서버 띄워 실제 API로 확인
 │   ├── doc-drift-check/      # 문서 ↔ 코드 대조
@@ -486,6 +531,7 @@ ai-workflow/
 │   ├── notion-team-hub/      # + references/ · scripts/verify_notion_integration.py
 │   ├── notion-publish/       # md 원고 → 노션 정본
 │   ├── github-team-setup/    # + templates/ (labeler · PR · 이슈 템플릿)
+│   ├── pr-merge-check/       # PR 병합 확인 → 병합 → 기록 맞추기
 │   ├── contribution-audit/   # 내 기여만 가려 문서로
 │   ├── repo-showcase/        # 저장소를 보여 줄 수 있는 상태로
 │   ├── presentation-review/  # 청중 눈으로 발표 자료 점검
@@ -496,14 +542,14 @@ ai-workflow/
 
 각 `SKILL.md`는 맨 위에 `name`과 `description`만 둡니다.
 
-Claude는 `description`을 보고 언제 이 스킬을 켤지 판단합니다.<br>
+Claude와 Copilot은 `description`을 보고 언제 이 스킬을 켤지 판단합니다.<br>
 그래서 **"이럴 때 쓴다"를 사용자가 실제로 하는 말로** 적었습니다.
 
 <br>
 
 ## ⚠️ 설치 전에
 
-- 스킬은 Claude에게 일하는 방식을 알려 주는 문서이고, 일부는 **스크립트를 실행합니다.**<br>
+- 스킬은 AI에게 일하는 방식을 알려 주는 문서이고, 일부는 **스크립트를 실행합니다.**<br>
   설치 전에 `scripts/`를 한 번 읽어 보세요.
 - `verify_notion_integration.py`는 노션 토큰을 **명령줄이 아니라 파일 경로로** 받습니다.<br>
   - 토큰 파일은 git 저장소 밖에 두세요.
@@ -519,6 +565,9 @@ Claude는 `description`을 보고 언제 이 스킬을 켤지 판단합니다.<b
   `oof-error-analysis`는 **분류** 문제용이고, 회귀에는 쓰지 않습니다.
 - `notion-team-hub`의 토큰 방식은 팀원 전원이 같은 봇 권한으로 붙습니다.<br>
   그래서 **노션 편집 기록에 누가 썼는지 남지 않고**, 담당 칸을 직접 채우는 규칙으로 보완합니다.
+- 스킬은 Claude Code에서 쓰며 다듬었습니다. **GitHub Copilot에서는 아직 직접 돌려 보지 않았습니다.**<br>
+  형식은 Copilot 공식 문서의 규칙(`SKILL.md` · `name` · `description`)에 맞췄습니다.
+  - 노션 · 슬랙 스킬은 **노션 · 슬랙 공식 MCP 서버의 도구 이름**으로 적었습니다. 다른 서버를 붙였을 때는 스킬 안의 「도구 이름 읽는 법」 표로 맞는 도구를 찾습니다.
 - One Action의 배포 시간 수치는 **구간마다 1회 측정**한 값입니다. 반복 측정한 평균이 아닙니다.
 
 <br>
