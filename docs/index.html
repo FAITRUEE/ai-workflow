@@ -22,6 +22,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);overflow-x:hidden;color:var(--ink);font:17px/1.7 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+p,li,dd,figcaption,.line,.ex,.ask,.tpl span,.lede,.src{text-wrap:pretty}
+h1,h2,h3,.say-big,.resth{text-wrap:balance}
 :focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
 .wrap{width:min(1160px,100% - 48px);margin:0 auto}
 .m{font-family:var(--mono);font-size:.84em;letter-spacing:-.01em}
@@ -97,7 +99,7 @@ h1{font-size:clamp(40px,5vw,68px);line-height:1.12;letter-spacing:-.045em;font-w
 /* 섹션 공통 */
 section{padding:clamp(72px,11vh,120px) 0 0}
 .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px}
-.sec>.label{font-size:15px;font-weight:700;color:var(--muted);padding-top:10px;border-top:2px solid var(--sky);align-self:start;font-family:var(--mono);font-size:14px}
+.sec>.label{font-size:15px;font-weight:700;color:var(--muted);padding-top:10px;border-top:2px solid var(--sky);align-self:start;font-size:14px}
 .say-big{font-size:clamp(26px,2.8vw,36px);line-height:1.35;letter-spacing:-.03em;font-weight:700;margin:0 0 36px;max-width:24em}
 
 /* 네 단계 */
@@ -150,7 +152,7 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 /* 대표 스킬 그림 */
 .fig{height:210px;border-bottom:1px solid var(--rule);background:radial-gradient(120% 90% at 0% 0%,rgba(37,99,235,.16),transparent 60%),#0A1020;padding:22px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:14px;overflow:hidden}
 .fig .row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
-.fig .k{flex:none;font:600 12px var(--mono);color:var(--faint);width:64px}
+.fig .k{flex:none;font:700 12.5px var(--sans);color:var(--faint);width:64px}
 .fig .box{border:1px solid var(--rule2);background:var(--card2);border-radius:8px;padding:6px 10px;white-space:nowrap}
 .fig .x{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
 .fig .y{color:var(--ok);font-weight:700;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
@@ -158,7 +160,7 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 .fig .chips{display:flex;gap:6px;flex-wrap:wrap}
 .fig .chip{font-size:12.5px;border:1px solid var(--rule2);border-radius:999px;padding:2px 10px;color:var(--muted)}
 .fig table{border-collapse:collapse;width:100%;font-size:13.5px}
-.fig th{font:600 12px var(--mono);color:var(--faint);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--rule2)}
+.fig th{font:700 12.5px var(--sans);color:var(--faint);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--rule2)}
 .fig td{padding:6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
 .fig td.m{color:var(--muted)}
 .fig .bad{color:var(--no)}.fig .good{color:var(--ok)}
@@ -166,7 +168,7 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 .fig .people{display:grid;gap:6px}
 .fig .who{border:1px solid var(--rule2);background:var(--card2);border-radius:8px;padding:5px 10px;font-size:13px;white-space:nowrap}
 .fig .who em{font-style:normal;color:var(--violet);font-size:12px;margin-left:4px}
-.fig .tok{font:600 12px var(--mono);color:var(--sky);text-align:center;line-height:1.4}
+.fig .tok{font:700 12.5px var(--sans);color:var(--sky);text-align:center;line-height:1.4}
 .fig .space{border:1px solid rgba(167,139,250,.5);border-radius:10px;padding:10px 12px;background:rgba(167,139,250,.07)}
 .fig .space b{display:block;font-size:13.5px;margin-bottom:6px}
 .fig .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -174,7 +176,7 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 .fig .col b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
 .fig .col.me{border-color:rgba(52,211,153,.45)}.fig .col.me b{color:var(--ok)}
 .fig .col.q b{color:#FBBF24}
-.fig .src{font:12.5px var(--mono);color:var(--faint);margin:0}
+.fig .src{font:12.5px var(--sans);color:var(--faint);margin:0}
 @media (max-width:640px){.fig{height:auto;min-height:190px;padding:18px 14px}.fig td{white-space:normal;padding:6px 4px;font-size:12.5px}.fig th{padding:0 4px 6px}.fig .box{white-space:normal}.fig .k{width:auto}.fig .hub{grid-template-columns:1fr}.fig .tok{text-align:left}.fig .three{grid-template-columns:1fr}}
 
 .dfig{height:auto;border:1px solid var(--rule2);border-radius:10px;gap:12px}
@@ -373,7 +375,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
         </div>
         <h3 class="resth">나머지 9종</h3>
         <div class="rest">
-          <button class="rcard" type="button" data-id="api-verify" style="--c:#38BDF8"><span class="rg">확인·검증</span><span class="name">api-verify</span><span class="line">서버를 띄워 가입부터 권한 확인까지 실제 API로 한 바퀴</span><span class="go">자세히 ↗</span></button>
+          <button class="rcard" type="button" data-id="api-verify" style="--c:#38BDF8"><span class="rg">확인·검증</span><span class="name">api-verify</span><span class="line">서버를 띄워 가입부터 권한 확인까지 실제 API로 한&nbsp;바퀴</span><span class="go">자세히 ↗</span></button>
           <button class="rcard" type="button" data-id="oof-error-analysis" style="--c:#38BDF8"><span class="rg">확인·검증</span><span class="name">oof-error-analysis</span><span class="line">분류 모델이 어디서 틀렸는지 구간별로 세고 틀린 행을 직접 봄</span><span class="go">자세히 ↗</span></button>
           <button class="rcard" type="button" data-id="slack-worklog" style="--c:#A78BFA"><span class="rg">팀 협업</span><span class="name">slack-worklog</span><span class="line">[작업 시작]·[작업 정리] 슬랙 초안, 남의 [작업 시작]부터 읽음</span><span class="go">자세히 ↗</span></button>
           <button class="rcard" type="button" data-id="notion-publish" style="--c:#A78BFA"><span class="rg">팀 협업</span><span class="name">notion-publish</span><span class="line">md 원고를 노션 정본에 반영, 현재본을 먼저 읽고 합침</span><span class="go">자세히 ↗</span></button>
@@ -418,7 +420,7 @@ cp -r ai-workflow/skills/assumption-check ~/.claude/skills/</div></div>
           <li><span class="n">3</span><div><h3>양식은 프로젝트에 복사해 씁니다</h3><p>스킬과 함께 쓰던 문서 양식 두 개도 들어 있습니다. 저장소 맨 위에 두면 AI가 작업 전에 읽습니다.</p>
             <div class="tpl">
               <a href="https://github.com/FAITRUEE/ai-workflow/blob/main/templates/CLAUDE.md"><b>CLAUDE.md</b><span>AI가 먼저 읽는 프로젝트 안내. 설계 결정, 버린 설계, 남은 과제</span></a>
-              <a href="https://github.com/FAITRUEE/ai-workflow/blob/main/templates/COLLAB.md"><b>COLLAB.md</b><span>AI 두 개가 같이 일할 때. 역할 표, 주고받는 요청 표</span></a>
+              <a href="https://github.com/FAITRUEE/ai-workflow/blob/main/templates/COLLAB.md"><b>COLLAB.md</b><span>AI 두 개가 같이 일할 때. 역할 표, 주고받는 요청&nbsp;표</span></a>
             </div></div></li>
         </ol>
       </div>
@@ -434,7 +436,7 @@ cp -r ai-workflow/skills/assumption-check ~/.claude/skills/</div></div>
           <li><code>oof-error-analysis</code>는 분류 문제용입니다. 회귀에는 쓰지 않습니다.</li>
           <li><code>notion-team-hub</code>의 토큰 방식은 팀원 전원이 같은 봇 권한으로 붙어서, 노션 편집 기록에 누가 썼는지 남지 않습니다. 담당 칸을 직접 채우는 규칙으로 보완합니다.</li>
           <li>배포 시간 수치(42초·20초)는 구간마다 1회 측정한 값입니다. 반복 측정한 평균이 아닙니다.</li>
-          <li>일부 스킬은 스크립트를 실행합니다. 설치 전에 <code>scripts/</code>를 한 번 읽어 보세요.</li>
+          <li>일부 스킬은 스크립트를 실행합니다. 설치 전에 <code>scripts/</code>를 한 번 읽어&nbsp;보세요.</li>
         </ul>
       </div>
     </div>
