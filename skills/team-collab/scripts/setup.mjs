@@ -1,22 +1,16 @@
-// 유희왕 팀 세팅 도구 (Claude Code · Codex 공용)
-//   node setup.mjs check            상태만 확인한다. 아무것도 바꾸지 않는다.
-//   node setup.mjs install          이 스킬 폴더를 Claude Code · Codex의 스킬 자리에 복사한다.
-//   node setup.mjs notion [토큰파일]  토큰을 확인하고 노션 MCP 서버를 등록한다. 노션 게스트도 된다.
-// 토큰은 파일에서만 읽고 화면에 찍지 않는다.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync } from "node:fs";
+// 팀 협업 연결 도구 (Claude Code · Codex 공용)
+//   node setup.mjs check  <팀설정.md>             상태만 확인한다. 아무것도 바꾸지 않는다.
+//   node setup.mjs notion <팀설정.md> [토큰파일]    토큰을 확인하고 노션 MCP 서버를 등록한다. 노션 게스트도 된다.
+// 토큰은 파일에서만 읽고 화면에 찍지 않는다. 설치는 저장소의 bin.mjs(npx)가 한다.
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const SKILL = "yugioh-team";
-const OLD_SKILLS = ["yugioh-slack", "yugioh-github", "notion-connect"];
-const MCP = "notion-yugioh";
+const SKILL = "team-collab";
 const MCP_PACKAGE = "@notionhq/notion-mcp-server";
-const BASE_DOC = "프로젝트 수행 계획";
 const win = process.platform === "win32";
 const home = homedir();
-const here = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL_DIRS = { claude: join(home, ".claude", "skills"), codex: join(home, ".agents", "skills") };
 const LABEL = { claude: "Claude Code", codex: "Codex" };
 
@@ -24,6 +18,19 @@ const LABEL = { claude: "Claude Code", codex: "Codex" };
 class Stop extends Error {}
 function stop(message) {
   throw new Stop(message);
+}
+
+// 팀 설정 파일 맨 위의 project · id · notion_doc을 읽는다.
+let id, baseDoc, MCP;
+function readTeam(file) {
+  if (!file || !existsSync(file)) stop(`팀 설정 파일을 찾지 못했습니다: ${file ?? "(경로 없음)"}`);
+  const head = readFileSync(file, "utf8").replace(/^\uFEFF/, "").match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+  const value = (key) => head.match(new RegExp(`^${key}:[ \\t]*(.*?)[ \\t]*\\r?$`, "m"))?.[1].replace(/^(["'])(.*)\1$/, "$2");
+  id = value("id") ?? "";
+  // 등록 이름과 토큰 파일 이름에 쓰이므로 형식을 제한한다.
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) stop("팀 설정 파일 맨 위의 id를 영문 소문자, 숫자, -로 적어 주세요.");
+  baseDoc = value("notion_doc");
+  MCP = `notion-${id}`;
 }
 
 function run(cmd, args, timeout = 60_000) {
@@ -47,7 +54,7 @@ async function notionProblem(token) {
     res = await fetch("https://api.notion.com/v1/search", {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Notion-Version": "2022-06-28", "Content-Type": "application/json" },
-      body: JSON.stringify({ query: BASE_DOC, filter: { property: "object", value: "page" } }),
+      body: JSON.stringify({ query: baseDoc, filter: { property: "object", value: "page" } }),
     });
   } catch {
     return "노션에 접속하지 못했습니다. 인터넷 연결을 확인하고, AI 도구가 인터넷 접속을 막고 있으면 허용해 주세요.";
@@ -56,7 +63,7 @@ async function notionProblem(token) {
   if (!res.ok) return `노션이 오류를 돌려줬습니다 (http ${res.status}). 잠시 뒤 다시 해 주세요.`;
   const { results = [] } = await res.json();
   const titleOf = (page) => Object.values(page.properties ?? {}).find((p) => p.type === "title")?.title.map((t) => t.plain_text).join("").trim();
-  return results.some((page) => titleOf(page) === BASE_DOC) ? null : `토큰은 맞지만 「${BASE_DOC}」이 안 보입니다. 팀장에게 통합 연결을 확인해 달라고 하세요.`;
+  return results.some((page) => titleOf(page) === baseDoc) ? null : `토큰은 맞지만 기준 문서가 안 보입니다: 「${baseDoc}」. 설정 파일의 제목이 노션과 같은지 보고, 같으면 팀장에게 통합 연결을 확인해 달라고 하세요.`;
 }
 
 // 등록할 때 설정 파일에 저장된 토큰. 확인에만 쓰고 출력하지 않는다.
@@ -86,53 +93,17 @@ async function check() {
     }
     const dir = SKILL_DIRS[tool];
     line(existsSync(join(dir, SKILL, "SKILL.md")), `${LABEL[tool]} 스킬`, join(dir, SKILL));
+    if (!baseDoc) continue;
     const token = savedToken(tool);
-    const problem = token ? await notionProblem(token) : "등록되지 않음";
-    line(!problem, `${LABEL[tool]} 노션 연결`, problem ?? `「${BASE_DOC}」이 보임`);
-    for (const old of OLD_SKILLS.filter((n) => existsSync(join(dir, n)))) console.log(`[참고] 예전 스킬이 있음: ${join(dir, old)}`);
+    const problem = token ? await notionProblem(token) : "토큰으로 등록되지 않음. 커넥터로 쓰면 괜찮다";
+    line(!problem, `${LABEL[tool]} 노션 연결`, problem ?? `기준 문서가 보임: ${baseDoc}`);
   }
   console.log("[직접 확인] 슬랙은 AI 도구 안에서 연결을 확인한다.");
 }
 
-// cpSync는 일부 Node 버전에서 한글 경로(예: C:\\Users\\홍길동)에 문제가 있어 직접 복사한다.
-function copyDir(from, to) {
-  mkdirSync(to, { recursive: true });
-  for (const entry of readdirSync(from, { withFileTypes: true })) {
-    const [a, b] = [join(from, entry.name), join(to, entry.name)];
-    entry.isDirectory() ? copyDir(a, b) : copyFileSync(a, b);
-  }
-}
-
-function install() {
-  // 명령이 없어도 설정 폴더가 있으면 앱으로 쓰는 것이다. 둘 다 못 찾으면 양쪽에 넣어 둔다.
-  const used = Object.keys(SKILL_DIRS).filter((t) => existsSync(join(home, `.${t}`)) || has(t));
-  for (const tool of used.length ? used : Object.keys(SKILL_DIRS)) {
-    const to = join(SKILL_DIRS[tool], SKILL);
-    if (existsSync(to) && realpathSync(to) === realpathSync(here)) {
-      console.log(`${LABEL[tool]}: 이미 이 폴더를 쓰고 있음`);
-      continue;
-    }
-    // 기존 스킬을 옆으로 치워 두고 복사한다. 실패하면 되돌린다. 스킬 폴더 밖에 둬야 두 번 보이지 않는다.
-    const backup = join(dirname(SKILL_DIRS[tool]), `${SKILL}.backup`);
-    rmSync(backup, { recursive: true, force: true });
-    const replaced = existsSync(to);
-    if (replaced) renameSync(to, backup);
-    try {
-      copyDir(here, to);
-    } catch (error) {
-      rmSync(to, { recursive: true, force: true });
-      if (replaced) renameSync(backup, to);
-      stop(`${LABEL[tool]}: 설치하지 못했습니다. ${error.message}`);
-    }
-    rmSync(backup, { recursive: true, force: true });
-    console.log(`${LABEL[tool]}: 설치함 ${to}`);
-  }
-  console.log('\n새 세션을 열고 "유희왕 세팅해줘"라고 말해 주세요.');
-}
-
 function readToken(file) {
   // 윈도우는 확장자를 숨겨서 메모장으로 만들면 .txt.txt가 되기 쉽다.
-  const base = join(home, "yugioh-notion-token.txt");
+  const base = join(home, `${id}-notion-token.txt`);
   const path = (file ? [file] : [base, `${base}.txt`]).find((p) => existsSync(p));
   if (!path) stop(`토큰 파일을 찾지 못했습니다: ${file ?? base}`);
   const raw = readFileSync(path);
@@ -144,12 +115,13 @@ function readToken(file) {
 }
 
 async function notion(file) {
+  if (!baseDoc) stop("팀 설정 파일 맨 위에 notion_doc(노션 기준 문서 제목)을 적어 주세요.");
   const token = readToken(file);
   const tools = Object.keys(SKILL_DIRS).filter((t) => has(t));
   if (!tools.length) stop("등록하지 못했습니다: claude와 codex 명령을 찾지 못했습니다.");
   const problem = await notionProblem(token);
   if (problem) stop(problem);
-  console.log(`「${BASE_DOC}」 찾기: 확인`);
+  console.log(`기준 문서 찾기: 확인 (${baseDoc})`);
 
   // 미리 받아 둔다. 처음 켤 때 내려받느라 시간이 초과되는 일을 막는다.
   if (!ok(run("npx", ["-y", MCP_PACKAGE, "--help"], 180_000))) stop("노션 서버를 내려받지 못했습니다. 터미널에서 npx --version이 되는지, 인터넷이 되는지 확인해 주세요.");
@@ -173,16 +145,16 @@ async function notion(file) {
     }
   }
   if (failed) stop("일부 도구에 등록하지 못했습니다.");
-  console.log('새 세션을 열고 "노션에서 프로젝트 수행 계획 읽어줘"라고 해 보세요.');
+  console.log(`새 세션을 열고 "노션에서 ${baseDoc} 읽어줘"라고 해 보세요.`);
 }
 
-const [command, arg] = process.argv.slice(2);
+const [command, team, tokenFile] = process.argv.slice(2);
 try {
   if (Number(process.versions.node.split(".")[0]) < 18) stop(`Node.js 18 이상이 필요합니다 (지금 ${process.version}). https://nodejs.org 에서 LTS를 설치해 주세요.`);
+  if (command !== "check" && command !== "notion") stop("사용법: node setup.mjs check <팀설정.md> | notion <팀설정.md> [토큰파일]");
+  readTeam(team);
   if (command === "check") await check();
-  else if (command === "install") install();
-  else if (command === "notion") await notion(arg);
-  else stop("사용법: node setup.mjs check | install | notion [토큰파일]");
+  else await notion(tokenFile);
 } catch (error) {
   if (!(error instanceof Stop)) throw error;
   console.error(error.message);

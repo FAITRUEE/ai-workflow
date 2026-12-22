@@ -7,7 +7,7 @@
 <p align="center">
   <img src="docs/images/badge-plugin.svg" alt="Claude Code plugin">
   <img src="docs/images/badge-copilot.svg" alt="GitHub Copilot skills">
-  <img src="docs/images/badge-skills.svg" alt="skills 14">
+  <img src="docs/images/badge-skills.svg" alt="skills 15">
   <img src="docs/images/badge-templates.svg" alt="templates 2">
   <img src="docs/images/badge-license.svg" alt="MIT license">
 </p>
@@ -16,7 +16,7 @@
   <a href="https://faitruee.github.io/ai-workflow/"><b>소개 페이지</b></a> ·
   <a href="#-설치">설치</a> ·
   <a href="#-처음이라면">처음이라면</a> ·
-  <a href="#-스킬-14종">스킬 14종</a> ·
+  <a href="#-스킬-15종">스킬 15종</a> ·
   <a href="#-일하는-방식">일하는 방식</a> ·
   <a href="#-프로젝트에서-실제로-한-것">프로젝트 사례</a> ·
   <a href="#-양식">양식</a>
@@ -29,7 +29,7 @@ AI 코딩 도구는 코드를 빨리 써 줍니다.
 그만큼 **확인하지 않은 예상이 사실처럼 문서에 적히기도 쉽습니다.**
 
 이 저장소는 프로젝트마다 그 문제를 겪으며 굳힌 규칙과,<br>
-그 규칙을 AI가 매번 따르도록 옮긴 **스킬 14종 · 양식 2종**을 모은 것입니다.<br>
+그 규칙을 AI가 매번 따르도록 옮긴 **스킬 15종 · 양식 2종**을 모은 것입니다.<br>
 스킬은 공개 표준인 [Agent Skills](https://github.com/agentskills/agentskills) 형식이라 **Claude Code와 GitHub Copilot에서 함께 읽힙니다.**
 
 **AI가 "됐다"고 한 것, 직접 확인해 보니** — 모두 실제 프로젝트 기록입니다.
@@ -68,17 +68,15 @@ gh skill install FAITRUEE/ai-workflow                    # 목록에서 골라 �
 gh skill install FAITRUEE/ai-workflow assumption-check   # 하나만 바로 설치
 ```
 
-### 유희왕 팀원용 (Claude Code · Codex)
+### 한 줄로 하나만 설치 (Claude Code · Codex)
 
-팀 프로젝트의 노션 · 슬랙 · GitHub 규칙을 담은 **팀 전용 스킬**입니다. 위의 14종에는 들어가지 않습니다.<br>
-[Node.js](https://nodejs.org) 18 이상과 [git](https://git-scm.com)이 필요합니다. 터미널에 한 줄을 붙여 넣습니다. 같은 명령을 다시 실행하면 최신 내용으로 바뀝니다.
+[Node.js](https://nodejs.org) 18 이상과 [git](https://git-scm.com)이 있으면 터미널에서 스킬 하나를 바로 넣습니다. 다시 실행하면 최신 내용으로 바뀝니다.
 
 ```bash
-npx -y github:FAITRUEE/ai-workflow yugioh-team
+npx -y github:FAITRUEE/ai-workflow team-collab
 ```
 
-새 세션을 열고 *"유희왕 세팅해줘"* 라고 말하면 연결부터 확인까지 이어서 안내합니다.<br>
-상황별로 뭐라고 말하면 되는지는 **[사용법](teams/yugioh-team/README.md)** 에 있습니다.
+팀 프로젝트에 합류했다면 이것부터입니다. 상황별로 뭐라고 말하면 되는지는 **[team-collab 사용법](skills/team-collab/README.md)** 에 있습니다.
 
 설치가 끝나면 **평소 말투로 부탁하기만 하면** 맞는 스킬이 알아서 켜집니다.<br>
 (예: *"이거 진짜 되는 거 맞아? 확인해 봐"*)
@@ -126,12 +124,13 @@ cp -r ai-workflow/skills/assumption-check .github/skills/      # Copilot, 이 �
 
 ## 🚀 처음이라면
 
-14개를 다 볼 필요는 없습니다. 지금 하는 일에 맞는 것부터 고르세요.
+15개를 다 볼 필요는 없습니다. 지금 하는 일에 맞는 것부터 고르세요.
 
 | 지금 상황 | 먼저 써 볼 스킬 |
 |---|---|
 | 혼자 개발 중이고, AI가 "됐다"고 하는 게 불안하다 | [`assumption-check`](skills/assumption-check/SKILL.md) · [`api-verify`](skills/api-verify/SKILL.md) |
 | 팀 프로젝트를 막 시작한다 | [`github-team-setup`](skills/github-team-setup/SKILL.md) · [`team-slack-setup`](skills/team-slack-setup/SKILL.md) · [`notion-team-hub`](skills/notion-team-hub/SKILL.md) · [`slack-worklog`](skills/slack-worklog/SKILL.md) |
+| 이미 있는 팀 프로젝트에 내 AI를 연결한다 | [`team-collab`](skills/team-collab/README.md) |
 | 분류 대회 · 실험에서 점수가 안 오른다 | [`oof-error-analysis`](skills/oof-error-analysis/SKILL.md) |
 | 팀원 PR을 합쳐도 되는지 모르겠다 | [`pr-merge-check`](skills/pr-merge-check/SKILL.md) |
 | 노션 명세 · README가 지금 코드와 맞는지 모르겠다 | [`doc-drift-check`](skills/doc-drift-check/SKILL.md) |
@@ -141,7 +140,7 @@ cp -r ai-workflow/skills/assumption-check .github/skills/      # Copilot, 이 �
 
 <br>
 
-## 🧰 스킬 14종
+## 🧰 스킬 15종
 
 > 스킬 이름을 누르면 자세한 설명이 펼쳐집니다.
 
@@ -351,6 +350,27 @@ AI가 코드를 빨리 쓰는 만큼, **"합쳐도 되는가"는 매번 같은 �
 
 - **이렇게 말해 보세요** — *"이 PR 머지해도 돼?"* · *"리뷰 반영됐는지 봐 줘"* · *"열린 PR 정리해 줘"*
 - **시작된 곳** — WhiteEye (2026-12) — 하루에 PR 세 개를 같은 순서로 확인하던 일
+
+</details>
+
+<br>
+
+<details>
+<summary>🔌 <b><code>team-collab</code></b> — 팀의 노션 · 슬랙 · GitHub에 내 AI를 연결하고 같은 방식으로 일하기</summary>
+
+<br>
+
+**이미 있는 곳에 연결만** 합니다. 새로 깔 때는 위의 `team-slack-setup` · `notion-team-hub` · `github-team-setup`을 씁니다.
+
+- 저장소 · 채널 · 문서 · 규칙은 프로젝트마다 **팀 설정 파일 하나**에 적고, 팀원끼리 나눠 씁니다
+- 노션 **게스트도** 팀 토큰으로 연결합니다
+- 작업 전에 슬랙 · 노션 · GitHub에서 **팀원이 한 일을 먼저 읽고**, 겹치는 일을 알려 줍니다
+- [작업 시작] · [작업정리] · [논의요청] 글과 PR을 팀 규칙대로 쓰고, **확인받은 뒤에** 올립니다
+
+<!-- -->
+
+- **이렇게 말해 보세요** — *"프로젝트 세팅해줘"* · *"작업 시작하자"* · *"오늘 한 거 정리해서 올려줘"* → [상황별 사용법](skills/team-collab/README.md)
+- **시작된 곳** — 2026년 12월 5인 팀 프로젝트. 팀원마다 Claude와 Codex를 따로 써서, 같은 규칙으로 일하게 하려고
 
 </details>
 
@@ -570,13 +590,13 @@ ai-workflow/
 │   ├── notion-publish/       # md 원고 → 노션 정본
 │   ├── github-team-setup/    # + templates/ (labeler · PR · 이슈 템플릿)
 │   ├── pr-merge-check/       # PR 병합 확인 → 병합 → 기록 맞추기
+│   ├── team-collab/          # + references/ · templates/TEAM.md · scripts/setup.mjs
 │   ├── contribution-audit/   # 내 기여만 가려 문서로
 │   ├── repo-showcase/        # 저장소를 보여 줄 수 있는 상태로
 │   ├── presentation-review/  # 청중 눈으로 발표 자료 점검
 │   └── workspace-cleanup/    # + scripts/scan.py
-├── teams/
-│   └── yugioh-team/          # 유희왕 팀 전용 협업 스킬 (Claude Code · Codex)
-├── bin.mjs · package.json    # 팀 전용 스킬을 npx 한 줄로 설치
+├── teams/                    # team-collab이 읽는 팀 설정 예시 (유희왕)
+├── bin.mjs · package.json    # npx 한 줄 설치
 ├── templates/                # CLAUDE.md · COLLAB.md 양식
 └── docs/                     # 소개 페이지(index.html) · README 그림 · 실제 화면
 ```
