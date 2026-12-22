@@ -862,11 +862,11 @@ const SCENES = [
     ['skill','● doc-drift-check 켜짐'],
     ['bad','❌ 리전 서울 → 실제는 시드니 (PR #19)'], ['bad','❌ 인증 GitHub OIDC → 배포 전용 IAM 키 (PR #19)'],
     ['ok','✅ 배포 실패 시 이전 이미지로 자동 롤백'], ['mut','❓ 시크릿 등록 위치 — 저장소 밖이라 확인 못 함']]},
-  {id:'workspace-cleanup', u:'폴더 정리해 줘, 용량 너무 커', out:[
-    ['nol','스킬 없으면'], ['no','“큰 폴더를 지웠습니다.”'], ['nowhy','✕ 무엇을 지울지 묻지 않음'], ['sep','스킬이 켜지면'],
-    ['skill','● workspace-cleanup 켜짐'], ['mut','정리 후보 6개 · 7.9 MB (아직 아무것도 지우지 않았습니다)'],
-    ['row','[1]  6.0 MB  .playwright-mcp'], ['row','[2]  1.2 MB  images/cover_old.png'],
-    ['ok','지울 번호를 고르면 휴지통으로 보냅니다']]},
+  {id:'pr-merge-check', u:'이 PR 머지해도 돼?', out:[
+    ['nol','스킬 없으면'], ['no','“CI 통과했네요. 머지했습니다.”'], ['nowhy','✕ 요청한 수정은 안 보고, 허락 없이 병합'], ['sep','스킬이 켜지면'],
+    ['skill','● pr-merge-check 켜짐'], ['ok','✓ 충돌 없음 · CI 통과'],
+    ['bad','❌ 리뷰에서 요청한 수정이 코드에 없음'], ['ok','✓ 최신 main과 합쳐 테스트 통과'],
+    ['mut','판단: 아직 안 됨 — 병합은 사람이 OK 할 때만']]},
 ];
 const screen = document.getElementById('screen'), tabsEl = document.getElementById('wtabs');
 const win = document.getElementById('win'), demo = document.getElementById('demo');
