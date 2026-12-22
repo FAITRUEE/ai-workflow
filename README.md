@@ -32,10 +32,18 @@ AI 코딩 도구는 코드를 빨리 써 줍니다.
 그 규칙을 AI가 매번 따르도록 옮긴 **스킬 13종 · 양식 2종**을 모은 것입니다.<br>
 스킬은 공개 표준인 [Agent Skills](https://github.com/agentskills/agentskills) 형식이라 **Claude Code와 GitHub Copilot에서 함께 읽힙니다.**
 
+**AI가 "됐다"고 한 것, 직접 확인해 보니** — 모두 실제 프로젝트 기록입니다.
+
+| 처음엔 이렇게 믿었다 | 직접 확인해 보니 | 어디서 · 남긴 스킬 |
+|---|---|---|
+| ~~캐시를 쓰면 배포가 42초 빨라진다~~ (AI 예상) | **20초 느려졌다** | One Action · [`assumption-check`](skills/assumption-check/SKILL.md) |
+| ~~노션 명세는 지금 코드와 맞는다~~ | **내 담당 문서 4개가 모두 그날 머지한 PR #13~#18을 놓치고 있었다** | 타운시그널 · [`doc-drift-check`](skills/doc-drift-check/SKILL.md) |
+| ~~권한 설정이 막혀 403이 난다~~ | **Windows curl에 넣은 한글이 깨져 403처럼 보인 것이었다** | NowWhat · [`api-verify`](skills/api-verify/SKILL.md) |
+
 > **AI에게는 초안과 구현을 맡기고,**<br>
 > **방향 · 기준 · 확인 · 병합은 제가 합니다.**
 
-🌐 **한눈에 보기** — 스킬 13종을 눌러 펼쳐 보는 소개 페이지: **[faitruee.github.io/ai-workflow](https://faitruee.github.io/ai-workflow/)**
+🌐 **소개 페이지에서 한눈에 보기** → **[faitruee.github.io/ai-workflow](https://faitruee.github.io/ai-workflow/)** (일하는 방식 · 프로젝트 · 스킬 · 설치 순서)
 
 <br>
 
