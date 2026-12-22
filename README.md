@@ -574,8 +574,7 @@ Claude와 Copilot은 `description`을 보고 언제 이 스킬을 켤지 판단�
   `oof-error-analysis`는 **분류** 문제용이고, 회귀에는 쓰지 않습니다.
 - `notion-team-hub`의 토큰 방식은 팀원 전원이 같은 봇 권한으로 붙습니다.<br>
   그래서 **노션 편집 기록에 누가 썼는지 남지 않고**, 담당 칸을 직접 채우는 규칙으로 보완합니다.
-- 스킬은 Claude Code에서 쓰며 다듬었습니다. **GitHub Copilot에서는 아직 직접 돌려 보지 않았습니다.**<br>
-  형식은 Copilot 공식 문서의 규칙(`SKILL.md` · `name` · `description`)에 맞췄습니다.
+- 스킬은 Claude Code에서 쓰며 다듬었습니다. 형식은 Copilot 공식 문서의 규칙(`SKILL.md` · `name` · `description`)에 맞췄습니다.
   - 노션 · 슬랙 스킬은 **노션 · 슬랙 공식 MCP 서버의 도구 이름**으로 적었습니다. 다른 서버를 붙였을 때는 스킬 안의 「도구 이름 읽는 법」 표로 맞는 도구를 찾습니다.
 - One Action의 배포 시간 수치는 **구간마다 1회 측정**한 값입니다. 반복 측정한 평균이 아닙니다.
 
