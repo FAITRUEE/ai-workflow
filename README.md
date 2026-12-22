@@ -7,7 +7,7 @@
 <p align="center">
   <img src="docs/images/badge-plugin.svg" alt="Claude Code plugin">
   <img src="docs/images/badge-copilot.svg" alt="GitHub Copilot skills">
-  <img src="docs/images/badge-skills.svg" alt="skills 13">
+  <img src="docs/images/badge-skills.svg" alt="skills 14">
   <img src="docs/images/badge-templates.svg" alt="templates 2">
   <img src="docs/images/badge-license.svg" alt="MIT license">
 </p>
@@ -16,7 +16,7 @@
   <a href="https://faitruee.github.io/ai-workflow/"><b>소개 페이지</b></a> ·
   <a href="#-설치">설치</a> ·
   <a href="#-처음이라면">처음이라면</a> ·
-  <a href="#-스킬-13종">스킬 13종</a> ·
+  <a href="#-스킬-14종">스킬 14종</a> ·
   <a href="#-일하는-방식">일하는 방식</a> ·
   <a href="#-프로젝트에서-실제로-한-것">프로젝트 사례</a> ·
   <a href="#-양식">양식</a>
@@ -29,7 +29,7 @@ AI 코딩 도구는 코드를 빨리 써 줍니다.
 그만큼 **확인하지 않은 예상이 사실처럼 문서에 적히기도 쉽습니다.**
 
 이 저장소는 프로젝트마다 그 문제를 겪으며 굳힌 규칙과,<br>
-그 규칙을 AI가 매번 따르도록 옮긴 **스킬 13종 · 양식 2종**을 모은 것입니다.<br>
+그 규칙을 AI가 매번 따르도록 옮긴 **스킬 14종 · 양식 2종**을 모은 것입니다.<br>
 스킬은 공개 표준인 [Agent Skills](https://github.com/agentskills/agentskills) 형식이라 **Claude Code와 GitHub Copilot에서 함께 읽힙니다.**
 
 **AI가 "됐다"고 한 것, 직접 확인해 보니** — 모두 실제 프로젝트 기록입니다.
@@ -114,12 +114,12 @@ cp -r ai-workflow/skills/assumption-check .github/skills/      # Copilot, 이 �
 
 ## 🚀 처음이라면
 
-13개를 다 볼 필요는 없습니다. 지금 하는 일에 맞는 것부터 고르세요.
+14개를 다 볼 필요는 없습니다. 지금 하는 일에 맞는 것부터 고르세요.
 
 | 지금 상황 | 먼저 써 볼 스킬 |
 |---|---|
 | 혼자 개발 중이고, AI가 "됐다"고 하는 게 불안하다 | [`assumption-check`](skills/assumption-check/SKILL.md) · [`api-verify`](skills/api-verify/SKILL.md) |
-| 팀 프로젝트를 막 시작한다 | [`github-team-setup`](skills/github-team-setup/SKILL.md) · [`notion-team-hub`](skills/notion-team-hub/SKILL.md) · [`slack-worklog`](skills/slack-worklog/SKILL.md) |
+| 팀 프로젝트를 막 시작한다 | [`github-team-setup`](skills/github-team-setup/SKILL.md) · [`team-slack-setup`](skills/team-slack-setup/SKILL.md) · [`notion-team-hub`](skills/notion-team-hub/SKILL.md) · [`slack-worklog`](skills/slack-worklog/SKILL.md) |
 | 분류 대회 · 실험에서 점수가 안 오른다 | [`oof-error-analysis`](skills/oof-error-analysis/SKILL.md) |
 | 팀원 PR을 합쳐도 되는지 모르겠다 | [`pr-merge-check`](skills/pr-merge-check/SKILL.md) |
 | 노션 명세 · README가 지금 코드와 맞는지 모르겠다 | [`doc-drift-check`](skills/doc-drift-check/SKILL.md) |
@@ -129,7 +129,7 @@ cp -r ai-workflow/skills/assumption-check .github/skills/      # Copilot, 이 �
 
 <br>
 
-## 🧰 스킬 13종
+## 🧰 스킬 14종
 
 > 스킬 이름을 누르면 자세한 설명이 펼쳐집니다.
 
@@ -237,6 +237,26 @@ AI와 일하면 코드는 하루에도 여러 번 바뀌는데, 노션 명세 ·
 
 - **이렇게 말해 보세요** — *"작업 시작 메시지 써 줘"* · *"오늘 한 거 정리해서 슬랙에"* · *"슬랙 뭐 올라왔어?"*
 - **시작된 곳** — One Action에서 같은 기능을 두 사람이 만드는 일이 두 번 생긴 뒤, 타운시그널에서 스킬로
+
+</details>
+
+<details>
+<summary>🧩 <b><code>team-slack-setup</code></b> — 팀 슬랙을 첫날 깔기</summary>
+
+<br>
+
+새 팀 프로젝트의 슬랙을 채널 구성부터 고정 글까지 한 번에 깝니다.
+
+- 연결된 워크스페이스가 **이 팀 것인지 먼저 확인**합니다 (예전 팀 워크스페이스에 글이 올라가는 일을 막음)
+- 채널은 번호를 붙여 적게 — **자기 작업은 `#01-작업일지` 한 곳에만**
+- 협업 안내 · 작업일지 쓰는 법 · [논의요청] 양식, 고정 글 세 개를 씁니다
+- 채널 만들기 · 글 올리기는 **이름과 전문을 보여 주고 승인받은 것만** 합니다
+- 커넥터로 안 되는 일(글 고정, 워크스페이스 초대, GitHub 알림)은 순서대로 안내합니다
+
+<!-- -->
+
+- **이렇게 말해 보세요** — *"슬랙 세팅해줘"* · *"작업일지 양식 만들어 줘"* · *"슬랙에 깃허브 알림 연결"*
+- **시작된 곳** — 2026년 12월 5인 팀 프로젝트 첫날. 채널 7개와 고정 글을 깔고, 팀원들이 각자 Claude로 같은 양식을 쓰도록 팀 전용 스킬까지 묶어 나눔
 
 </details>
 
@@ -537,6 +557,7 @@ ai-workflow/
 │   ├── doc-drift-check/      # 문서 ↔ 코드 대조
 │   ├── oof-error-analysis/   # + scripts/analyze.py
 │   ├── slack-worklog/        # [작업 시작] · [작업 정리] 초안
+│   ├── team-slack-setup/     # 팀 슬랙 채널 · 고정 글 · 초대 안내
 │   ├── notion-team-hub/      # + references/ · scripts/verify_notion_integration.py
 │   ├── notion-publish/       # md 원고 → 노션 정본
 │   ├── github-team-setup/    # + templates/ (labeler · PR · 이슈 템플릿)
