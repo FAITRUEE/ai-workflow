@@ -372,7 +372,27 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
 .cv-g{font-size:12.5px;font-weight:700;color:var(--faint)}
 .cv-g.dot{display:flex;align-items:center;gap:7px;color:var(--muted)}
 .cv-g.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
-.cv-glyph{flex:1;display:grid;place-items:center;font:700 64px var(--mono);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--c) 70%,transparent);background:radial-gradient(60% 60% at 50% 50%,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%);border-bottom:1px solid var(--rule)}
+.fig.mini{gap:9px}
+.fig .bars{display:grid;gap:10px}
+.fig .bars div{display:grid;grid-template-columns:62px 1fr 38px;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.fig .bars i{display:block;height:10px;border-radius:3px}.fig .bars i.g{background:var(--ok)}.fig .bars i.r{background:var(--no)}
+.fig .bars b{font:600 12.5px var(--mono);color:var(--ink)}
+.fig .msg{border-left:3px solid #A78BFA;background:var(--card2);border-radius:0 8px 8px 0;padding:8px 12px;display:flex;flex-direction:column;font-size:13px;line-height:1.55;color:var(--muted)}
+.fig .msg b{color:var(--ink);font-size:13.5px}.fig .msg.re{margin-left:18px;border-left-color:var(--ok)}
+.fig .m{color:var(--faint)}
+.fig .checks{display:grid;gap:5px;font-size:13.5px;color:var(--ok)}
+.fig .chan{display:grid;gap:4px;font-size:14px;color:var(--muted)}.fig .chan span:first-child{color:var(--ink);font-weight:700}
+.fig .readme{border:1px solid var(--rule2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:13px}
+.fig .readme .ph{height:46px;border-radius:6px;display:grid;place-items:center;color:var(--faint);background:repeating-linear-gradient(45deg,#121a26 0 8px,#0e141e 8px 16px)}
+.fig .slide{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:center}
+.fig .sl{position:relative;aspect-ratio:16/10;border:1px solid var(--rule2);border-radius:6px;background:#0e141e;font-size:12px;color:var(--faint);padding:6px 8px}
+.fig .pin{position:absolute;width:20px;height:20px;border-radius:50%;background:#FBBF24;color:#1a1300;font:800 11.5px var(--sans);font-style:normal;display:grid;place-items:center;transform:translate(-50%,-50%)}
+.fig .issues{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.fig .files{display:grid;gap:5px;font-size:13px}
+.fig .files span{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:5px;color:var(--ink)}
+.fig .files em{font:12px var(--mono);font-style:normal;color:var(--faint)}
+.fig .files b{font-size:12px;border-radius:4px;padding:1px 7px;color:var(--muted);border:1px solid var(--rule2)}
+.fig .files b.n{color:var(--no);border-color:rgba(248,113,113,.45)}.fig .files b.y{color:var(--ok);border-color:rgba(52,211,153,.45)}
 .cv-card .fig{height:200px;flex:none}
 .cv-card .fig td{white-space:normal;padding:5px 6px;font-size:13px}.cv-card .fig th{padding:0 6px 6px}.cv-card .fig td:last-child{white-space:nowrap}.cv-card .fig .hub{grid-template-columns:1fr auto 1.1fr;gap:8px}.cv-card .fig .who em{display:none}
 .cv-b{display:flex;flex-direction:column;gap:6px;padding:16px 20px 20px}
@@ -397,6 +417,80 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
 .cv-pos b{color:var(--sky);font-size:15px}
 .cv-hint{font:500 13px var(--sans);color:var(--faint);margin-left:10px}
 @media (max-width:640px){.cv{margin:0 -16px}.cv-stage{height:470px}.cv-card{width:290px;margin-left:-145px;height:440px}.cv-hint{display:none}.cv-card .fig{height:auto;min-height:180px}}
+
+/* ===== 왜 만들었나: 그림 ===== */
+.whys{grid-template-columns:1fr!important;gap:22px!important}
+.whys>li.wcard .wname{font:700 19px var(--sans);color:var(--ink);letter-spacing:-.02em}
+.whys>li.wcard .wname:hover b{color:var(--sky)}
+.whys>li.wcard{border:1px solid var(--rule2);border-radius:16px;background:linear-gradient(180deg,#0B1119,#070B12);padding:18px 22px 22px}
+.strip{display:grid;grid-template-columns:1fr 28px 1.15fr 28px 1fr;align-items:stretch}
+.pn{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pn .pl{align-self:flex-start;font:800 11.5px var(--mono);letter-spacing:.08em;border-radius:5px;padding:2px 8px}
+.p1 .pl{color:var(--muted);background:var(--card2)}.p2 .pl{color:var(--no);background:rgba(248,113,113,.12)}.p3 .pl{color:var(--ok);background:rgba(52,211,153,.12)}
+.pn .art{flex:1;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.pn p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.p2 p{color:#FCA5A5}.p3 p{color:var(--ink)}
+.pa1{position:relative}
+.pa1::before{content:"";position:absolute;left:4px;right:8px;top:50%;height:1px;background:var(--rule2)}
+.pa1::after{content:"";position:absolute;right:4px;top:calc(50% - 4px);border:4px solid transparent;border-left:6px solid var(--faint)}
+.big{font:800 52px/1 var(--sans);letter-spacing:-.04em;color:var(--no);text-shadow:0 0 30px rgba(248,113,113,.35)}
+.big.sm{font-size:34px}
+.bub{position:relative;align-self:flex-start;background:var(--card2);border:1px solid var(--rule2);border-radius:12px 12px 12px 2px;padding:8px 12px;font-size:14px;line-height:1.45}
+.bub b{color:var(--ok)}
+.who-ai{font:600 11.5px var(--mono);color:var(--faint)}
+.vs{display:grid;gap:5px;font-size:12.5px}
+.vs span{border-radius:4px;padding:3px 8px}
+.vs .ex{width:70%;border:1px dashed rgba(52,211,153,.5);color:var(--ok);text-decoration:line-through}
+.vs .re{width:40%;background:rgba(248,113,113,.18);color:#FCA5A5}
+.mstep{margin:0;padding:0;list-style:none;counter-reset:m;display:grid;gap:6px}
+.mstep li{counter-increment:m;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink)}
+.mstep li::before{content:counter(m);width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 11.5px var(--mono);color:#04121C;background:var(--ok)}
+.pass{align-self:flex-start;border:1px solid var(--rule2);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--muted);display:flex;flex-direction:column}
+.pass b{color:var(--ok);font-size:18px}
+.garb{font:13px var(--mono);color:var(--muted)}.garb span{color:var(--no)}
+.mflow{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mflow span{font-size:12.5px;border:1px solid var(--rule2);border-radius:6px;padding:3px 7px;color:var(--ink)}
+.mflow span:not(:last-child)::after{content:" →";color:var(--faint)}
+.mflow .g{color:var(--ok);border-color:rgba(52,211,153,.5)}
+.docs{display:flex;gap:6px}
+.docs i{width:34px;height:44px;border:1px solid var(--rule2);border-radius:4px;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(152,162,179,.25) 7px 8px) 5px 8px/22px 30px no-repeat,var(--card2)}
+.hand{font-size:13px;color:var(--muted)}
+.miss{font-size:13.5px;color:var(--muted)}.miss span{color:var(--no);font-weight:700}
+.claims{display:grid;gap:5px;font-size:13px}
+.claims span{display:flex;align-items:center;gap:7px;color:var(--ink)}
+.claims i{font-style:normal;font-weight:800;width:18px;text-align:center}.claims .g{color:var(--ok)}.claims .r{color:var(--no)}
+.claims em{font:12px var(--mono);font-style:normal;color:var(--faint)}
+.ppl{display:flex;gap:8px}
+.ppl span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0B1020}
+.ppl .pa{background:#38BDF8}.ppl .pb{background:#A78BFA}
+.dup{display:grid;gap:5px}
+.dup span{justify-self:start;font-size:13px;border:1px dashed rgba(248,113,113,.5);border-radius:6px;padding:4px 9px;color:#FCA5A5}
+.dup em{font-style:normal;font-weight:800;margin-left:4px;color:var(--ink)}
+.slk{border-left:3px solid #A78BFA;background:var(--card2);border-radius:0 8px 8px 0;padding:8px 12px;display:grid;gap:2px;font-size:13px;color:var(--muted)}
+.slk b{color:var(--ink)}
+.plan{align-self:flex-start;border:1px solid var(--rule2);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;font-size:12.5px;color:var(--muted)}
+.plan b{color:#FBBF24;font-size:16px}
+.lock{position:relative;width:46px;height:52px}
+.lock::before{content:"";position:absolute;left:9px;top:0;width:28px;height:28px;border:5px solid var(--no);border-bottom:0;border-radius:16px 16px 0 0}
+.lock i{position:absolute;left:0;bottom:0;width:46px;height:30px;border-radius:7px;background:var(--no);box-shadow:0 0 24px rgba(248,113,113,.45)}
+.key{display:grid;gap:6px}
+.key .k1{justify-self:start;font:700 13px var(--sans);color:#04121C;background:var(--ok);border-radius:999px;padding:4px 12px}
+.key .k2{font-size:13px;color:var(--ink)}
+.deck{position:relative;width:110px;height:64px}
+.deck i{position:absolute;width:84px;height:52px;border:1px solid var(--rule2);border-radius:5px;background:var(--card2)}
+.deck i:nth-child(1){left:0;top:12px}.deck i:nth-child(2){left:10px;top:6px}.deck i:nth-child(3){left:20px;top:0}
+.deck b{position:absolute;left:34px;top:14px;font-size:15px}
+.rep{display:grid;gap:3px}
+.rep span{font-size:12.5px;color:#FCA5A5;opacity:.9}.rep span:nth-child(2){opacity:.6;margin-left:8px}.rep span:nth-child(3){opacity:.35;margin-left:16px}
+@media (max-width:760px){.whys>li.wcard .wname span{display:none}.strip{grid-template-columns:1fr}.pa1{height:22px}.pa1::before{left:50%;right:auto;top:2px;bottom:6px;width:1px;height:auto}.pa1::after{left:calc(50% - 4px);right:auto;top:auto;bottom:0;border:4px solid transparent;border-top:6px solid var(--faint)}.pn .art{min-height:0}.big{font-size:44px}}
+@media (prefers-reduced-motion:no-preference){
+  .js .wcard .pn,.js .wcard .pa1{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .js .wcard.in .pn,.js .wcard.in .pa1{opacity:1;transform:none}
+  .js .wcard.in .pa1:nth-child(2){transition-delay:.2s}.js .wcard.in .p2{transition-delay:.3s}
+  .js .wcard.in .pa1:nth-child(4){transition-delay:.55s}.js .wcard.in .p3{transition-delay:.65s}
+  .js .wcard .big{display:inline-block;transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1) .55s,opacity .3s .55s}
+  .js .wcard.in .big{transform:none;opacity:1}
+}
 @media (max-width:980px){
   .whys{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr}
@@ -467,20 +561,19 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
       <h2 class="label" data-reveal><span class="no">// 01</span><span class="tx">왜 만들었나</span></h2>
       <div>
         <p class="say-big" data-reveal><span class="ln">처음엔&nbsp;다르게&nbsp;했습니다.</span><span class="ln">마음에&nbsp;안&nbsp;드는&nbsp;점이&nbsp;반복되면, 그때&nbsp;스킬로&nbsp;바꿨습니다.</span></p>
-        <p class="legend"><span class="lb">처음</span> 원래 하던 방식 <span class="ly">WHY</span> 마음에 안 든 점 <span class="lh">HOW</span> 스킬이 대신 하는 일</p>
         <ul class="whys">
-          <li data-reveal><a class="wname" href="#assumption-check">assumption-check<span>자세히</span></a>
-            <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>AI가 “캐시로 배포 42초 단축”을 예상했고, 그대로 믿었습니다.</p></li><li class="fy"><span class="wl">WHY</span><p>재 보니 <b>20초 느려졌습니다.</b> 확인 안 한 예상이 사실처럼 남을 뻔했습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>“됐다”고 적기 전에 직접 잽니다. 틀리면 <span class="nw">무엇이·왜·얼마나</span> 틀렸는지 남깁니다.</p></li></ol></li>
-          <li data-reveal><a class="wname" href="#api-verify">api-verify<span>자세히</span></a>
-            <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>단위 테스트가 통과하면 “됐다”고 봤습니다.</p></li><li class="fy"><span class="wl">WHY</span><p>실제 서버에선 다르게 동작했고, 권한 오류(403)로 본&nbsp;것도 <b>curl 한글 깨짐</b>이었습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>서버를 띄워 가입부터 권한 확인(403)까지 사용자 순서대로 돌려 봅니다.</p></li></ol></li>
-          <li data-reveal><a class="wname" href="#doc-drift-check">doc-drift-check<span>자세히</span></a>
-            <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>노션 명세를 붙여 넣고 코드와 손으로 대조했습니다. 다섯 번이나.</p></li><li class="fy"><span class="wl">WHY</span><p>그래도 내 문서 4개가 <b>그날 머지한 PR #13~#18을 놓치고</b> 있었습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>문서를 주장 하나씩 코드와 대조하고, 어긋난 줄마다 근거(파일·PR)를 답니다.</p></li></ol></li>
-          <li data-reveal><a class="wname" href="#slack-worklog">slack-worklog<span>자세히</span></a>
-            <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>팀원마다 각자 일을 잡고 시작했습니다.</p></li><li class="fy"><span class="wl">WHY</span><p><b>같은 기능을 두 사람이 따로 만든 일</b>이 두&nbsp;번 생겼습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>일을 잡기 전에 남의 [작업 시작]부터 읽고, 내 계획을 슬랙 초안으로 씁니다.</p></li></ol></li>
-          <li data-reveal><a class="wname" href="#notion-team-hub">notion-team-hub<span>자세히</span></a>
-            <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>무료 플랜은 멤버가 2명 이상이면 블록 수가 제한돼서, 유료 플랜 없이 블록을 넉넉히 쓰려고 <b>팀원을 게스트로 초대했습니다.</b></p></li><li class="fy"><span class="wl">WHY</span><p>노션 AI 연결(MCP)은 멤버만 됩니다. 게스트&nbsp;팀원들은 <b>AI로 노션을 읽지 못했습니다.</b></p></li><li class="fh"><span class="wl">HOW</span><p>소유자가 내부 통합 토큰을 만들어 나눠 줍니다. 사람이 아니라 봇 권한이라 게스트도 연결되고, 확인&nbsp;스크립트와 설정 공지문까지 만듭니다.</p></li></ol></li>
-          <li data-reveal><a class="wname" href="#presentation-review">presentation-review<span>자세히</span></a>
-            <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>69장 발표 자료를 장마다 직접 짚으며 고쳤습니다.</p></li><li class="fy"><span class="wl">WHY</span><p>“109/255가 뭔지 모를 것 같아” 같은 <b>지적을 수십&nbsp;번</b> 반복했습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>처음 듣는 청중 기준으로 쪽마다 점검해 번호 목록을 주고, 고른 번호만 고칩니다.</p></li></ol></li>
+          <li class="wcard" data-reveal><a class="wname" href="#assumption-check"><b>AI 예상만 믿었다가</b><span>어떻게 바꿨나 자세히</span></a>
+            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="bub">캐시 넣으면<br><b>42초</b> 빨라져요</div><span class="who-ai">AI 예상</span></div><p>AI 예상을 그대로 믿음</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big">+20초</b><div class="vs"><span class="ex">예상 −42초</span><span class="re">실측 +20초</span></div></div><p>재 보니 오히려 느려짐</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><ol class="mstep"><li>구간 고정</li><li>직접 측정</li><li>틀린 이유 기록</li></ol></div><p>“됐다” 적기 전에 잰다</p></div></div></li>
+          <li class="wcard" data-reveal><a class="wname" href="#api-verify"><b>테스트는 통과했는데</b><span>어떻게 바꿨나 자세히</span></a>
+            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="pass">단위 테스트<b>✓ 통과</b></div></div><p>통과했으니 완료</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big">403</b><div class="garb">curl “한글” → <span>��</span></div></div><p>실서버에선 달랐고, 원인은 한글 깨짐</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><div class="mflow"><span>가입</span><span>로그인</span><span>만들기</span><span>남의 것</span><span class="g">403 ✓</span></div></div><p>사용자 순서대로 실제 호출</p></div></div></li>
+          <li class="wcard" data-reveal><a class="wname" href="#doc-drift-check"><b>문서가 코드를 못 따라가서</b><span>어떻게 바꿨나 자세히</span></a>
+            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="docs"><i></i><i></i><i></i><i></i></div><span class="hand">손으로 대조 ×5</span></div><p>노션 명세를 붙여 넣고 비교</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big sm">PR #13~#18</b><div class="miss">내 문서 4개가 <span>놓침</span></div></div><p>그날 머지한 내용이 빠짐</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><div class="claims"><span><i class="g">✓</i>배포 자동</span><span><i class="r">✕</i>리전 <em>PR #19</em></span><span><i class="r">✕</i>인증 <em>PR #19</em></span></div></div><p>주장마다 근거와 대조</p></div></div></li>
+          <li class="wcard" data-reveal><a class="wname" href="#slack-worklog"><b>같은 기능을 두 번 만들어서</b><span>어떻게 바꿨나 자세히</span></a>
+            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="ppl"><span class="pa">A</span><span class="pb">B</span></div><span class="hand">각자 일을 잡음</span></div><p>시작 전에 공유 안 함</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big">×2</b><div class="dup"><span>같은 기능 <em>A</em></span><span>같은 기능 <em>B</em></span></div></div><p>두 사람이 따로 만듦</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><div class="slk"><b>[작업 시작]</b><span>남의 글부터 읽고</span><span>내 계획을 초안으로</span></div></div><p>겹치기 전에 보인다</p></div></div></li>
+          <li class="wcard" data-reveal><a class="wname" href="#notion-team-hub"><b>팀원이 AI로 노션을 못 읽어서</b><span>어떻게 바꿨나 자세히</span></a>
+            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="plan"><span>무료 플랜</span><b>블록 제한</b></div><span class="hand">→ 팀원은 게스트로</span></div><p>블록을 넉넉히 쓰려고</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><div class="lock"><i></i></div><div class="miss">게스트는 <span>AI 연결 불가</span></div></div><p>노션 AI 연결은 멤버만</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><div class="key"><span class="k1">내부 통합 토큰</span><span class="k2">→ 봇 권한으로 연결</span></div></div><p>게스트도 AI로 노션 읽기</p></div></div></li>
+          <li class="wcard" data-reveal><a class="wname" href="#presentation-review"><b>같은 지적을 수십 번 해서</b><span>어떻게 바꿨나 자세히</span></a>
+            <div class="strip"><div class="pn p1"><span class="pl">처음</span><div class="art"><div class="deck"><i></i><i></i><i></i><b>69장</b></div></div><p>장마다 직접 짚으며 수정</p></div><i class="pa1"></i><div class="pn p2"><span class="pl">WHY</span><div class="art"><b class="big sm">수십 번</b><div class="rep"><span>“109/255가 뭐지?”</span><span>“109/255가 뭐지?”</span><span>“109/255가 뭐지?”</span></div></div><p>같은 지적을 반복</p></div><i class="pa1"></i><div class="pn p3"><span class="pl">HOW</span><div class="art"><ol class="mstep"><li>청중 눈으로 전체 점검</li><li>번호 목록으로</li><li>고른 번호만 수정</li></ol></div><p>한 번에 모아서</p></div></div></li>
         </ul>
       </div>
     </div>
@@ -528,31 +621,31 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;bac
 <div class="row"><span class="k">직접 측정</span><span class="box">구간 고정</span><span class="ar">→</span><span class="box y">20초 손해</span></div>
 <div class="row"><span class="k">남긴 것</span><span class="chips"><span class="chip">무엇이</span><span class="chip">왜</span><span class="chip">얼마나</span><span class="chip">내가 왜 그렇게 예상했나</span></span></div>
 </div><span class="cv-b"><span class="cv-g">확인·검증</span><span class="cv-name">assumption-check</span><span class="cv-line">“작동한다”고 적기 전에 실제로 통과시키고, 틀린 이유까지 남깁니다.</span><span class="cv-ask">“이거 진짜 되는 거 맞아? 확인해 봐”</span></span></button>
-            <button class="cv-card" type="button" data-cid="api-verify" style="--c:#38BDF8"><span class="cv-top"><span class="cv-g dot">확인·검증</span><span class="cv-no">02</span></span><span class="cv-glyph" aria-hidden="true">AV</span><span class="cv-b"><span class="cv-name">api-verify</span><span class="cv-line">서버를 띄워 가입부터 권한 확인까지 실제&nbsp;API로 한&nbsp;바퀴</span><span class="cv-ask">“서버 띄워서 확인해 봐”</span></span></button>
+            <button class="cv-card" type="button" data-cid="api-verify" style="--c:#38BDF8"><span class="cv-top"><span class="cv-g dot">확인·검증</span><span class="cv-no">02</span></span><div class="fig mini" aria-hidden="true"><div class="row"><span class="box y">가입 ✓</span><span class="ar">→</span><span class="box y">로그인 ✓</span><span class="ar">→</span><span class="box y">만들기 ✓</span></div><div class="row"><span class="k">남의 데이터</span><span class="box">남의 것 조회</span><span class="ar">→</span><span class="box y">403 막힘 ✓</span></div><p class="src">실제 서버를 띄워 사용자 순서대로 한 바퀴</p></div><span class="cv-b"><span class="cv-name">api-verify</span><span class="cv-line">서버를 띄워 가입부터 권한 확인까지 실제&nbsp;API로 한&nbsp;바퀴</span><span class="cv-ask">“서버 띄워서 확인해 봐”</span></span></button>
             <button class="cv-card gold" type="button" data-cid="doc-drift-check" style="--c:#38BDF8"><span class="cv-top"><span class="cv-badge">★ 대표 스킬</span><span class="cv-no">03</span></span><div class="fig" aria-hidden="true">
 <table><tr><th>노션 배포 문서</th><th>지금 코드</th><th></th></tr>
 <tr><td>리전: 서울</td><td class="m">시드니 (PR #19)</td><td class="bad">❌ 낡음</td></tr>
 <tr><td>인증: GitHub OIDC</td><td class="m">배포 전용 IAM 키 (PR #19)</td><td class="bad">❌ 낡음</td></tr>
 <tr><td>실패 시 자동 롤백</td><td class="m">이전 이미지로 롤백</td><td class="good">✅ 맞음</td></tr></table>
 </div><span class="cv-b"><span class="cv-g">확인·검증</span><span class="cv-name">doc-drift-check</span><span class="cv-line">노션 명세와 README를 지금 코드와 한 줄씩 대조해 낡은 곳을 근거와 함께 찾습니다.</span><span class="cv-ask">“이 문서 코드랑 맞는지 봐 줘”</span></span></button>
-            <button class="cv-card" type="button" data-cid="oof-error-analysis" style="--c:#38BDF8"><span class="cv-top"><span class="cv-g dot">확인·검증</span><span class="cv-no">04</span></span><span class="cv-glyph" aria-hidden="true">OA</span><span class="cv-b"><span class="cv-name">oof-error-analysis</span><span class="cv-line">분류 모델이 어디서 틀렸는지 구간별로 세고 틀린 행을 직접 봄</span><span class="cv-ask">“어디서 틀렸는지 봐 줘”</span></span></button>
-            <button class="cv-card" type="button" data-cid="slack-worklog" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">05</span></span><span class="cv-glyph" aria-hidden="true">SW</span><span class="cv-b"><span class="cv-name">slack-worklog</span><span class="cv-line">[작업 시작]·[작업 정리] 슬랙 초안, 남의 [작업 시작]부터 읽음</span><span class="cv-ask">“작업 시작 메시지 써 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="oof-error-analysis" style="--c:#38BDF8"><span class="cv-top"><span class="cv-g dot">확인·검증</span><span class="cv-no">04</span></span><div class="fig mini" aria-hidden="true"><div class="row"><span class="k">점수만 보면</span><span class="box">규칙 ≈ ML (F1 비슷)</span></div><div class="row"><span class="k">구간별로</span><span class="box y">‘심함’은 규칙이 더 잘 잡음</span></div><div class="row"><span class="k">세는 것</span><span class="chips"><span class="chip">맞힘</span><span class="chip">놓침</span><span class="chip">잘못 판정</span><span class="chip">틀린 행</span></span></div><p class="src">같은 평가 사진 320장으로 규칙 4종과 ML 비교</p></div><span class="cv-b"><span class="cv-name">oof-error-analysis</span><span class="cv-line">분류 모델이 어디서 틀렸는지 구간별로 세고 틀린 행을 직접 봄</span><span class="cv-ask">“어디서 틀렸는지 봐 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="slack-worklog" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">05</span></span><div class="fig mini" aria-hidden="true"><div class="msg"><b>[작업 시작] 12/22 이름</b><span>1. 로그인 API 테스트</span><span>2. 노션 명세 갱신</span><span class="m">도움 필요: 없음</span></div><div class="msg re"><b>↳ [작업정리]</b><span>완료: PR #21 · 진행 중: 명세</span></div></div><span class="cv-b"><span class="cv-name">slack-worklog</span><span class="cv-line">[작업 시작]·[작업 정리] 슬랙 초안, 남의 [작업 시작]부터 읽음</span><span class="cv-ask">“작업 시작 메시지 써 줘”</span></span></button>
             <button class="cv-card gold" type="button" data-cid="notion-team-hub" style="--c:#A78BFA"><span class="cv-top"><span class="cv-badge">★ 대표 스킬</span><span class="cv-no">06</span></span><div class="fig" aria-hidden="true"><div class="hub">
 <div class="people"><span class="who">팀원 A <em>게스트 · Claude</em></span><span class="who">팀원 B <em>게스트 · Claude</em></span><span class="who">팀원 C <em>게스트 · Claude</em></span></div>
 <div class="tok">내부 통합<br>토큰 →</div>
 <div class="space"><b>노션 팀 공간</b><span class="chips"><span class="chip">홈</span><span class="chip">문서 6장</span><span class="chip">칸반</span><span class="chip">실험 기록</span><span class="chip">일일진행일지</span></span></div>
 </div></div><span class="cv-b"><span class="cv-g">팀 협업</span><span class="cv-name">notion-team-hub</span><span class="cv-line">노션 팀 공간을 정해진 틀로 깔고, 블록 제한 때문에 게스트로 초대한 팀원도 토큰으로 AI에 연결합니다.</span><span class="cv-ask">“팀원들도 Claude로 노션 읽게 해 줘”</span></span></button>
-            <button class="cv-card" type="button" data-cid="notion-publish" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">07</span></span><span class="cv-glyph" aria-hidden="true">NP</span><span class="cv-b"><span class="cv-name">notion-publish</span><span class="cv-line">md 원고를 노션 정본에 반영, 현재본을 먼저 읽고 합침</span><span class="cv-ask">“이 부분 노션에 반영해”</span></span></button>
-            <button class="cv-card" type="button" data-cid="github-team-setup" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">08</span></span><span class="cv-glyph" aria-hidden="true">GS</span><span class="cv-b"><span class="cv-name">github-team-setup</span><span class="cv-line">조직, 저장소, PR 템플릿, 자동 라벨을 첫날 깖</span><span class="cv-ask">“깃허브 세팅해 줘”</span></span></button>
-            <button class="cv-card" type="button" data-cid="team-slack-setup" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">09</span></span><span class="cv-glyph" aria-hidden="true">TS</span><span class="cv-b"><span class="cv-name">team-slack-setup</span><span class="cv-line">팀 슬랙의 채널, 고정 글, 초대 안내를 첫날 깐다</span><span class="cv-ask">“슬랙 세팅해 줘”</span></span></button>
-            <button class="cv-card" type="button" data-cid="pr-merge-check" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">10</span></span><span class="cv-glyph" aria-hidden="true">PC</span><span class="cv-b"><span class="cv-name">pr-merge-check</span><span class="cv-line">PR을 합쳐도 되는지 코드와 테스트로 확인하고, 허락받은 것만 병합</span><span class="cv-ask">“이 PR 머지해도 돼?”</span></span></button>
+            <button class="cv-card" type="button" data-cid="notion-publish" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">07</span></span><div class="fig mini" aria-hidden="true"><div class="row"><span class="box">내 원고 .md</span><span class="ar">+</span><span class="box">노션 현재본</span></div><div class="row"><span class="ar">↓</span><span class="src" style="margin:0">먼저 읽고, 그 사이 바뀐 곳은 살림</span></div><div class="row"><span class="box y">노션 정본에 반영 ✓</span></div></div><span class="cv-b"><span class="cv-name">notion-publish</span><span class="cv-line">md 원고를 노션 정본에 반영, 현재본을 먼저 읽고 합침</span><span class="cv-ask">“이 부분 노션에 반영해”</span></span></button>
+            <button class="cv-card" type="button" data-cid="github-team-setup" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">08</span></span><div class="fig mini" aria-hidden="true"><div class="row"><span class="k">조직</span><span class="box">AI</span><span class="box">BE</span><span class="box">FE</span></div><div class="row"><span class="k">PR 라벨</span><span class="chips"><span class="chip">feat/ → feature</span><span class="chip">fix/ → bug</span><span class="chip">docs/</span></span></div><div class="row"><span class="k">리뷰</span><span class="chips"><span class="chip">[필수]</span><span class="chip">[권장]</span><span class="chip">[의견]</span></span></div></div><span class="cv-b"><span class="cv-name">github-team-setup</span><span class="cv-line">조직, 저장소, PR 템플릿, 자동 라벨을 첫날 깖</span><span class="cv-ask">“깃허브 세팅해 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="team-slack-setup" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">09</span></span><div class="fig mini" aria-hidden="true"><div class="chan"><span>📌 # 00-공지사항</span><span># 01-작업일지</span><span># 02-데이터-ai</span><span># 03-서비스</span><span># 05-github</span><span class="m"># 99-잡담</span></div></div><span class="cv-b"><span class="cv-name">team-slack-setup</span><span class="cv-line">팀 슬랙의 채널, 고정 글, 초대 안내를 첫날 깐다</span><span class="cv-ask">“슬랙 세팅해 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="pr-merge-check" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">10</span></span><div class="fig mini" aria-hidden="true"><div class="checks"><span>✓ 충돌 없음</span><span>✓ CI 통과</span><span>✓ 요청한 수정이 코드에 있음</span><span>✓ 최신 main과 합쳐 테스트</span></div><div class="row"><span class="box y">병합 가능</span><span class="ar">→</span><span class="box">사람이 허락하면 병합</span></div></div><span class="cv-b"><span class="cv-name">pr-merge-check</span><span class="cv-line">PR을 합쳐도 되는지 코드와 테스트로 확인하고, 허락받은 것만 병합</span><span class="cv-ask">“이 PR 머지해도 돼?”</span></span></button>
             <button class="cv-card gold" type="button" data-cid="contribution-audit" style="--c:#34D399"><span class="cv-top"><span class="cv-badge">★ 대표 스킬</span><span class="cv-no">11</span></span><div class="fig" aria-hidden="true">
 <p class="src">git log · git blame · PR 목록 →</p>
 <div class="three"><div class="col me"><b>내가 한 것</b>최종 코드의 내 줄, 내 PR을 근거와 함께</div><div class="col"><b>서류에 쓸 범위</b>팀 결과를 내 것처럼 쓰지 않게</div><div class="col q"><b>[확인 필요]</b>기록으로 가릴 수 없는 것</div></div>
 </div><span class="cv-b"><span class="cv-g">기록·전달</span><span class="cv-name">contribution-audit</span><span class="cv-line">팀 프로젝트에서 내가 한 것만 git blame과 PR로 가려 문서로 남깁니다.</span><span class="cv-ask">“이 프로젝트 내 기여 정리해 줘”</span></span></button>
-            <button class="cv-card" type="button" data-cid="repo-showcase" style="--c:#34D399"><span class="cv-top"><span class="cv-g dot">기록·전달</span><span class="cv-no">12</span></span><span class="cv-glyph" aria-hidden="true">RS</span><span class="cv-b"><span class="cv-name">repo-showcase</span><span class="cv-line">끝난 저장소를 직접 띄워 확인하고 README를 새 화면으로</span><span class="cv-ask">“이 저장소 포트폴리오로 쓸 만한지 봐 줘”</span></span></button>
-            <button class="cv-card" type="button" data-cid="presentation-review" style="--c:#34D399"><span class="cv-top"><span class="cv-g dot">기록·전달</span><span class="cv-no">13</span></span><span class="cv-glyph" aria-hidden="true">PR</span><span class="cv-b"><span class="cv-name">presentation-review</span><span class="cv-line">발표 자료를 처음 듣는 청중 눈으로 쪽마다 점검</span><span class="cv-ask">“청중이 이해할까?”</span></span></button>
-            <button class="cv-card" type="button" data-cid="workspace-cleanup" style="--c:#FBBF24"><span class="cv-top"><span class="cv-g dot">정리</span><span class="cv-no">14</span></span><span class="cv-glyph" aria-hidden="true">WC</span><span class="cv-b"><span class="cv-name">workspace-cleanup</span><span class="cv-line">임시 파일은 휴지통으로, 뒤섞인 문서는 정본·지난 기록으로</span><span class="cv-ask">“폴더 정리해 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="repo-showcase" style="--c:#34D399"><span class="cv-top"><span class="cv-g dot">기록·전달</span><span class="cv-no">12</span></span><div class="fig mini" aria-hidden="true"><div class="readme"><b>README.md</b><span class="chips"><span class="chip">실행 확인 ✓</span><span class="chip">화면 캡처</span></span><span class="ph">새로 찍은 서비스 화면</span><span class="m">설치 · 실행 · 구조 · 남은 과제</span></div></div><span class="cv-b"><span class="cv-name">repo-showcase</span><span class="cv-line">끝난 저장소를 직접 띄워 확인하고 README를 새 화면으로</span><span class="cv-ask">“이 저장소 포트폴리오로 쓸 만한지 봐 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="presentation-review" style="--c:#34D399"><span class="cv-top"><span class="cv-g dot">기록·전달</span><span class="cv-no">13</span></span><div class="fig mini" aria-hidden="true"><div class="slide"><span class="sl">발표 12쪽<i class="pin" style="left:30%;top:38%">1</i><i class="pin" style="left:70%;top:62%">2</i></span><div class="issues"><span>1. “109/255”가 뭔지 설명 없음</span><span>2. 그래프 축 글씨가 작음</span></div></div></div><span class="cv-b"><span class="cv-name">presentation-review</span><span class="cv-line">발표 자료를 처음 듣는 청중 눈으로 쪽마다 점검</span><span class="cv-ask">“청중이 이해할까?”</span></span></button>
+            <button class="cv-card" type="button" data-cid="workspace-cleanup" style="--c:#FBBF24"><span class="cv-top"><span class="cv-g dot">정리</span><span class="cv-no">14</span></span><div class="fig mini" aria-hidden="true"><div class="files"><span><em>6.0 MB</em>.playwright-mcp<b class="n">휴지통</b></span><span><em>1.2 MB</em>cover_old.png<b class="n">휴지통</b></span><span><em></em>자소서_최종2.md<b class="y">정본</b></span><span><em></em>자소서_최종.md<b>지난 기록</b></span></div></div><span class="cv-b"><span class="cv-name">workspace-cleanup</span><span class="cv-line">임시 파일은 휴지통으로, 뒤섞인 문서는 정본·지난 기록으로</span><span class="cv-ask">“폴더 정리해 줘”</span></span></button>
           </div>
           <div class="cv-ctl">
             <button type="button" class="cv-btn" id="cvprev" aria-label="이전 스킬">←</button>
