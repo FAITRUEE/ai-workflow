@@ -6,12 +6,13 @@
 <title>AI와 일하는 방식 — Claude Code · GitHub Copilot 스킬 14종</title>
 <meta name="description" content="AI에게 맡기고, 직접 재 보고, 확인한 것만 남기는 방식을 누구나 설치해 쓰게 나눈 AI 스킬 14종 (Claude Code · GitHub Copilot)">
 <link rel="icon" href="icon.png">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{
-  --paper:#070B14; --card:#0E1526; --card2:#111B30; --ink:#E6EDF7; --muted:#93A3BF; --faint:#5D6E8C;
-  --rule:#1C2740; --rule2:#2A3956;
+  --paper:#05080E; --card:#0B1018; --card2:#101722; --ink:#E8ECF2; --muted:#98A2B3; --faint:#667085;
+  --rule:#1D232E; --rule2:#2B3341;
   --cyan:#19B9EC; --sky:#38BDF8; --violet:#A78BFA;
   --ok:#34D399; --no:#F87171;
   --line:var(--rule); --line2:var(--rule2); --text:var(--ink); --dim:var(--faint); --panel2:var(--card2); --green:var(--ok); --red:var(--no);
@@ -32,18 +33,12 @@ h1,h2,h3,.resth{text-wrap:balance}
 .m{font-family:var(--mono);font-size:.84em;letter-spacing:-.01em}
 code{font-family:var(--mono);font-size:.84em;background:#16213A;border:1px solid var(--rule2);border-radius:4px;padding:1px 6px}
 
-/* 배경: 격자 + 빛 */
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 10%,#000 30%,transparent 75%)}
-.glow{position:absolute;width:720px;height:720px;border-radius:50%;filter:blur(120px);opacity:.26}
-.glow.a{background:#2563EB;top:-260px;left:-160px}
-.glow.b{background:#7C3AED;top:120px;right:-260px}
 
 /* 상단 */
-.top{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.top{position:sticky;top:0;z-index:20;background:rgba(5,8,14,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.sprog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--sky);transform:scaleX(0);transform-origin:left}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
-.brand{font:600 15px var(--mono);text-decoration:none}
-.brand b{color:var(--ok)}
+.brand{font:800 17px var(--sans);letter-spacing:-.03em;text-decoration:none}
 .top nav{display:flex;gap:2px;align-items:center}
 .top nav a{font-size:15px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px}
 .top nav a:hover{color:var(--ink);background:var(--card2)}
@@ -52,18 +47,15 @@ code{font-family:var(--mono);font-size:.84em;background:#16213A;border:1px solid
 /* 첫 화면 */
 .hero{padding:clamp(56px,10vh,112px) 0 clamp(56px,9vh,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(36px,5vw,80px);align-items:center}
 .hero>*{min-width:0}
-h1 .c{background:linear-gradient(90deg,var(--cyan),#7DD3FC 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.pill{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--muted);background:rgba(14,21,38,.8);border:1px solid var(--rule2);border-radius:999px;padding:5px 14px 5px 6px;margin:0 0 24px;text-decoration:none;max-width:100%;flex-wrap:wrap}
-.pill b{font-weight:700;color:#04121C;background:var(--cyan);border-radius:999px;padding:1px 9px}
-.pill:hover{border-color:var(--cyan);color:var(--ink)}
-h1{font-size:clamp(40px,5vw,68px);line-height:1.12;letter-spacing:-.045em;font-weight:800;margin:0 0 24px}
+h1 .ln{display:block}
+h1{font-size:clamp(40px,5vw,66px);line-height:1.14;letter-spacing:-.045em;font-weight:800;margin:0 0 26px}
 .lede{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 32px}
 .lede b{color:var(--ink);font-weight:600}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;font:600 15px var(--sans);text-decoration:none;border-radius:12px;padding:12px 20px;border:1px solid var(--rule2);background:var(--card);transition:border-color .2s,transform .2s,box-shadow .2s}
-.btn:hover{border-color:var(--muted);transform:translateY(-2px)}
-.btn.main{background:var(--cyan);color:#04121C;border-color:var(--cyan);box-shadow:0 14px 34px -14px var(--cyan)}
-.btn.main:hover{box-shadow:0 20px 46px -12px var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 15px var(--sans);text-decoration:none;border-radius:8px;padding:11px 18px;border:1px solid var(--rule2);background:transparent;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--muted);background:var(--card)}
+.btn.main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.main:hover{background:#fff}
 
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
@@ -73,9 +65,8 @@ h1{font-size:clamp(40px,5vw,68px);line-height:1.12;letter-spacing:-.045em;font-w
 .caret{display:inline-block;width:8px;height:16px;background:var(--text);vertical-align:-3px;animation:blink 1s steps(1) infinite}
 /* 스킬 시연 터미널 */
 .demo{position:relative;animation:rise 1s cubic-bezier(.2,.8,.2,1) .3s both}
-.demo::before{content:"";position:absolute;inset:6% -4% -8% 6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c,var(--cyan)) 40%,transparent),transparent);filter:blur(50px);z-index:-1;transition:background .8s}
-.win{--c:var(--cyan);background:#0A1020;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(0,0,0,.9)}
-.wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#0E1730;border-bottom:1px solid var(--line)}
+.win{--c:var(--cyan);background:rgba(7,11,18,.92);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+.wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#121722;border-bottom:1px solid var(--line)}
 .wtabs{display:flex;gap:2px;margin-left:6px;overflow-x:auto;scrollbar-width:none}
 .wtabs::-webkit-scrollbar{display:none}
 .wtab{font:500 12px var(--mono);color:var(--dim);padding:5px 10px;border-radius:7px;white-space:nowrap;cursor:pointer;border:0;background:none;transition:color .2s,background .2s}
@@ -102,19 +93,20 @@ h1{font-size:clamp(40px,5vw,68px);line-height:1.12;letter-spacing:-.045em;font-w
 /* 섹션 공통 */
 section{padding:clamp(72px,11vh,120px) 0 0}
 .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px}
-.sec>.label{font-size:15px;font-weight:700;color:var(--muted);padding-top:10px;border-top:2px solid var(--sky);align-self:start;font-size:14px}
+.sec>.label{font-size:14px;font-weight:700;color:var(--muted);padding-top:12px;border-top:1px solid var(--rule2);align-self:start;margin:0}
 .say-big{font-size:clamp(26px,2.8vw,36px);line-height:1.35;letter-spacing:-.03em;font-weight:700;margin:0 0 36px;max-width:24em}
 
 /* 네 단계 */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:st}
-.steps li{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px 26px 22px;display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px}
-.steps li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:14px 0 0 14px;background:linear-gradient(var(--sky),var(--violet))}
-.steps .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 16px var(--mono);color:#04121C;background:var(--sky)}
-.steps h3{font-size:22px;line-height:34px;margin:0 0 14px;letter-spacing:-.02em}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px}
+.steps li{position:relative;padding-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px}
+.steps li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule2);transform-origin:left}
+.steps li::after{content:"";position:absolute;left:0;top:0;width:48px;height:2px;background:var(--sky);transform-origin:left}
+.steps .n{font:700 15px var(--mono);color:var(--sky);line-height:34px}
+.steps h3{font-size:23px;line-height:34px;margin:0 0 12px;letter-spacing:-.03em}
 .steps p,.steps .ex{grid-column:1/-1}
 .steps p{margin:0 0 16px;font-size:17px;line-height:1.65;color:var(--ink)}
-.steps .ex{align-self:end;font-size:15px;line-height:1.6;color:var(--muted);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
-.steps .ex::before{content:"실제로 한 일";display:block;font-size:12.5px;font-weight:700;color:var(--violet);margin-bottom:4px}
+.steps .ex{align-self:end;font-size:15px;line-height:1.6;color:var(--muted);border-left:2px solid var(--rule2);padding:2px 0 2px 14px}
+.steps .ex::before{content:"실제로 한 일";display:block;font-size:12.5px;font-weight:700;color:var(--faint);margin-bottom:2px}
 /* 왜 만들었나 */
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14.5px;color:var(--muted);margin:-18px 0 24px}
 .legend span{font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:8px}
@@ -136,15 +128,15 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 .sh-say{border-color:rgba(52,211,153,.35)}
 .sh-say q{font-size:15px;font-weight:700;color:var(--ink)}
 .sh-arrow{position:relative;display:flex;align-items:center;justify-content:center}
-.sh-arrow::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:2px dashed var(--rule2)}
+.sh-arrow::before{content:"";position:absolute;left:8px;right:12px;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--sky) 0 6px,transparent 6px 12px);opacity:.55}
 .sh-arrow::after{content:"";position:absolute;right:6px;top:calc(50% - 5px);border:5px solid transparent;border-left:7px solid var(--sky)}
 .sh-arrow span{position:relative;background:var(--card);padding:2px 0;font-size:12px;font-weight:700;color:var(--sky);padding:0 6px;transform:translateY(-14px)}
-@media (max-width:900px){.share{grid-template-columns:1fr;gap:6px;padding:18px}.sh-arrow{height:44px}.sh-arrow::before{left:50%;right:auto;top:6px;bottom:6px;border-top:0;border-left:2px dashed var(--rule2)}.sh-arrow::after{right:auto;left:calc(50% - 5px);top:auto;bottom:2px;border:5px solid transparent;border-top:7px solid var(--sky)}.sh-arrow span{transform:none;padding:0 8px}}
+@media (max-width:900px){.share{grid-template-columns:1fr;gap:6px;padding:18px}.sh-arrow{height:44px}.sh-arrow::before{left:50%;right:auto;top:6px;bottom:12px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--sky) 0 6px,transparent 6px 12px)}.sh-arrow::after{right:auto;left:calc(50% - 5px);top:auto;bottom:2px;border:5px solid transparent;border-top:7px solid var(--sky)}.sh-arrow span{transform:none;padding:0 8px}}
 .note{margin:18px 0 0;font-size:15px;line-height:1.65;color:var(--muted)}
 .note a{color:var(--sky)}
-.whys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.whys>li{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 22px 22px}
-.wname{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 17px var(--mono);color:var(--sky);text-decoration:none;letter-spacing:-.02em;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--rule)}
+.whys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 48px}
+.whys>li{border-top:1px solid var(--rule2);padding-top:18px}
+.wname{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 17px var(--mono);color:var(--sky);text-decoration:none;letter-spacing:-.02em;margin-bottom:16px}
 .wname span{font:500 13px var(--sans);color:var(--faint)}
 .wname:hover span{color:var(--sky)}
 .flowv{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -159,7 +151,7 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 /* 스킬 */
 .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:44px}
 .fcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
-.fcard:hover,.fcard:focus-visible{border-color:var(--sky);box-shadow:0 24px 60px -30px rgba(56,189,248,.5);transform:translateY(-3px)}
+.fcard:hover,.fcard:focus-visible{border-color:var(--muted)}
 .fcard img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule);background:var(--card2)}
 .fcard .b{padding:18px 22px 20px;display:flex;flex-direction:column;gap:6px}
 .fcard .name{font:600 17px var(--mono);color:var(--sky);letter-spacing:-.02em}
@@ -167,19 +159,20 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 .fcard .ask{font-size:14.5px;color:var(--muted)}
 .resth{font-size:18px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
 .rest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--c);border-radius:12px;padding:16px 18px;transition:border-color .2s,transform .2s,background .2s}
-.rcard:hover,.rcard:focus-visible{background:var(--card2);transform:translateY(-2px);border-color:var(--rule2);border-left-color:var(--c)}
-.rcard .rg{font-size:12.5px;font-weight:700;color:var(--c)}
-.rcard .name{font:600 16px var(--mono);color:var(--ink);letter-spacing:-.02em}
-.rcard .line{font-size:15.5px;line-height:1.55;color:#C2CDDD}
-.rcard .go{margin-top:auto;padding-top:6px;font-size:13px;color:var(--faint)}
-.rcard:hover .go{color:var(--sky)}
+.rest{gap:0 40px}
+.rcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--rule);padding:16px 0 18px}
+.rcard .rg{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--faint)}
+.rcard .rg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.rcard .name{font:600 16px var(--mono);color:var(--ink);letter-spacing:-.02em;transition:color .2s}
+.rcard .line{font-size:15.5px;line-height:1.55;color:var(--muted)}
+.rcard:hover .name,.rcard:focus-visible .name{color:var(--sky)}
 /* 대표 스킬 그림 */
-.fig{height:210px;border-bottom:1px solid var(--rule);background:radial-gradient(120% 90% at 0% 0%,rgba(37,99,235,.16),transparent 60%),#0A1020;padding:22px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:14px;overflow:hidden}
+.fig{position:relative;height:210px;border-bottom:1px solid var(--rule);background:#070B12;padding:22px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:14px;overflow:hidden}
 .fig .row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
 .fig .k{flex:none;font:700 12.5px var(--sans);color:var(--faint);width:64px}
 .fig .box{border:1px solid var(--rule2);background:var(--card2);border-radius:8px;padding:6px 10px;white-space:nowrap}
-.fig .x{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
+.fig .x{position:relative;color:var(--no)}
+.fig .x::after{content:"";position:absolute;left:8px;right:8px;top:52%;height:2px;background:var(--no);transform-origin:left}
 .fig .y{color:var(--ok);font-weight:700;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
 .fig .ar{color:var(--faint);flex:none}
 .fig .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -215,13 +208,13 @@ section{padding:clamp(72px,11vh,120px) 0 0}
 .how .n{font:600 15px var(--mono);color:var(--sky);padding-top:2px}
 .how h3{font-size:19px;margin:0 0 10px;letter-spacing:-.02em}
 .how p{margin:0 0 12px;color:var(--muted);font-size:16px}
-.term{display:flex;align-items:flex-start;gap:12px;background:#0A1020;border:1px solid var(--rule2);color:var(--ink);border-radius:10px;padding:14px 14px 14px 18px;font:14px/1.85 var(--mono);max-width:640px}
+.term{display:flex;align-items:flex-start;gap:12px;background:#070B12;border:1px solid var(--rule2);color:var(--ink);border-radius:10px;padding:14px 14px 14px 18px;font:14px/1.85 var(--mono);max-width:640px}
 .term .lines{flex:1;min-width:0;overflow-x:auto;white-space:pre}
 .term .p{color:#6FD3A8}
 .copy{font:600 13px var(--sans);color:var(--ink);background:var(--card2);border:1px solid var(--rule2);border-radius:6px;padding:6px 12px;cursor:pointer;white-space:nowrap}
 .copy:hover{border-color:var(--cyan);color:var(--cyan)}
-.asks{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:760px}
-.asks li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
+.asks{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:760px;border-top:1px solid var(--rule)}
+.asks li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:1px solid var(--rule);padding:10px 0}
 .asks q{font-size:16px;quotes:"“" "”"}
 .asks .to{font-size:14px;color:var(--faint)}
 .asks .to a{color:var(--sky);font-family:var(--mono);font-size:13.5px;text-decoration:none}
@@ -249,7 +242,7 @@ dialog{width:min(880px,100% - 32px);max-height:min(88vh,1000px);padding:0;border
 dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(6px)}
 dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
-.dbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;background:#101a33;border-bottom:1px solid var(--rule);font:13px var(--mono);color:var(--muted)}
+.dbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--card2);border-bottom:1px solid var(--rule);font:13px var(--mono);color:var(--muted)}
 .dbar .sp{flex:1}
 .dbar button{font:600 13px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule2);border-radius:6px;padding:4px 10px;cursor:pointer}
 .dbar button:hover{border-color:var(--sky)}
@@ -272,8 +265,138 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 .shot figcaption b{color:#FBBF24;margin-right:6px}
 .more{justify-self:start;font:600 14px var(--sans);color:var(--sky);text-decoration:none;border:1px solid var(--rule2);border-radius:6px;padding:7px 12px}
 .more:hover{border-color:var(--sky)}
-.more::after{content:" ↗"}
 
+
+/* ===== HUD ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(80% 60% at 70% 0%,rgba(56,189,248,.10),transparent 60%),radial-gradient(60% 50% at 0% 100%,rgba(56,189,248,.05),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.hud{position:relative}
+.hud::before,.hud::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;z-index:3;border:2px solid var(--sky);filter:drop-shadow(0 0 4px rgba(56,189,248,.6))}
+.hud::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.hud::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.demo.hud::before{top:-10px;left:-10px}.demo.hud::after{bottom:-10px;right:-10px}
+.rings{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;fill:none;stroke:var(--sky);stroke-width:1.2;opacity:.42;pointer-events:none}
+.rings g{transform-origin:200px 200px}
+.readout{position:absolute;font:600 11.5px var(--mono);letter-spacing:.08em;color:var(--faint);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.readout b{color:var(--sky);font-weight:600;letter-spacing:0}
+.readout.tl{top:-34px;left:0}.readout.br{bottom:-34px;right:0}
+.readout i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.sec>.label{display:flex;flex-direction:column;gap:4px}
+.sec>.label .no{font:600 12px var(--mono);color:var(--sky);letter-spacing:.06em}
+.fig::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,rgba(56,189,248,.14),transparent);pointer-events:none;opacity:0}
+.cv-card.on .fig::after{opacity:1;animation:sweep 1.1s ease}
+@keyframes sweep{from{left:-30%}to{left:100%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes blinkdot{50%{opacity:.25}}
+@keyframes flow{to{background-position:24px 0}}
+@keyframes flowy{to{background-position:0 24px}}
+#boot{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+#boot.off{opacity:0;visibility:hidden}
+#boot .bx{width:min(420px,80vw);font:500 13px/1.9 var(--mono);color:var(--muted)}
+#boot .bx b{color:var(--sky);font-weight:600}
+#boot .bar{height:2px;background:var(--rule2);margin-top:12px;overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:var(--sky);box-shadow:0 0 10px var(--sky);transition:width .9s cubic-bezier(.6,0,.2,1)}
+
+@media (prefers-reduced-motion:no-preference){
+  .rings .r1{animation:spin 90s linear infinite}
+  .rings .r2{animation:spinr 60s linear infinite}
+  .rings .r3{animation:spin 140s linear infinite}
+  .rings .r4{animation:spin 18s linear infinite}
+  .readout i{animation:blinkdot 1.6s steps(2) infinite}
+  .sh-arrow::before{animation:flow 1s linear infinite}
+  /* 등장 */
+  .js .hl{opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .js .ready .hl{opacity:1;transform:none}
+  .js .ready .lede{transition-delay:.55s}.js .ready .cta{transition-delay:.7s}
+  .js .demo{opacity:0;transform:scale(.97);transition:opacity .9s .4s,transform .9s .4s cubic-bezier(.2,.8,.2,1)}
+  .js .ready .demo{opacity:1;transform:none}
+  .js .rings{opacity:0;transition:opacity 1.6s .6s}
+  .js .ready .rings{opacity:.42}
+  .js .say-big[data-reveal] .ln{clip-path:inset(0 0 100% 0);transform:translateY(.35em);transition:clip-path .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .js .say-big.in .ln{clip-path:inset(0 0 -10% 0);transform:none}
+  .js .say-big.in .ln:nth-child(2){transition-delay:.14s}
+  .js .label[data-reveal]{border-top-color:transparent;background:linear-gradient(var(--rule2),var(--rule2)) 0 0/0 1px no-repeat;transition:background-size .9s cubic-bezier(.2,.8,.2,1)}
+  .js .label.in{background-size:100% 1px}
+  .js .steps li{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .js .steps li::before,.js .steps li::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .js .steps.in li{opacity:1;transform:none}
+  .js .steps.in li::before,.js .steps.in li::after{transform:none}
+  .js .steps.in li:nth-child(2),.js .steps.in li:nth-child(2)::before,.js .steps.in li:nth-child(2)::after{transition-delay:.12s}
+  .js .steps.in li:nth-child(3),.js .steps.in li:nth-child(3)::before,.js .steps.in li:nth-child(3)::after{transition-delay:.24s}
+  .js .steps.in li:nth-child(4),.js .steps.in li:nth-child(4)::before,.js .steps.in li:nth-child(4)::after{transition-delay:.36s}
+  .js .whys>li .flowv>li{opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s}
+  .js .whys>li .flowv>li::after{transform:scaleY(0);transform-origin:top;transition:transform .4s}
+  .js .whys>li.in .flowv>li{opacity:1;transform:none}
+  .js .whys>li.in .flowv>li::after{transform:none}
+  .js .whys>li.in .flowv>li:nth-child(1)::after{transition-delay:.3s}
+  .js .whys>li.in .flowv>li:nth-child(2){transition-delay:.45s}
+  .js .whys>li.in .flowv>li:nth-child(2)::after{transition-delay:.75s}
+  .js .whys>li.in .flowv>li:nth-child(3){transition-delay:.9s}
+  .js .whys>li .wname{opacity:0;transition:opacity .5s}
+  .js .whys>li.in .wname{opacity:1}
+  .js .share .sh-col,.js .share .sh-arrow{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+  .js .share.in .sh-col,.js .share.in .sh-arrow{opacity:1;transform:none}
+  .js .share.in>:nth-child(2){transition-delay:.25s}.js .share.in>:nth-child(3){transition-delay:.45s}
+  .js .share.in>:nth-child(4){transition-delay:.7s}.js .share.in>:nth-child(5){transition-delay:.9s}
+  .js .cv-card .x::after{transform:scaleX(0);transition:transform .6s .5s}
+  .js .cv-card.in .x::after{transform:none}
+  .js .cv-card .y{opacity:0;transform:scale(.85);transition:opacity .4s 1.1s,transform .4s 1.1s}
+  .js .cv-card.in .y{opacity:1;transform:none}
+  .js .cv-card td:last-child{opacity:0;transition:opacity .3s}
+  .js .cv-card.in tr:nth-child(2) td:last-child{opacity:1;transition-delay:.5s}
+  .js .cv-card.in tr:nth-child(3) td:last-child{opacity:1;transition-delay:.85s}
+  .js .cv-card.in tr:nth-child(4) td:last-child{opacity:1;transition-delay:1.2s}
+  .js .cv-card .who,.js .cv-card .col{opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+  .js .cv-card.in .who,.js .cv-card.in .col{opacity:1;transform:none}
+  .js .cv-card.in .who:nth-child(2),.js .cv-card.in .col:nth-child(2){transition-delay:.15s}
+  .js .cv-card.in .who:nth-child(3),.js .cv-card.in .col:nth-child(3){transition-delay:.3s}
+  .js .asks li{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+  .js .asks.in li{opacity:1;transform:none}
+  .js .asks.in li:nth-child(2){transition-delay:0.08s}
+  .js .asks.in li:nth-child(3){transition-delay:0.16s}
+  .js .asks.in li:nth-child(4){transition-delay:0.24s}
+  .js .asks.in li:nth-child(5){transition-delay:0.32s}
+}
+@media (max-width:980px){.readout{display:none}.rings{width:120%}}
+
+/* ===== 스킬 3D 넘기기 ===== */
+.cv{position:relative;margin:0 -24px}
+.cv-stage{position:relative;height:500px;perspective:1500px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;outline:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cv-stage.drag{cursor:grabbing}
+.cv-card{all:unset;box-sizing:border-box;position:absolute;left:50%;top:14px;width:340px;margin-left:-170px;height:460px;display:flex;flex-direction:column;background:linear-gradient(170deg,#0F1622,#080C13 70%);border:1px solid var(--rule2);border-radius:16px;overflow:hidden;cursor:pointer;will-change:transform;backface-visibility:hidden;transition:border-color .3s,box-shadow .3s}
+.cv-card.on{border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.cv-card:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.cv-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.cv-no{font:600 12px var(--mono);color:var(--faint);letter-spacing:.06em}
+.cv-g{font-size:12.5px;font-weight:700;color:var(--faint)}
+.cv-g.dot{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.cv-g.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.cv-glyph{flex:1;display:grid;place-items:center;font:700 64px var(--mono);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--c) 70%,transparent);background:radial-gradient(60% 60% at 50% 50%,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%);border-bottom:1px solid var(--rule)}
+.cv-card .fig{height:200px;flex:none}
+.cv-card .fig td{white-space:normal;padding:5px 6px;font-size:13px}.cv-card .fig th{padding:0 6px 6px}.cv-card .fig td:last-child{white-space:nowrap}.cv-card .fig .hub{grid-template-columns:1fr auto 1.1fr;gap:8px}.cv-card .fig .who em{display:none}
+.cv-b{display:flex;flex-direction:column;gap:6px;padding:16px 20px 20px}
+.cv-name{font:600 18px var(--mono);color:var(--ink);letter-spacing:-.02em}
+.cv-line{font-size:15.5px;line-height:1.55;color:#C9D1DD}
+.cv-ask{margin-top:4px;font-size:14px;color:var(--faint)}
+/* 대표 스킬: 금색 */
+.cv-card.gold{--gold:#F2C35B;background:linear-gradient(165deg,#2A2110 0%,#141008 30%,#080C13 75%);border-color:rgba(242,195,91,.55)}
+.cv-card.gold::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#FFE7A3,#C8913A 40%,transparent 60%,#F2C35B);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.cv-card.gold::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 42%,rgba(255,231,163,.16) 50%,transparent 58%);transform:translateX(-60%);pointer-events:none}
+.cv-card.gold.on::after{animation:shine 2.4s ease .2s}
+@keyframes shine{to{transform:translateX(60%)}}
+.cv-card.gold.on{box-shadow:0 30px 90px -30px rgba(242,195,91,.45),0 0 0 1px rgba(242,195,91,.5)}
+.cv-card.gold .cv-top{border-bottom-color:rgba(242,195,91,.25)}
+.cv-badge{font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.cv-card.gold .cv-name{color:var(--gold)}
+.cv-card.gold .fig{background:rgba(5,8,14,.55);border-bottom-color:rgba(242,195,91,.2)}
+.cv-ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.cv-btn{font:600 16px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--rule2);border-radius:50%;width:42px;height:42px;cursor:pointer;transition:border-color .2s,color .2s}
+.cv-btn:hover{border-color:var(--sky);color:var(--sky)}
+.cv-pos{font:600 13px var(--mono);color:var(--faint);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;justify-content:center}
+.cv-pos b{color:var(--sky);font-size:15px}
+.cv-hint{font:500 13px var(--sans);color:var(--faint);margin-left:10px}
+@media (max-width:640px){.cv{margin:0 -16px}.cv-stage{height:470px}.cv-card{width:290px;margin-left:-145px;height:440px}.cv-hint{display:none}.cv-card .fig{height:auto;min-height:180px}}
 @media (max-width:980px){
   .whys{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr}
@@ -298,73 +421,65 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="glow a"></div><div class="glow b"></div></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><b>~/</b>ai-workflow</a>
+    <a class="brand" href="#top">ai-workflow</a>
     <nav aria-label="페이지 안 이동">
-      <a href="#way">일하는 방식</a><a href="#why">왜 만들었나</a><a href="#skills">스킬</a><a href="#install">설치</a>
-      <a class="gh" href="https://github.com/FAITRUEE/ai-workflow">GitHub ↗</a>
+      <a href="#why">왜 만들었나</a><a href="#skills">스킬</a><a href="#install">설치</a>
+      <a class="gh" href="https://github.com/FAITRUEE/ai-workflow">GitHub</a>
     </nav>
   </div>
+  <i class="sprog" id="sprog"></i>
 </header>
 
 <main id="top">
   <div class="wrap hero">
     <div>
-      <a class="pill" href="https://github.com/FAITRUEE/ai-workflow"><b>v1.5.0</b>Claude&nbsp;Code · GitHub&nbsp;Copilot · 스킬 14종 · MIT</a>
-      <h1>혼자 잘 쓰던 AI를,<br><span class="c nw">모두가 쓰는 방식으로.</span></h1>
-      <p class="lede">AI에게 맡기고, 직접 재 보고, 확인한 것만 남깁니다. 그렇게 쌓인 규칙을 누구나 설치해 쓸 수 있게 <b>AI 스킬 14종</b>으로 나눴습니다. Claude&nbsp;Code와 GitHub&nbsp;Copilot에서 함께 씁니다.</p>
-      <div class="cta">
+            <h1 data-reveal><span class="ln">혼자 잘 쓰던 AI를,</span><span class="ln nw">모두가 쓰는 방식으로.</span></h1>
+      <p class="lede hl">AI에게 맡기고, 직접 재 보고, 확인한 것만 남깁니다. 그렇게 쌓인 규칙을 누구나 설치해 쓸 수 있게 <b>AI 스킬 14종</b>으로 나눴습니다. Claude&nbsp;Code와 GitHub&nbsp;Copilot에서 함께 씁니다.</p>
+      <div class="cta hl">
         <a class="btn main" href="#install">설치하고 쓰는 법</a>
-        <a class="btn" href="https://github.com/FAITRUEE/ai-workflow">GitHub ↗</a>
-        <a class="btn" href="https://faitruee-portfolio.vercel.app">포트폴리오 ↗</a>
+        <a class="btn" href="https://github.com/FAITRUEE/ai-workflow">GitHub</a>
+        <a class="btn" href="https://faitruee-portfolio.vercel.app">포트폴리오</a>
       </div>
     </div>
 
-    <div class="demo" id="demo">
+    <div class="demo hud" id="demo">
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
+        <g class="r1"><circle cx="200" cy="200" r="194" stroke-dasharray="1.5 7"/></g>
+        <g class="r2"><circle cx="200" cy="200" r="176" stroke-dasharray="140 30 24 30 60 40"/></g>
+        <g class="r3"><circle cx="200" cy="200" r="158" stroke-dasharray="1 3" opacity=".5"/></g>
+        <g class="r4"><circle cx="200" cy="200" r="140" stroke-dasharray="70 210" stroke-width="3"/></g>
+      </svg>
+      <div class="readout tl"><i></i>SKILLS <b>14</b> ONLINE</div>
+      <div class="readout br">ACTIVE · <b id="ractive">assumption-check</b></div>
       <div class="win" id="win">
         <div class="wbar"><span class="dots"><i></i><i></i><i></i></span><div class="wtabs" id="wtabs" role="tablist" aria-label="시연할 스킬"></div></div>
         <div class="prog"><i id="prog"></i></div>
         <div class="screen" id="screen"></div>
-        <div class="wfoot"><span>claude · 평소 말투로 부탁하면 스킬이 켜집니다</span><a href="#assumption-check" id="wopen">이 스킬 자세히 ↗</a></div>
+        <div class="wfoot"><span>claude · 평소 말투로 부탁하면 스킬이 켜집니다</span><a href="#assumption-check" id="wopen">이 스킬 자세히</a></div>
       </div>
     </div>
   </div>
 
-  <section id="way">
-    <div class="wrap sec">
-      <h2 class="label">일하는 방식</h2>
-      <div>
-        <p class="say-big"><span class="ln">AI에게는 초안과&nbsp;구현을&nbsp;맡기고,</span><span class="ln">방향과&nbsp;기준,&nbsp;확인과&nbsp;병합은 사람이&nbsp;합니다.</span></p>
-        <ol class="steps">
-          <li><span class="n">1</span><h3>맥락을 먼저</h3><p>AI가 작업 전에 읽는 CLAUDE.md에 설계 결정, 남은 과제, 버린 설계를 적습니다.</p><div class="ex">“AI 서버가 보내는 보호자 ID를 백엔드가 무시 중”을 적어&nbsp;두고 추적해 서버 간 계약을 정리 <span class="nw">(소리로 낙상을 감지하는 팀 서비스)</span></div></li>
-          <li><span class="n">2</span><h3>역할을 나눈다</h3><p>AI끼리 영역을 나누고, AI는 PR까지만 올립니다.</p><div class="ex">Claude는 3D 화면, Codex는 서버와 모델 배포. 상대&nbsp;영역 문제는 고치지 않고 문서로 넘김 <span class="nw">(3D 운전 시뮬레이터 팀 프로젝트)</span></div></li>
-          <li><span class="n">3</span><h3>직접 재 본다</h3><p>AI의 예상은 재서 맞을 때만 씁니다. 측정&nbsp;구간부터 고정합니다.</p><div class="ex">“캐시로 42초 절약” → 실측 20초 손해 <span class="nw">(SoftBank 해커톤)</span></div></li>
-          <li><span class="n">4</span><h3>남기고, 나눈다</h3><p>확인한 것과 틀린 이유를 문서에 쌓고, 반복되면 스킬로 만들어 팀원도 쓰게 합니다.</p><div class="ex">블록 제한을 피하려고 게스트로 초대한 팀원들이, 멤버만 되는 노션 AI 연결 대신 토큰으로 연결해 같은 기록 위에서 작업 <span class="nw">(notion-team-hub)</span></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
   <section id="why">
     <div class="wrap sec">
-      <h2 class="label">왜 만들었나</h2>
+      <h2 class="label" data-reveal><span class="no">// 01</span><span class="tx">왜 만들었나</span></h2>
       <div>
-        <p class="say-big"><span class="ln">처음엔&nbsp;다르게&nbsp;했습니다.</span><span class="ln">마음에&nbsp;안&nbsp;드는&nbsp;점이&nbsp;반복되면, 그때&nbsp;스킬로&nbsp;바꿨습니다.</span></p>
+        <p class="say-big" data-reveal><span class="ln">처음엔&nbsp;다르게&nbsp;했습니다.</span><span class="ln">마음에&nbsp;안&nbsp;드는&nbsp;점이&nbsp;반복되면, 그때&nbsp;스킬로&nbsp;바꿨습니다.</span></p>
         <p class="legend"><span class="lb">처음</span> 원래 하던 방식 <span class="ly">WHY</span> 마음에 안 든 점 <span class="lh">HOW</span> 스킬이 대신 하는 일</p>
         <ul class="whys">
-          <li><a class="wname" href="#assumption-check">assumption-check<span>자세히 ↗</span></a>
+          <li data-reveal><a class="wname" href="#assumption-check">assumption-check<span>자세히</span></a>
             <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>AI가 “캐시로 배포 42초 단축”을 예상했고, 그대로 믿었습니다.</p></li><li class="fy"><span class="wl">WHY</span><p>재 보니 <b>20초 느려졌습니다.</b> 확인 안 한 예상이 사실처럼 남을 뻔했습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>“됐다”고 적기 전에 직접 잽니다. 틀리면 <span class="nw">무엇이·왜·얼마나</span> 틀렸는지 남깁니다.</p></li></ol></li>
-          <li><a class="wname" href="#api-verify">api-verify<span>자세히 ↗</span></a>
+          <li data-reveal><a class="wname" href="#api-verify">api-verify<span>자세히</span></a>
             <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>단위 테스트가 통과하면 “됐다”고 봤습니다.</p></li><li class="fy"><span class="wl">WHY</span><p>실제 서버에선 다르게 동작했고, 권한 오류(403)로 본&nbsp;것도 <b>curl 한글 깨짐</b>이었습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>서버를 띄워 가입부터 권한 확인(403)까지 사용자 순서대로 돌려 봅니다.</p></li></ol></li>
-          <li><a class="wname" href="#doc-drift-check">doc-drift-check<span>자세히 ↗</span></a>
+          <li data-reveal><a class="wname" href="#doc-drift-check">doc-drift-check<span>자세히</span></a>
             <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>노션 명세를 붙여 넣고 코드와 손으로 대조했습니다. 다섯 번이나.</p></li><li class="fy"><span class="wl">WHY</span><p>그래도 내 문서 4개가 <b>그날 머지한 PR #13~#18을 놓치고</b> 있었습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>문서를 주장 하나씩 코드와 대조하고, 어긋난 줄마다 근거(파일·PR)를 답니다.</p></li></ol></li>
-          <li><a class="wname" href="#slack-worklog">slack-worklog<span>자세히 ↗</span></a>
+          <li data-reveal><a class="wname" href="#slack-worklog">slack-worklog<span>자세히</span></a>
             <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>팀원마다 각자 일을 잡고 시작했습니다.</p></li><li class="fy"><span class="wl">WHY</span><p><b>같은 기능을 두 사람이 따로 만든 일</b>이 두&nbsp;번 생겼습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>일을 잡기 전에 남의 [작업 시작]부터 읽고, 내 계획을 슬랙 초안으로 씁니다.</p></li></ol></li>
-          <li><a class="wname" href="#notion-team-hub">notion-team-hub<span>자세히 ↗</span></a>
+          <li data-reveal><a class="wname" href="#notion-team-hub">notion-team-hub<span>자세히</span></a>
             <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>무료 플랜은 멤버가 2명 이상이면 블록 수가 제한돼서, 유료 플랜 없이 블록을 넉넉히 쓰려고 <b>팀원을 게스트로 초대했습니다.</b></p></li><li class="fy"><span class="wl">WHY</span><p>노션 AI 연결(MCP)은 멤버만 됩니다. 게스트&nbsp;팀원들은 <b>AI로 노션을 읽지 못했습니다.</b></p></li><li class="fh"><span class="wl">HOW</span><p>소유자가 내부 통합 토큰을 만들어 나눠 줍니다. 사람이 아니라 봇 권한이라 게스트도 연결되고, 확인&nbsp;스크립트와 설정 공지문까지 만듭니다.</p></li></ol></li>
-          <li><a class="wname" href="#presentation-review">presentation-review<span>자세히 ↗</span></a>
+          <li data-reveal><a class="wname" href="#presentation-review">presentation-review<span>자세히</span></a>
             <ol class="flowv"><li class="fb"><span class="wl">처음</span><p>69장 발표 자료를 장마다 직접 짚으며 고쳤습니다.</p></li><li class="fy"><span class="wl">WHY</span><p>“109/255가 뭔지 모를 것 같아” 같은 <b>지적을 수십&nbsp;번</b> 반복했습니다.</p></li><li class="fh"><span class="wl">HOW</span><p>처음 듣는 청중 기준으로 쪽마다 점검해 번호 목록을 주고, 고른 번호만 고칩니다.</p></li></ol></li>
         </ul>
       </div>
@@ -373,10 +488,10 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 
   <section id="shared">
     <div class="wrap sec">
-      <h2 class="label">팀원에게 나눈 기록</h2>
+      <h2 class="label" data-reveal><span class="no">// 02</span><span class="tx">팀원에게 나눈 기록</span></h2>
       <div>
-        <p class="say-big"><span class="ln">혼자&nbsp;쓰던&nbsp;규칙을 팀원도&nbsp;쓰게&nbsp;나눴습니다.</span><span class="ln">설치는&nbsp;공지&nbsp;글&nbsp;하나면&nbsp;됩니다.</span></p>
-        <div class="share">
+        <p class="say-big" data-reveal><span class="ln">혼자&nbsp;쓰던&nbsp;규칙을 팀원도&nbsp;쓰게&nbsp;나눴습니다.</span><span class="ln">설치는&nbsp;공지&nbsp;글&nbsp;하나면&nbsp;됩니다.</span></p>
+        <div class="share hud" data-reveal>
           <div class="sh-col">
             <p class="sh-h">내가 쓰던 규칙</p>
             <div class="sh-rule"><b>작업일지 양식</b><span>[작업 시작] · [작업정리]</span></div>
@@ -403,43 +518,47 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 
   <section id="skills">
     <div class="wrap sec">
-      <h2 class="label">스킬 14종</h2>
+      <h2 class="label" data-reveal><span class="no">// 03</span><span class="tx">스킬 14종</span></h2>
       <div>
-        <p class="say-big"><span class="ln">스킬&nbsp;이름을 외울&nbsp;필요는&nbsp;없습니다.</span><span class="ln">평소&nbsp;말투로&nbsp;부탁하면 맞는&nbsp;스킬이&nbsp;켜집니다.</span></p>
-        <div class="feat">
-          <button class="fcard" type="button" data-id="assumption-check"><div class="fig" aria-hidden="true">
+        <p class="say-big" data-reveal><span class="ln">스킬&nbsp;이름을 외울&nbsp;필요는&nbsp;없습니다.</span><span class="ln">평소&nbsp;말투로&nbsp;부탁하면 맞는&nbsp;스킬이&nbsp;켜집니다.</span></p>
+        <div class="cv" id="cv" data-reveal>
+          <div class="cv-stage" id="cvstage" tabindex="0" aria-label="스킬 카드. 드래그하거나 화살표 키로 넘겨 보세요">
+            <button class="cv-card gold" type="button" data-cid="assumption-check" style="--c:#38BDF8"><span class="cv-top"><span class="cv-badge">★ 대표 스킬</span><span class="cv-no">01</span></span><div class="fig" aria-hidden="true">
 <div class="row"><span class="k">AI 예상</span><span class="box x">캐시로 배포 42초 절약</span></div>
 <div class="row"><span class="k">직접 측정</span><span class="box">구간 고정</span><span class="ar">→</span><span class="box y">20초 손해</span></div>
 <div class="row"><span class="k">남긴 것</span><span class="chips"><span class="chip">무엇이</span><span class="chip">왜</span><span class="chip">얼마나</span><span class="chip">내가 왜 그렇게 예상했나</span></span></div>
-</div><span class="b"><span class="name">assumption-check</span><span class="line">“작동한다”고 적기 전에 실제로 통과시키고, 틀린 이유까지 남깁니다.</span><span class="ask">“이거 진짜 되는 거 맞아? 확인해 봐”</span></span></button>
-          <button class="fcard" type="button" data-id="doc-drift-check"><div class="fig" aria-hidden="true">
+</div><span class="cv-b"><span class="cv-g">확인·검증</span><span class="cv-name">assumption-check</span><span class="cv-line">“작동한다”고 적기 전에 실제로 통과시키고, 틀린 이유까지 남깁니다.</span><span class="cv-ask">“이거 진짜 되는 거 맞아? 확인해 봐”</span></span></button>
+            <button class="cv-card" type="button" data-cid="api-verify" style="--c:#38BDF8"><span class="cv-top"><span class="cv-g dot">확인·검증</span><span class="cv-no">02</span></span><span class="cv-glyph" aria-hidden="true">AV</span><span class="cv-b"><span class="cv-name">api-verify</span><span class="cv-line">서버를 띄워 가입부터 권한 확인까지 실제&nbsp;API로 한&nbsp;바퀴</span><span class="cv-ask">“서버 띄워서 확인해 봐”</span></span></button>
+            <button class="cv-card gold" type="button" data-cid="doc-drift-check" style="--c:#38BDF8"><span class="cv-top"><span class="cv-badge">★ 대표 스킬</span><span class="cv-no">03</span></span><div class="fig" aria-hidden="true">
 <table><tr><th>노션 배포 문서</th><th>지금 코드</th><th></th></tr>
 <tr><td>리전: 서울</td><td class="m">시드니 (PR #19)</td><td class="bad">❌ 낡음</td></tr>
 <tr><td>인증: GitHub OIDC</td><td class="m">배포 전용 IAM 키 (PR #19)</td><td class="bad">❌ 낡음</td></tr>
 <tr><td>실패 시 자동 롤백</td><td class="m">이전 이미지로 롤백</td><td class="good">✅ 맞음</td></tr></table>
-</div><span class="b"><span class="name">doc-drift-check</span><span class="line">노션 명세와 README를 지금 코드와 한 줄씩 대조해 낡은 곳을 근거와 함께 찾습니다.</span><span class="ask">“이 문서 코드랑 맞는지 봐 줘”</span></span></button>
-          <button class="fcard" type="button" data-id="notion-team-hub"><div class="fig" aria-hidden="true"><div class="hub">
+</div><span class="cv-b"><span class="cv-g">확인·검증</span><span class="cv-name">doc-drift-check</span><span class="cv-line">노션 명세와 README를 지금 코드와 한 줄씩 대조해 낡은 곳을 근거와 함께 찾습니다.</span><span class="cv-ask">“이 문서 코드랑 맞는지 봐 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="oof-error-analysis" style="--c:#38BDF8"><span class="cv-top"><span class="cv-g dot">확인·검증</span><span class="cv-no">04</span></span><span class="cv-glyph" aria-hidden="true">OA</span><span class="cv-b"><span class="cv-name">oof-error-analysis</span><span class="cv-line">분류 모델이 어디서 틀렸는지 구간별로 세고 틀린 행을 직접 봄</span><span class="cv-ask">“어디서 틀렸는지 봐 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="slack-worklog" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">05</span></span><span class="cv-glyph" aria-hidden="true">SW</span><span class="cv-b"><span class="cv-name">slack-worklog</span><span class="cv-line">[작업 시작]·[작업 정리] 슬랙 초안, 남의 [작업 시작]부터 읽음</span><span class="cv-ask">“작업 시작 메시지 써 줘”</span></span></button>
+            <button class="cv-card gold" type="button" data-cid="notion-team-hub" style="--c:#A78BFA"><span class="cv-top"><span class="cv-badge">★ 대표 스킬</span><span class="cv-no">06</span></span><div class="fig" aria-hidden="true"><div class="hub">
 <div class="people"><span class="who">팀원 A <em>게스트 · Claude</em></span><span class="who">팀원 B <em>게스트 · Claude</em></span><span class="who">팀원 C <em>게스트 · Claude</em></span></div>
 <div class="tok">내부 통합<br>토큰 →</div>
 <div class="space"><b>노션 팀 공간</b><span class="chips"><span class="chip">홈</span><span class="chip">문서 6장</span><span class="chip">칸반</span><span class="chip">실험 기록</span><span class="chip">일일진행일지</span></span></div>
-</div></div><span class="b"><span class="name">notion-team-hub</span><span class="line">노션 팀 공간을 정해진 틀로 깔고, 블록 제한 때문에 게스트로 초대한 팀원도 토큰으로 AI에 연결합니다.</span><span class="ask">“팀원들도 Claude로 노션 읽게 해 줘”</span></span></button>
-          <button class="fcard" type="button" data-id="contribution-audit"><div class="fig" aria-hidden="true">
+</div></div><span class="cv-b"><span class="cv-g">팀 협업</span><span class="cv-name">notion-team-hub</span><span class="cv-line">노션 팀 공간을 정해진 틀로 깔고, 블록 제한 때문에 게스트로 초대한 팀원도 토큰으로 AI에 연결합니다.</span><span class="cv-ask">“팀원들도 Claude로 노션 읽게 해 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="notion-publish" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">07</span></span><span class="cv-glyph" aria-hidden="true">NP</span><span class="cv-b"><span class="cv-name">notion-publish</span><span class="cv-line">md 원고를 노션 정본에 반영, 현재본을 먼저 읽고 합침</span><span class="cv-ask">“이 부분 노션에 반영해”</span></span></button>
+            <button class="cv-card" type="button" data-cid="github-team-setup" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">08</span></span><span class="cv-glyph" aria-hidden="true">GS</span><span class="cv-b"><span class="cv-name">github-team-setup</span><span class="cv-line">조직, 저장소, PR 템플릿, 자동 라벨을 첫날 깖</span><span class="cv-ask">“깃허브 세팅해 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="team-slack-setup" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">09</span></span><span class="cv-glyph" aria-hidden="true">TS</span><span class="cv-b"><span class="cv-name">team-slack-setup</span><span class="cv-line">팀 슬랙의 채널, 고정 글, 초대 안내를 첫날 깐다</span><span class="cv-ask">“슬랙 세팅해 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="pr-merge-check" style="--c:#A78BFA"><span class="cv-top"><span class="cv-g dot">팀 협업</span><span class="cv-no">10</span></span><span class="cv-glyph" aria-hidden="true">PC</span><span class="cv-b"><span class="cv-name">pr-merge-check</span><span class="cv-line">PR을 합쳐도 되는지 코드와 테스트로 확인하고, 허락받은 것만 병합</span><span class="cv-ask">“이 PR 머지해도 돼?”</span></span></button>
+            <button class="cv-card gold" type="button" data-cid="contribution-audit" style="--c:#34D399"><span class="cv-top"><span class="cv-badge">★ 대표 스킬</span><span class="cv-no">11</span></span><div class="fig" aria-hidden="true">
 <p class="src">git log · git blame · PR 목록 →</p>
 <div class="three"><div class="col me"><b>내가 한 것</b>최종 코드의 내 줄, 내 PR을 근거와 함께</div><div class="col"><b>서류에 쓸 범위</b>팀 결과를 내 것처럼 쓰지 않게</div><div class="col q"><b>[확인 필요]</b>기록으로 가릴 수 없는 것</div></div>
-</div><span class="b"><span class="name">contribution-audit</span><span class="line">팀 프로젝트에서 내가 한 것만 git blame과 PR로 가려 문서로 남깁니다.</span><span class="ask">“이 프로젝트 내 기여 정리해 줘”</span></span></button>
-        </div>
-        <h3 class="resth">나머지 10종</h3>
-        <div class="rest">
-          <button class="rcard" type="button" data-id="api-verify" style="--c:#38BDF8"><span class="rg">확인·검증</span><span class="name">api-verify</span><span class="line">서버를 띄워 가입부터 권한 확인까지 실제&nbsp;API로 한&nbsp;바퀴</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="oof-error-analysis" style="--c:#38BDF8"><span class="rg">확인·검증</span><span class="name">oof-error-analysis</span><span class="line">분류 모델이 어디서 틀렸는지 구간별로 세고 틀린 행을 직접 봄</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="slack-worklog" style="--c:#A78BFA"><span class="rg">팀 협업</span><span class="name">slack-worklog</span><span class="line">[작업 시작]·[작업 정리] 슬랙 초안, 남의 [작업 시작]부터 읽음</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="notion-publish" style="--c:#A78BFA"><span class="rg">팀 협업</span><span class="name">notion-publish</span><span class="line">md 원고를 노션 정본에 반영, 현재본을 먼저 읽고 합침</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="pr-merge-check" style="--c:#A78BFA"><span class="rg">팀 협업</span><span class="name">pr-merge-check</span><span class="line">PR을 합쳐도 되는지 코드와 테스트로 확인하고, 허락받은 것만 병합</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="github-team-setup" style="--c:#A78BFA"><span class="rg">팀 협업</span><span class="name">github-team-setup</span><span class="line">조직, 저장소, PR 템플릿, 자동 라벨을 첫날 깖</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="team-slack-setup" style="--c:#A78BFA"><span class="rg">팀 협업</span><span class="name">team-slack-setup</span><span class="line">팀 슬랙의 채널, 고정 글, 초대 안내를 첫날 깐다</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="repo-showcase" style="--c:#34D399"><span class="rg">기록·전달</span><span class="name">repo-showcase</span><span class="line">끝난 저장소를 직접 띄워 확인하고 README를 새 화면으로</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="presentation-review" style="--c:#34D399"><span class="rg">기록·전달</span><span class="name">presentation-review</span><span class="line">발표 자료를 처음 듣는 청중 눈으로 쪽마다 점검</span><span class="go">자세히 ↗</span></button>
-          <button class="rcard" type="button" data-id="workspace-cleanup" style="--c:#FBBF24"><span class="rg">정리</span><span class="name">workspace-cleanup</span><span class="line">임시 파일은 휴지통으로, 뒤섞인 문서는 정본·지난 기록으로</span><span class="go">자세히 ↗</span></button>
+</div><span class="cv-b"><span class="cv-g">기록·전달</span><span class="cv-name">contribution-audit</span><span class="cv-line">팀 프로젝트에서 내가 한 것만 git blame과 PR로 가려 문서로 남깁니다.</span><span class="cv-ask">“이 프로젝트 내 기여 정리해 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="repo-showcase" style="--c:#34D399"><span class="cv-top"><span class="cv-g dot">기록·전달</span><span class="cv-no">12</span></span><span class="cv-glyph" aria-hidden="true">RS</span><span class="cv-b"><span class="cv-name">repo-showcase</span><span class="cv-line">끝난 저장소를 직접 띄워 확인하고 README를 새 화면으로</span><span class="cv-ask">“이 저장소 포트폴리오로 쓸 만한지 봐 줘”</span></span></button>
+            <button class="cv-card" type="button" data-cid="presentation-review" style="--c:#34D399"><span class="cv-top"><span class="cv-g dot">기록·전달</span><span class="cv-no">13</span></span><span class="cv-glyph" aria-hidden="true">PR</span><span class="cv-b"><span class="cv-name">presentation-review</span><span class="cv-line">발표 자료를 처음 듣는 청중 눈으로 쪽마다 점검</span><span class="cv-ask">“청중이 이해할까?”</span></span></button>
+            <button class="cv-card" type="button" data-cid="workspace-cleanup" style="--c:#FBBF24"><span class="cv-top"><span class="cv-g dot">정리</span><span class="cv-no">14</span></span><span class="cv-glyph" aria-hidden="true">WC</span><span class="cv-b"><span class="cv-name">workspace-cleanup</span><span class="cv-line">임시 파일은 휴지통으로, 뒤섞인 문서는 정본·지난 기록으로</span><span class="cv-ask">“폴더 정리해 줘”</span></span></button>
+          </div>
+          <div class="cv-ctl">
+            <button type="button" class="cv-btn" id="cvprev" aria-label="이전 스킬">←</button>
+            <span class="cv-pos"><b id="cvnow">01</b> / 14 <span class="cv-hint">드래그해서 넘기고, 가운데 카드를 누르면 자세히</span></span>
+            <button type="button" class="cv-btn" id="cvnext" aria-label="다음 스킬">→</button>
+          </div>
         </div>
       </div>
     </div>
@@ -447,9 +566,9 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 
   <section id="install">
     <div class="wrap sec">
-      <h2 class="label">설치하고 쓰는 법</h2>
+      <h2 class="label" data-reveal><span class="no">// 04</span><span class="tx">설치하고 쓰는 법</span></h2>
       <div>
-        <p class="say-big"><span class="ln">Claude&nbsp;Code는&nbsp;두&nbsp;줄,</span><span class="ln">GitHub&nbsp;Copilot은 한&nbsp;줄이면&nbsp;끝납니다.</span></p>
+        <p class="say-big" data-reveal><span class="ln">Claude&nbsp;Code는&nbsp;두&nbsp;줄,</span><span class="ln">GitHub&nbsp;Copilot은 한&nbsp;줄이면&nbsp;끝납니다.</span></p>
         <ol class="how">
           <li><span class="n">1</span><div><h3>쓰는 도구에 설치합니다</h3><p><b>Claude&nbsp;Code</b>는 입력창에 아래 두 줄을 차례로 입력합니다.</p>
             <div class="term"><div class="lines"><span class="p">&gt;</span> /plugin marketplace add FAITRUEE/ai-workflow
@@ -466,7 +585,7 @@ gh skill update --all                       <span class="p"># GitHub&nbsp;Copilo
 cp -r ai-workflow/skills/assumption-check ~/.claude/skills/</div></div>
             </details></div></li>
           <li><span class="n">2</span><div><h3>평소 말투로 부탁합니다</h3><p>명령어를 외울 필요가 없습니다. 상황을 말하면 맞는 스킬이 켜집니다.</p>
-            <ul class="asks">
+            <ul class="asks" data-reveal>
               <li><q>이거 진짜 되는 거 맞아? 확인해 봐</q><span class="to">켜지는 스킬 <a href="#assumption-check">assumption-check</a></span></li>
               <li><q>서버 띄워서 회원가입부터 끝까지 테스트해 줘</q><span class="to">켜지는 스킬 <a href="#api-verify">api-verify</a></span></li>
               <li><q>오늘 머지한 거 노션 문서에 반영됐어?</q><span class="to">켜지는 스킬 <a href="#doc-drift-check">doc-drift-check</a></span></li>
@@ -485,7 +604,7 @@ cp -r ai-workflow/skills/assumption-check ~/.claude/skills/</div></div>
 
   <section id="limits">
     <div class="wrap sec">
-      <h2 class="label">아직 못 하는 것</h2>
+      <h2 class="label" data-reveal><span class="no">// 05</span><span class="tx">아직 못 하는 것</span></h2>
       <div>
         <ul class="limits">
           <li>노션·슬랙 스킬은 Claude 커넥터 기준입니다.</li>
@@ -549,6 +668,7 @@ async function play(i) {
   if (tb.offsetLeft < tabsEl.scrollLeft || tb.offsetLeft + tb.offsetWidth > tabsEl.scrollLeft + tabsEl.clientWidth) tabsEl.scrollTo({left: tb.offsetLeft - 8, behavior: reduce ? 'auto' : 'smooth'});
   win.style.setProperty('--c', col); demo.style.setProperty('--c', col);
   wopen.href = '#' + sc.id;
+  if (window.ractive || document.getElementById('ractive')) document.getElementById('ractive').textContent = sc.id;
   screen.innerHTML = '';
   prog.style.transition = 'none'; prog.style.width = '0';
   const u = addRow('u', ''); u.innerHTML = '<span class="pr">❯ </span>';
@@ -567,6 +687,99 @@ let visible = true, pending = null;
 new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && pending !== null) { const n = pending; pending = null; play(n); } }).observe(demo);
 tabsEl.addEventListener('click', e => { const b = e.target.closest('.wtab'); if (b) play(+b.dataset.i); });
 play(0);
+
+
+// ===== HUD 움직임 =====
+const hero = document.querySelector('.hero');
+const ractive = document.getElementById('ractive');
+const GLYPH = '01<>/#*+=-_ABCDEFㄱㄴㄷㄹㅁㅂㅅㅇ';
+function scramble(el, dur) {
+  const nodes = [];
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let n; while (n = w.nextNode()) if (n.data.trim()) nodes.push([n, n.data]);
+  const t0 = performance.now();
+  (function tick(now) {
+    const k = Math.min(1, (now - t0) / dur);
+    nodes.forEach(([node, txt]) => {
+      const cut = Math.floor(txt.length * k);
+      node.data = txt.slice(0, cut) + [...txt.slice(cut)].map(c => c === ' ' || c === '\u00a0' ? c : GLYPH[Math.random() * GLYPH.length | 0]).join('');
+    });
+    if (k < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+function start() {
+  hero.classList.add('ready');
+  if (!reduce) scramble(document.querySelector('h1'), 900);
+}
+if (reduce || sessionStorage.getItem('booted')) { start(); }
+else {
+  sessionStorage.setItem('booted', '1');
+  const b = document.createElement('div'); b.id = 'boot';
+  b.innerHTML = '<div class="bx"><div>&gt; ai-workflow v1.5.0</div><div id="bl">&gt; 스킬 불러오는 중 <b id="bn">0</b>/14</div><div class="bar"><i id="bb"></i></div></div>';
+  document.body.append(b);
+  requestAnimationFrame(() => document.getElementById('bb').style.width = '100%');
+  let k = 0; const iv = setInterval(() => { document.getElementById('bn').textContent = ++k; if (k >= 14) { clearInterval(iv); document.getElementById('bl').innerHTML = '&gt; <b>14개 스킬 준비 완료</b>'; setTimeout(() => { b.classList.add('off'); start(); setTimeout(() => b.remove(), 600); }, 260); } }, 62);
+  b.addEventListener('click', () => { clearInterval(iv); b.classList.add('off'); start(); setTimeout(() => b.remove(), 600); });
+}
+const rio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); rio.unobserve(e.target);
+  if (!reduce && e.target.matches('.label')) scramble(e.target.querySelector('.tx'), 600);
+}), {threshold: .18, rootMargin: '0px 0px -6% 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el => reduce ? el.classList.add('in') : rio.observe(el));
+const sprog = document.getElementById('sprog');
+addEventListener('scroll', () => { const h = document.documentElement; sprog.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; }, {passive: true});
+
+
+// ===== 스킬 3D 넘기기 =====
+(() => {
+  const stage = document.getElementById('cvstage'); if (!stage) return;
+  const cards = [...stage.querySelectorAll('.cv-card')], N = cards.length;
+  const now = document.getElementById('cvnow');
+  let pos = cards.findIndex(c => c.classList.contains('gold')), target = pos, anim = null, onIdx = -1;
+  const wrap = d => ((d % N) + N + N / 2) % N - N / 2;
+  function render() {
+    const small = innerWidth < 640, gap = small ? 210 : 285;
+    cards.forEach((c, i) => {
+      const d = wrap(i - pos), a = Math.abs(d);
+      c.style.transform = `translateX(${d * gap}px) translateZ(${-a * 160}px) rotateY(${Math.max(-60, Math.min(60, -d * 34))}deg)`;
+      c.style.zIndex = 100 - Math.round(a * 10);
+      c.style.opacity = a > 3.2 ? 0 : 1 - a * 0.22;
+      c.style.filter = `brightness(${1 - Math.min(a, 3) * 0.28})`;
+      c.style.pointerEvents = a > 2.5 ? 'none' : '';
+    });
+    const ci = ((Math.round(pos) % N) + N) % N;
+    if (ci !== onIdx) {
+      onIdx = ci; cards.forEach((c, i) => c.classList.toggle('on', i === ci));
+      cards[ci].classList.add('in');
+      now.textContent = String(ci + 1).padStart(2, '0');
+    }
+  }
+  function goTo(t) {
+    target = t; cancelAnimationFrame(anim);
+    if (reduce) { pos = target; return render(); }
+    const step = () => { pos += (target - pos) * 0.14; if (Math.abs(target - pos) < 0.002) pos = target; render(); if (pos !== target) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  }
+  let down = null, moved = 0;
+  stage.addEventListener('pointerdown', e => { down = {x: e.clientX, p: pos}; moved = 0; cancelAnimationFrame(anim); stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); });
+  stage.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - down.x; moved = Math.max(moved, Math.abs(dx)); pos = down.p - dx / (innerWidth < 640 ? 210 : 285); render(); });
+  const up = e => {
+    if (!down) return; stage.classList.remove('drag'); down = null;
+    if (moved < 6) {
+      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cv-card');
+      if (el) { const i = cards.indexOf(el), d = Math.round(wrap(i - pos)); if (d === 0) openSkill(el.dataset.cid); else return goTo(Math.round(pos) + d); }
+    }
+    goTo(Math.round(pos));
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') goTo(Math.round(target) + 1); if (e.key === 'ArrowLeft') goTo(Math.round(target) - 1); if (e.key === 'Enter') openSkill(cards[onIdx].dataset.cid); });
+  cards.forEach(c => c.addEventListener('click', e => e.preventDefault()));
+  document.getElementById('cvprev').onclick = () => goTo(Math.round(target) - 1);
+  document.getElementById('cvnext').onclick = () => goTo(Math.round(target) + 1);
+  addEventListener('resize', render);
+  render();
+})();
 
 document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사됨'; } catch (e) { b.textContent = '직접 복사하세요'; }
