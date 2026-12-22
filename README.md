@@ -592,7 +592,7 @@ ai-workflow/
 │   ├── team-slack-setup/     # 팀 슬랙 채널 · 고정 글 · 초대 안내
 │   ├── notion-team-hub/      # + references/ · scripts/verify_notion_integration.py
 │   ├── notion-publish/       # md 원고 → 노션 정본
-│   ├── github-team-setup/    # + templates/ (labeler · PR · 이슈 템플릿)
+│   ├── github-team-setup/    # + templates/ (labeler · PR · 이슈 템플릿 · CONTRIBUTING)
 │   ├── pr-merge-check/       # PR 병합 확인 → 병합 → 기록 맞추기
 │   ├── team-collab/          # + references/ · templates/TEAM.md · scripts/setup.mjs
 │   ├── contribution-audit/   # 내 기여만 가려 문서로

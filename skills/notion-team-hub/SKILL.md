@@ -186,6 +186,10 @@ AI(Claude · Copilot)로 이 노션을 읽게 하려면 소유자가 **내부 �
 - **편집 이력이 전부 통합 이름으로 찍힌다.** 누가 썼는지 노션에 안 남으니, 일지·실험 기록의
   담당 칸을 본인 이름으로 채우라고 공지에 넣는다. 프로젝트가 끝나면 통합 삭제가 곧 전원 차단이다.
 
+팀원이 Claude Code나 Codex를 쓰면 `team-collab`으로 연결하게 한다(`npx -y github:FAITRUEE/ai-workflow team-collab`).
+팀장이 먼저 "프로젝트 세팅해줘"로 `TEAM.md`를 만들어 팀원에게 보낸다. 토큰을 명령어에 직접 넣지 않고 파일로 등록해 준다.
+Copilot을 쓰는 팀원에게만 위 공지문의 명령어를 준다.
+
 ## 6. 점검 — "다 맞는지 봐줘"
 
 홈과 문서 전부를 `notion-fetch`로 읽고 카드는 `notion-query-data-sources`(rows 모드)로 읽은 뒤 아래를 본다.

@@ -1,5 +1,5 @@
 # PR 브랜치 이름으로 라벨을 자동으로 붙입니다.
-# feat/ 기능 · 실험 코드, fix/ 버그, docs/ 문서, refactor/ 구조 정리, data/ 데이터 처리
+# feat/ 기능 · 전처리 · 실험 코드, fix/ 버그, docs/ 문서, refactor/ 구조 정리, test/ 테스트, chore/ 설정 · 패키지
 
 enhancement:
   - head-branch: ['^feat/']
@@ -13,5 +13,8 @@ documentation:
 refactor:
   - head-branch: ['^refactor/']
 
-data:
-  - head-branch: ['^data/']
+test:
+  - head-branch: ['^test/']
+
+chore:
+  - head-branch: ['^chore/']
