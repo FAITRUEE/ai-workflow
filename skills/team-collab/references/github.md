@@ -1,6 +1,6 @@
 # GitHub
 
-먼저 `git remote -v`의 저장소가 설정 파일에 있는지 본다. 없으면 이 규칙을 적용하지 않는다.
+먼저 `git remote -v`의 저장소가 설정 파일에 있는지 본다(대소문자는 달라도 같은 저장소다). 없으면 이 규칙을 적용하지 않는다.
 
 저장소마다 무엇을 올리는지, 규칙 원문이 어디인지는 설정 파일의 「GitHub」에 있다. 저장소의 `CONTRIBUTING.md`와 `AGENTS.md`도 읽는다. 아래에서 `조직/저장소`는 설정 파일의 값으로 바꿔 쓴다.
 
@@ -17,10 +17,10 @@ gh pr list -R 조직/저장소 --state all --limit 50 --json number,title,author
 ```
 git fetch origin
 git log origin/main --since="3 days ago" --format="%ad %an %s" --date=short
-git branch -r --sort=-committerdate --format="%(committerdate:short) %(authorname) %(refname:short)"
+git branch -r --sort=-committerdate --format="%(committerdate:short) %(authorname) %(refname:short) %(contents:subject)"
 ```
 
-첫 목록은 `main`에 들어간 작업이고(squash 병합이면 제목 끝에 PR 번호가 있다), 둘째 목록에서 `main`이 아닌 브랜치는 진행 중인 작업이다. 리뷰와 댓글은 이 방법으로 안 보이니 "확인 못 함"이라고 알리고, `https://github.com/조직/저장소/pulls`를 본인에게 준다.
+첫 목록은 `main`에 들어간 작업이고(squash 병합이면 제목 끝에 PR 번호가 있다), 둘째 목록은 GitHub에 남은 브랜치다. 마지막 커밋 제목이 첫 목록에도 있으면 이미 병합하고 안 지운 브랜치이고, 없으면 진행 중일 수 있는 작업이다. 확실하지 않으면 "진행 중으로 보임"이라고 적는다. 리뷰와 댓글은 이 방법으로 안 보이니 "확인 못 함"이라고 알리고, `https://github.com/조직/저장소/pulls`를 본인에게 준다.
 
 ## PR 나누기
 

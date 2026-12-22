@@ -320,7 +320,7 @@ AI와 일하면 코드는 하루에도 여러 번 바뀌는데, 노션 명세 ·
 <br>
 
 - 조직 하나 + `AI` · `BE` · `FE` 저장소
-- 조직 공통 PR · 이슈 템플릿
+- 조직 공통 PR · 이슈 템플릿, `CONTRIBUTING.md` 양식
 - **브랜치 이름(`feat/` · `fix/` · `docs/`…)으로 PR 라벨이 자동으로 붙는** 워크플로
 - [필수] · [권장] · [의견]으로 나눈 리뷰, squash 병합 (병합 확인 절차는 `pr-merge-check`)
 
@@ -592,7 +592,7 @@ ai-workflow/
 │   ├── team-slack-setup/     # 팀 슬랙 채널 · 고정 글 · 초대 안내
 │   ├── notion-team-hub/      # + references/ · scripts/verify_notion_integration.py
 │   ├── notion-publish/       # md 원고 → 노션 정본
-│   ├── github-team-setup/    # + templates/ (labeler · PR · 이슈 템플릿)
+│   ├── github-team-setup/    # + templates/ (labeler · PR · 이슈 템플릿 · CONTRIBUTING)
 │   ├── pr-merge-check/       # PR 병합 확인 → 병합 → 기록 맞추기
 │   ├── team-collab/          # + references/ · templates/TEAM.md · scripts/setup.mjs
 │   ├── contribution-audit/   # 내 기여만 가려 문서로

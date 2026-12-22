@@ -21,10 +21,12 @@ function stop(message) {
 }
 
 // 팀 설정 파일 맨 위의 project · id · notion_doc을 읽는다.
-let id, baseDoc, MCP;
+let id, baseDoc, MCP, blanks;
 function readTeam(file) {
   if (!file || !existsSync(file)) stop(`팀 설정 파일을 찾지 못했습니다: ${file ?? "(경로 없음)"}`);
-  const head = readFileSync(file, "utf8").replace(/^\uFEFF/, "").match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+  const text = readFileSync(file, "utf8").replace(/^\uFEFF/, "");
+  blanks = text.split(/\r?\n/).flatMap((l, i) => (l.includes("○○○") ? [i + 1] : []));
+  const head = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
   const value = (key) => head.match(new RegExp(`^${key}:[ \\t]*(.*?)[ \\t]*\\r?$`, "m"))?.[1].replace(/^(["'])(.*)\1$/, "$2");
   id = value("id") ?? "";
   // 등록 이름과 토큰 파일 이름에 쓰이므로 형식을 제한한다.
@@ -80,6 +82,7 @@ function savedToken(tool) {
 
 async function check() {
   const line = (good, name, note = "") => console.log(`${good ? "[됨]  " : "[할 일]"} ${name}${note ? ` - ${note}` : ""}`);
+  line(!blanks.length, "팀 설정 파일", blanks.length ? `아직 ○○○가 남은 줄: ${blanks.join(", ")}` : `${id}`);
   line(true, "Node.js", process.version);
   const git = has("git");
   line(git, "git", git ? "" : "https://git-scm.com 에서 설치");
