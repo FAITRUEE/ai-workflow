@@ -77,7 +77,8 @@ gh skill install FAITRUEE/ai-workflow assumption-check   # 하나만 바로 설�
 npx -y github:FAITRUEE/ai-workflow yugioh-team
 ```
 
-새 세션을 열고 *"유희왕 세팅해줘"* 라고 말하면 연결부터 확인까지 이어서 안내합니다. → [`teams/yugioh-team`](teams/yugioh-team/SKILL.md)
+새 세션을 열고 *"유희왕 세팅해줘"* 라고 말하면 연결부터 확인까지 이어서 안내합니다.<br>
+상황별로 뭐라고 말하면 되는지는 **[사용법](teams/yugioh-team/README.md)** 에 있습니다.
 
 설치가 끝나면 **평소 말투로 부탁하기만 하면** 맞는 스킬이 알아서 켜집니다.<br>
 (예: *"이거 진짜 되는 거 맞아? 확인해 봐"*)
