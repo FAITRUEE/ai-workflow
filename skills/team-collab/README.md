@@ -7,6 +7,14 @@
 
 **슬랙에서 지키는 두 가지:** 팀원 글을 확인했으면 ✅를 답니다. 참고할 링크나 파일이 있으면 글에 같이 올립니다.
 
+> **팀장이고 슬랙 · 노션 · GitHub가 아직 없다면** 먼저 [`team-slack-setup`](../team-slack-setup/SKILL.md) · [`notion-team-hub`](../notion-team-hub/SKILL.md) · [`github-team-setup`](../github-team-setup/SKILL.md)으로 만듭니다. 필요한 것만 터미널에 붙여 넣습니다.
+>
+> ```
+> npx -y github:FAITRUEE/ai-workflow team-slack-setup
+> npx -y github:FAITRUEE/ai-workflow notion-team-hub
+> npx -y github:FAITRUEE/ai-workflow github-team-setup
+> ```
+
 ## 1. 설치 (처음 한 번)
 
 [Node.js](https://nodejs.org) 18 이상과 [git](https://git-scm.com)을 설치하고, 터미널(윈도우는 PowerShell)에 붙여 넣습니다. 스킬이 바뀌면 같은 명령을 다시 실행합니다.
@@ -25,8 +33,8 @@ npx -y github:FAITRUEE/ai-workflow team-collab
 
 | 상황 | 이렇게 말하기 |
 |---|---|
-| 팀장이 준 설정 파일(`TEAM.md`)이 있다 | *"이 파일로 프로젝트 세팅해줘"* 하고 파일을 붙입니다. 저장소 안에 있으면 그 폴더에서 *"프로젝트 세팅해줘"* 만 해도 됩니다 |
-| 설정 파일이 없다 | *"프로젝트 세팅해줘. 이름은 ○○○, GitHub는 (주소), 슬랙 워크스페이스는 ○○○, 노션 홈 제목은 ○○○이고 나는 게스트야"* |
+| 팀장이 준 `TEAM.md`(우리 팀 채널 · 문서 · 저장소를 적은 파일)가 있다 | *"이 파일로 프로젝트 세팅해줘"* 하고 파일을 붙입니다. 저장소 안에 있으면 그 폴더에서 *"프로젝트 세팅해줘"* 만 해도 됩니다 |
+| `TEAM.md`가 없다 | *"프로젝트 세팅해줘. 이름은 ○○○, GitHub는 (주소), 슬랙 워크스페이스는 ○○○, 노션 홈 제목은 ○○○이고 나는 게스트야"* |
 
 AI가 연결 안 된 것만 안내하고, 팀이 쓰는 저장소 · 채널 · 문서를 읽어 설정 파일을 채운 뒤 맞는지 물어봅니다.<br>
 확인한 설정 파일을 팀원에게 보내면, 다음 사람은 질문 없이 바로 연결합니다.
