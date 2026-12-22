@@ -374,7 +374,7 @@ AI가 코드를 빨리 쓰는 만큼, **"합쳐도 되는가"는 매번 같은 �
 - **이렇게 말해 보세요** — *"프로젝트 세팅해줘"* · *"작업 시작하자"* · *"오늘 한 거 정리해서 올려줘"* → [상황별 사용법](skills/team-collab/README.md)
 - **시작된 곳** — 2026년 12월 5인 팀 프로젝트. 팀원마다 Claude와 Codex를 따로 써서, 같은 규칙으로 일하게 하려고
 
-<a href="skills/team-collab/README.md"><img src="docs/images/team-day.png" alt="team-collab으로 일하는 하루. 읽기, 알리기, 만들기, 기록하기, 정리하기 순서와 처음 연결하는 방법, 슬랙 · 노션 · GitHub 예시" width="100%"></a>
+<a href="skills/team-collab/README.md"><img src="docs/images/team-day.png" alt="team-collab으로 일하는 하루. 읽기, 알리기, 만들기, 기록하기, 정리하기 순서와 팀장이 먼저 할 일, 팀원이 연결하는 방법, 슬랙 · 노션 · GitHub 예시" width="100%"></a>
 
 </details>
 
@@ -599,7 +599,6 @@ ai-workflow/
 │   ├── repo-showcase/        # 저장소를 보여 줄 수 있는 상태로
 │   ├── presentation-review/  # 청중 눈으로 발표 자료 점검
 │   └── workspace-cleanup/    # + scripts/scan.py
-├── teams/                    # team-collab이 읽는 팀 설정 예시 (유희왕)
 ├── bin.mjs · package.json    # npx 한 줄 설치
 ├── templates/                # CLAUDE.md · COLLAB.md 양식
 └── docs/                     # 소개 페이지(index.html) · README 그림 · 실제 화면

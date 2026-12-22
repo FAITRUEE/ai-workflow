@@ -6,6 +6,6 @@
   "license": "MIT",
   "type": "module",
   "bin": { "ai-workflow": "bin.mjs" },
-  "files": ["bin.mjs", "skills", "teams"],
+  "files": ["bin.mjs", "skills"],
   "engines": { "node": ">=18" }
 }
