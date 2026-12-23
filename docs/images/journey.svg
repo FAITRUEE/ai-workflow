@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="218" viewBox="0 0 1200 218" role="img" aria-label="겪은 문제를 팀 규칙으로, 팀 규칙을 누구나 쓰는 스킬로"><style>text{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}</style>
+<g transform="translate(0 0)"><rect x="1" y="1" width="374" height="216" rx="18" fill="#182233" stroke="#F87171" stroke-opacity=".55" stroke-width="1.5"/>
+<circle cx="42" cy="44" r="16" fill="#F87171"/><text x="42" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#0B1020">1</text>
+<text x="68" y="51" font-size="19" font-weight="700" fill="#F87171">겪었다</text>
+<text x="26" y="112" font-size="24" font-weight="800" fill="#F1F4F8" letter-spacing="-.5">같은 기능을 두 사람이 만들었다</text>
+<text x="26" y="154" font-size="18" fill="#AEB8C7">해커톤에서 두 번 생긴 뒤</text><text x="26" y="182" font-size="18" fill="#AEB8C7">작업 전에 알리는 규칙을 정함</text></g><path d="M384 109h18m-7-7l7 7-7 7" fill="none" stroke="#7E8BA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(412 0)"><rect x="1" y="1" width="374" height="216" rx="18" fill="#182233" stroke="#A78BFA" stroke-opacity=".55" stroke-width="1.5"/>
+<circle cx="42" cy="44" r="16" fill="#A78BFA"/><text x="42" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#0B1020">2</text>
+<text x="68" y="51" font-size="19" font-weight="700" fill="#A78BFA">우리 팀에 나눴다</text>
+<text x="26" y="112" font-size="24" font-weight="800" fill="#F1F4F8" letter-spacing="-.5">팀원 4명에게 스킬로 공유</text>
+<text x="26" y="154" font-size="18" fill="#AEB8C7">5인 팀 프로젝트 첫날,</text><text x="26" y="182" font-size="18" fill="#AEB8C7">슬랙 공지로 설치법을 나눔</text></g><path d="M796 109h18m-7-7l7 7-7 7" fill="none" stroke="#7E8BA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(824 0)"><rect x="1" y="1" width="374" height="216" rx="18" fill="#182233" stroke="#34D399" stroke-opacity=".55" stroke-width="1.5"/>
+<circle cx="42" cy="44" r="16" fill="#34D399"/><text x="42" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#0B1020">3</text>
+<text x="68" y="51" font-size="19" font-weight="700" fill="#34D399">누구나 쓰게 바꿨다</text>
+<text x="26" y="112" font-size="24" font-weight="800" fill="#F1F4F8" letter-spacing="-.5">어느 팀이나 한 줄로 설치</text>
+<text x="26" y="154" font-size="18" fill="#AEB8C7">우리 팀 전용 내용을 빼고 공개,</text><text x="26" y="182" font-size="18" fill="#AEB8C7">슬랙에 사용법을 공유</text></g>
+</svg>
