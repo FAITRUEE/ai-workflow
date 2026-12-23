@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-label="기록·정리: 한 일을 보여 줄 수 있게 남긴다">
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}.m{font-family:'JetBrains Mono',Consolas,Menlo,'D2Coding','Malgun Gothic',monospace}</style>
+<defs><linearGradient id="g"><stop offset="0" stop-color="#34D399" stop-opacity=".26"/><stop offset=".7" stop-color="#34D399" stop-opacity=".03"/></linearGradient></defs>
+<rect x="1" y="1" width="1198" height="94" rx="18" fill="#182233"/><rect x="1" y="1" width="1198" height="94" rx="18" fill="url(#g)" stroke="#34D399" stroke-opacity=".45" stroke-width="1.5"/>
+<g transform="translate(56 48)" fill="none" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-14H4l7 7V14H-10zM-4 0H5M-4 7H5"/></g>
+<text x="96" y="58" font-size="30" font-weight="800" fill="#F1F4F8" letter-spacing="-.5">기록·정리</text>
+<text x="1164" y="56" text-anchor="end" font-size="21" fill="#C3CCD8">한 일을 보여 줄 수 있게 남긴다</text>
+</svg>
