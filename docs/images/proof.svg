@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="288" viewBox="0 0 1200 288" role="img" aria-label="처음에 믿었던 것과 직접 확인한 결과 세 가지">
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}.m{font-family:'JetBrains Mono',Consolas,Menlo,'D2Coding','Malgun Gothic',monospace}</style>
+<g transform="translate(0 0)"><rect x="1" y="1" width="382" height="286" rx="18" fill="#182233" stroke="#344259" stroke-width="1.5"/>
+<text x="28" y="44" font-size="16" font-weight="700" fill="#F87171">처음엔 이렇게 믿었다</text>
+<text x="28" y="78" font-size="20" fill="#AEB8C7">캐시를 쓰면</text><text x="28" y="106" font-size="20" fill="#AEB8C7">배포가 42초 빨라진다</text>
+<path d="M28 134H356" stroke="#344259" stroke-width="1.5"/>
+<text x="28" y="168" font-size="16" font-weight="700" fill="#34D399">확인해 보니</text>
+<text x="27" y="204" font-size="27" font-weight="800" fill="#F1F4F8" letter-spacing="-.5">20초 느려졌다</text>
+<text x="28" y="232" font-size="17" fill="#AEB8C7">직접 재 보니 손해였다</text>
+<text class="m" x="28" y="266" font-size="15" font-weight="700" fill="#38BDF8">assumption-check</text></g><g transform="translate(408 0)"><rect x="1" y="1" width="382" height="286" rx="18" fill="#182233" stroke="#344259" stroke-width="1.5"/>
+<text x="28" y="44" font-size="16" font-weight="700" fill="#F87171">처음엔 이렇게 믿었다</text>
+<text x="28" y="78" font-size="20" fill="#AEB8C7">노션 명세는</text><text x="28" y="106" font-size="20" fill="#AEB8C7">지금 코드와 맞는다</text>
+<path d="M28 134H356" stroke="#344259" stroke-width="1.5"/>
+<text x="28" y="168" font-size="16" font-weight="700" fill="#34D399">확인해 보니</text>
+<text x="27" y="204" font-size="27" font-weight="800" fill="#F1F4F8" letter-spacing="-.5">문서 4개가 모두 낡았다</text>
+<text x="28" y="232" font-size="17" fill="#AEB8C7">그날 병합한 PR이 빠져 있었다</text>
+<text class="m" x="28" y="266" font-size="15" font-weight="700" fill="#38BDF8">doc-drift-check</text></g><g transform="translate(816 0)"><rect x="1" y="1" width="382" height="286" rx="18" fill="#182233" stroke="#344259" stroke-width="1.5"/>
+<text x="28" y="44" font-size="16" font-weight="700" fill="#F87171">처음엔 이렇게 믿었다</text>
+<text x="28" y="78" font-size="20" fill="#AEB8C7">권한 설정이 막혀서</text><text x="28" y="106" font-size="20" fill="#AEB8C7">403 오류가 난다</text>
+<path d="M28 134H356" stroke="#344259" stroke-width="1.5"/>
+<text x="28" y="168" font-size="16" font-weight="700" fill="#34D399">확인해 보니</text>
+<text x="27" y="204" font-size="27" font-weight="800" fill="#F1F4F8" letter-spacing="-.5">한글이 깨진 것이었다</text>
+<text x="28" y="232" font-size="17" fill="#AEB8C7">Windows curl이 403처럼 보이게 했다</text>
+<text class="m" x="28" y="266" font-size="15" font-weight="700" fill="#38BDF8">api-verify</text></g>
+</svg>

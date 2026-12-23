@@ -11,7 +11,7 @@
     {
       "name": "ai-workflow",
       "source": "./",
-      "description": "확인·검증(assumption-check · api-verify · doc-drift-check · oof-error-analysis) · 팀 협업(slack-worklog · team-slack-setup · notion-team-hub · notion-publish · github-team-setup · pr-merge-check · team-collab) · 기록·정리(contribution-audit · repo-showcase · presentation-review · workspace-cleanup) — 스킬 15종",
+      "description": "확인·검증(assumption-check · api-verify · doc-drift-check · oof-error-analysis) · 팀 처음 만들 때(github-team-setup · team-slack-setup · notion-team-hub) · 팀에서 일할 때(team-collab · slack-worklog · notion-publish · pr-merge-check) · 기록·정리(contribution-audit · repo-showcase · presentation-review · workspace-cleanup) — 스킬 15종",
       "category": "productivity",
       "tags": [
         "workflow",

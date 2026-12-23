@@ -1,34 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B1220"/>
-      <stop offset="1" stop-color="#1E1B4B"/>
-    </linearGradient>
-    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#38BDF8"/>
-      <stop offset="1" stop-color="#A78BFA"/>
-    </linearGradient>
-    <style>
-      .f{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}
-    </style>
-  </defs>
-  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
-  <!-- grid dots -->
-  <g fill="#ffffff" opacity="0.06">
-    <circle cx="900" cy="60" r="3"/><circle cx="940" cy="60" r="3"/><circle cx="980" cy="60" r="3"/><circle cx="1020" cy="60" r="3"/><circle cx="1060" cy="60" r="3"/><circle cx="1100" cy="60" r="3"/>
-    <circle cx="900" cy="100" r="3"/><circle cx="940" cy="100" r="3"/><circle cx="980" cy="100" r="3"/><circle cx="1020" cy="100" r="3"/><circle cx="1060" cy="100" r="3"/><circle cx="1100" cy="100" r="3"/>
-    <circle cx="900" cy="140" r="3"/><circle cx="940" cy="140" r="3"/><circle cx="980" cy="140" r="3"/><circle cx="1020" cy="140" r="3"/><circle cx="1060" cy="140" r="3"/><circle cx="1100" cy="140" r="3"/>
-  </g>
-  <!-- loop mark -->
-  <g transform="translate(985,200)">
-    <circle r="62" fill="none" stroke="url(#acc)" stroke-width="6" stroke-dasharray="300 90" stroke-linecap="round"/>
-    <path d="M 50 -38 l 16 -4 l -6 16" fill="none" stroke="#A78BFA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text class="f" x="0" y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#ffffff">AI</text>
-  </g>
-  <text class="f" x="64" y="76" font-size="20" font-weight="600" fill="#93C5FD" letter-spacing="3">AI SKILLS WORKFLOW</text>
-  <text class="f" x="62" y="136" font-size="48" font-weight="800" fill="#ffffff">혼자 잘 쓰던 AI를,</text>
-  <text class="f" x="62" y="194" font-size="48" font-weight="800" fill="url(#acc)">모두가 쓰는 방식으로.</text>
-  <rect x="64" y="214" width="120" height="6" rx="3" fill="url(#acc)"/>
-  <text class="f" x="64" y="256" font-size="24" font-weight="500" fill="#E2E8F0">맡기고 · 직접 재 보고 · 남긴 것을 나눈다</text>
-  <text class="f" x="64" y="290" font-size="18" fill="#94A3B8">팀 프로젝트에서 굳힌 규칙을, 누구나 설치해 쓰게 옮긴 AI 스킬 13종 · Claude Code · GitHub Copilot</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="혼자 잘 쓰던 AI를, 모두가 쓰는 방식으로">
+<style>text{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}.m{font-family:'JetBrains Mono',Consolas,Menlo,'D2Coding','Malgun Gothic',monospace}.spin{animation:s 90s linear infinite}@keyframes s{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15305F"/><stop offset=".45" stop-color="#121A27"/><stop offset="1" stop-color="#33205F"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+<clipPath id="c"><rect width="1200" height="440" rx="24"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="1200" height="440" fill="url(#bg)"/><rect width="1200" height="440" fill="url(#grid)"/>
+<g transform="translate(884 220)"><g class="spin"><circle r="232" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="190 90 60 140" opacity="0.45"/><circle r="258" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="2 14" opacity="0.35"/><circle r="286" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="330 160 90 200" opacity="0.35"/></g></g></g>
+<text class="m" x="56" y="92" font-size="19" font-weight="700" fill="#38BDF8" letter-spacing="1">ai-workflow</text>
+<text x="53" y="168" font-size="50" font-weight="800" fill="#F1F4F8" letter-spacing="-1.5">혼자 잘 쓰던 AI를,</text>
+<text x="53" y="234" font-size="50" font-weight="800" fill="#F1F4F8" letter-spacing="-1.5">모두가 쓰는 방식으로.</text>
+<text x="56" y="292" font-size="20" fill="#AEB8C7">AI에게 맡기고, 직접 재 보고, 확인한 것만 남깁니다.</text>
+<text x="56" y="324" font-size="20" fill="#AEB8C7">그 규칙을 누구나 설치해 쓰는 <tspan font-weight="700" fill="#F1F4F8">AI 스킬</tspan>로 나눴습니다.</text>
+<text class="m" x="56" y="378" font-size="16" fill="#7E8BA0">Claude Code · GitHub Copilot · Codex</text>
+<g transform="translate(624 66)"><rect width="520" height="308" rx="16" fill="#0E1420" stroke="#344259" stroke-width="1.5"/>
+<circle cx="26" cy="26" r="6" fill="#F87171"/><circle cx="46" cy="26" r="6" fill="#FBBF24"/><circle cx="66" cy="26" r="6" fill="#34D399"/>
+<text class="m" x="92" y="32" font-size="16" font-weight="700" fill="#F1F4F8">assumption-check</text><path d="M0 52H520" stroke="#344259" stroke-width="1.5"/>
+<text class="m" x="24" y="92" font-size="18" font-weight="700" fill="#F1F4F8"><tspan fill="#34D399">❯</tspan> 배포 시간 줄었다고 써도 돼?</text>
+<text class="m" x="24" y="130" font-size="17" fill="#7E8BA0">측정 구간을 고정하고 직접 재 봅니다…</text>
+<rect x="1" y="150" width="518" height="38" fill="#F87171" opacity=".15"/><text class="m" x="24" y="175" font-size="18" fill="#FCA5A5">- AI 예상: 캐시로 42초 절약</text>
+<rect x="1" y="188" width="518" height="38" fill="#34D399" opacity=".15"/><text class="m" x="24" y="213" font-size="18" font-weight="700" fill="#6EE7B7">+ 직접 잰 값: 20초 손해</text>
+<text class="m" x="24" y="264" font-size="17" fill="#34D399">✓ 왜 틀렸는지까지 문서에 남겼습니다</text></g>
 </svg>
