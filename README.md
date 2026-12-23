@@ -14,6 +14,29 @@
 AI는 코드를 빨리 써 줍니다. 그만큼 **확인하지 않은 예상이 사실처럼 적히기도 쉽습니다.**<br>
 이 저장소는 프로젝트에서 그 문제를 겪으며 굳힌 규칙을, AI가 매번 따르도록 옮긴 **스킬 15종과 양식 2종**입니다.
 
+## 우리 팀의 협업 방식을, 다른 팀도 한 줄로 설치하게
+
+<img src="docs/images/journey.svg" alt="1. 해커톤에서 같은 기능을 두 사람이 만드는 일이 두 번 생겼다. 2. 5인 팀 프로젝트 첫날 팀원 4명에게 스킬로 나눴다. 3. 우리 팀 전용 내용을 빼고 어느 팀이나 한 줄로 설치하게 공개했다." width="100%">
+
+```bash
+npx -y github:FAITRUEE/ai-workflow team-collab
+```
+
+*"프로젝트 세팅해줘"* 로 한 번 연결해 두고 *"작업 시작하자"* 라고 하면, AI가 **슬랙 · 노션 · GitHub에서 팀원이 한 일을 먼저 읽고** 팀 규칙대로 일합니다.
+
+<a href="skills/team-collab/README.md"><img src="docs/images/team-day-top.jpg" alt="우리 팀은 이렇게 일해요. 읽기, 알리기, 만들기, 기록하기, 정리하기 다섯 단계와 단계마다 AI에게 하는 말" width="100%"></a>
+
+<p align="center"><a href="skills/team-collab/README.md"><b>전체 그림과 사용법 보기 →</b></a></p>
+
+<details>
+<summary><b>슬랙에 공유한 글 보기</b> (2026.12.22)</summary>
+
+<br>
+
+<a href="docs/shots/slack-share.png"><img src="docs/shots/slack-share.png" alt="슬랙에 올린 '저의 팀 협업 노하우 쉐어드립니다' 글. 팀장이 팀 공간을 만드는 방법, 팀원이 AI를 연결하는 방법, 평소에 하는 말을 정리했다." width="100%"></a>
+
+</details>
+
 ## AI가 "됐다"고 한 것, 직접 확인해 보니
 
 <img src="docs/images/proof.svg" alt="캐시를 쓰면 배포가 42초 빨라진다고 믿었지만 20초 느려졌다. 노션 명세가 코드와 맞는다고 믿었지만 문서 4개가 모두 낡았다. 권한 문제로 403이 난다고 믿었지만 한글이 깨진 것이었다." width="100%">
