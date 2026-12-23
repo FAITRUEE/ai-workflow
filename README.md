@@ -29,7 +29,7 @@ npx -y github:FAITRUEE/ai-workflow team-collab
 <p align="center"><a href="skills/team-collab/README.md"><b>전체 그림과 사용법 보기 →</b></a></p>
 
 <details>
-<summary><b>슬랙에 공유한 글 보기</b> (2026.12.22, 이름과 사진은 바꿈)</summary>
+<summary><b>슬랙에 공유한 글 보기</b> (2026.12.22, 프로필 사진은 바꿈)</summary>
 
 <br>
 
